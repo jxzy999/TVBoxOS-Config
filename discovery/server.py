@@ -54,7 +54,7 @@ def listing(items, params):
                  and (not category or category == categories[v["category"]])]
     total = len(items)
     start = (page - 1) * PAGE_SIZE
-    result = {"code": 1, "msg": "ok", "page": page, "pagecount": (total + PAGE_SIZE - 1) // PAGE_SIZE,
+    result = {"code": 1, "msg": "数据列表", "page": page, "pagecount": (total + PAGE_SIZE - 1) // PAGE_SIZE,
               "limit": PAGE_SIZE, "total": total, "list": [vod(v) for v in items[start:start + PAGE_SIZE]]}
     if not any(params.get(k) for k in ("t", "ids", "wd")):
         result["class"] = [{"type_id": key, "type_name": name} for name, key in categories.items()]

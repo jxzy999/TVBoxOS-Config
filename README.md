@@ -1,13 +1,41 @@
 # TVBoxOS-Config
 
-在电脑或 NAS 上运行，给 TVBox 提供一个固定的配置地址。可以同时使用两种来源。
+自动发现视频，读取 [ouomj/my_tvbox](https://github.com/ouomj/my_tvbox) 公布的多仓入口，检查并合并点播站点、直播列表和解析器。支持 GitHub 静态订阅和局域网服务两种用法。
 
-- 从网页、RSS、搜索结果中发现视频，校验后生成「发现片库」。
-- 从 TVBox 多仓或单仓 JSON 导入站点、直播列表和解析器，校验、去重后与发现片库合并。
+## 坚果 X3 固定订阅
 
-投影仪订阅 `http://电脑的局域网地址:8787/config.json`。服务使用 Python 3.10 以上版本的标准库，历史数据保存在本地 SQLite。
+[主配置](https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/config.json) 可直接复制到 TVBox。首版从 6 份配置合并出 17 份直播列表，点播站点为 0。已有点播源的用户建议在 **设置 → 配置地址 → 直播** 填入下方地址，保留「点播」原值。直播列表通过了格式检查，频道需要在设备所在网络中试播。
 
-## 从本机演示开始
+```text
+https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/config.json
+```
+
+需要手动挑选线路时也可用 [多仓索引 duo.json](https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/duo.json)。第一项是合并配置。GitHub Raw 提供公开文件，无需自建服务器或启用 Pages。电脑只需在更新时运行。投影仪要能访问 GitHub Raw 和实际播放源。刷新时可能短暂命中旧缓存。
+
+## 一次性生成和发布
+
+使用 Python 3.10 或更高版本和 Git。在源码分支 `feature/video-discovery` 的仓库根目录执行。定期运行的完整说明见 [给小毛的任务说明](XIAOMAO.md)。
+
+```bash
+# 本地预览，采集一轮并生成 data/publish/preview.zip
+python3 app.py publish
+
+# 定期任务只需要执行这一行，会重新采集并按需更新 publish 分支
+python3 app.py publish --push
+```
+
+- 默认读取 [config.publish.example.json](config.publish.example.json)。`upstreams` 接收多仓和单仓地址。默认只允许访问示例上游所在主机和指定的搜索服务，禁用第三方插件。每轮按预算检查直接接口和列表，按功能去重，优先保留先出现的来源。
+- 要扩充片库，运行 `python3 app.py publish --candidates` 在本机查看待审核地址。`review` 表示候选页面，`review-media` 表示媒体，`config-review` 表示未获许可的上游引用。候选数不代表可播放站点数。核实可信度和使用、分发许可后，把示例另存为 `config.publish.local.json`，将允许的协议、主机和端口加入 `origins`，将需持续追踪的页面或直链加入 `seeds`。可修改 `queries` 调整搜索词。自定义配置每次都要显式传入 `--config config.publish.local.json`。
+- 发布器只将生成的静态文件推到独立的 [publish 分支](https://github.com/jxzy999/TVBoxOS-Config/tree/publish)。订阅内容相同就跳过提交。GitHub 的公开提交和历史可被任何人读取。程序会排除常见内网地址、敏感查询参数和不支持的字段，无法识别所有私密信息。只配置可公开的来源，不在 URL 内填写密钥。
+- 线上 `sites.json` 是 `config.json` 的副本。`duo.json` 指向主配置和 `lines/` 下的各条线路。GitHub 只托管配置，播放时仍需访问原站。新发现且通过校验的公开直链会生成 `discovery.m3u` 和 `catalog.json`，可从直播的「发现片库」进入。没有直链时省略这两个文件。静态发布不依赖局域网的 `/api/all`。
+- 可选的 [Python 适配器](player/py_discovery.py) 让支持 Python 的 X3 客户端在点播页浏览、搜索发现片库。默认 `adapter_commit` 为 `null`。启用时填入本仓库中已审阅且包含该文件的 40 位完整提交号。它与上游插件开关 `allow_plugins` 相互独立。**当前 X3 远程 Python 加载器未验证下载脚本的 TLS 证书，固定提交号也无法消除脚本被替换的风险。建议保持关闭。**
+- 任务记录在 `data/publish/`，保留最近 30 个本地采集版本。仅本地预览、线上无变化、发布被拦截也可能产生新的本地版本。用 `--history` 查版本，用 `--from-version N` 预览已存数据，加 `--push` 后按当前许可重新生成并提交。详见 [操作说明](XIAOMAO.md)。原有局域网模式使用单独的配置和状态目录。
+
+## 局域网模式
+
+需要动态片库接口或局域网内的私有来源时，在电脑或 NAS 上提供服务。投影仪订阅 `http://电脑的局域网地址:8787/config.json`。以下命令和路径均用于此模式。
+
+### 从本机演示开始
 
 使用 Python 3.10 或更高版本。演示需要系统提供 FFmpeg 和 libx264，增加 4K 片段时还需要 libx265。正式采集和自动化测试只使用 Python 标准库。
 
@@ -25,7 +53,7 @@ python3 app.py demo --x3 --host 192.168.1.10
 
 投影仪中打开 **设置 → 配置地址**，填入 `http://192.168.1.10:8787/config.json`。选择「发现片库」，依次测试 360p30、H.264 1080p60、HEVC 4K30。高分辨率片段各 8 秒。使用独立的直播地址时保留该值。投影仪上的 `127.0.0.1` 只指向投影仪本身。
 
-## 接入现有多仓
+### 接入现有多仓
 
 [多仓示例](config.multirepo.example.json) 引用 [ouomj/my_tvbox](https://github.com/ouomj/my_tvbox) 在 README 中公布的 `duo.json`。这里只订阅数据，不跟踪对方的 Git 分支。入口可随时更换。该示例默认仅允许入口所在主机，且不启用插件。
 
@@ -53,7 +81,7 @@ python3 app.py watch --config config.json --host 192.168.1.10
 
 **插件风险**　同步服务不会执行上游代码。启用插件后，TVBox 客户端可能下载和执行第三方代码。示例入口采用明文 HTTP，无法保证内容完整性。建议保持默认设置，先审查来源。若一个仓里的点播站全部依赖插件，默认导出可能只有直播列表。配置通过检查不代表可播放。
 
-## 建立自己的片库
+### 建立自己的片库
 
 ```bash
 cp -n config.example.json config.json
@@ -82,7 +110,7 @@ python3 app.py watch --host 192.168.1.10
 
 `sync` 仅执行一轮。无新验证条目时返回退出码 2，便于计划任务识别未发布的轮次。`watch` 同时运行 HTTP 服务和定时采集，下一轮开始时重读来源设置。更换监听地址或 `base_url` 后重启。需要立即撤回来源时停止服务，修改范围后重新启动。用外部定时器运行 `sync` 时，常驻进程用 `serve --host 192.168.1.10`，其来源配置在启动时读取。
 
-## 配置与回退
+### 配置与回退
 
 - `/config.json` 为主订阅，优先放置「发现片库」，再合并上游点播、直播和解析器。`/sites.json` 将发现片库按主机分站，使用相同的上游合并结果。支持纯多仓模式，未发现视频时不生成空的本地站点。
 - `/duo.json` 的第一项固定指向主订阅，其余项为清理后的单仓 `/lines/<标识>.json`。上游入口地址不变时，即使重定向到新文件，单仓地址仍然不变。TVBox 保存首个子地址后仍能收到整合更新。

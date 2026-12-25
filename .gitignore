@@ -5,3 +5,4 @@ __pycache__/
 config.json
 data/
 *.sqlite*
+config.publish.local.json

@@ -1,0 +1,17 @@
+{
+  "repository": "jxzy999/TVBoxOS-Config",
+  "origins": ["http://120.46.39.251"],
+  "upstreams": ["http://120.46.39.251/tvbox/duo.json"],
+  "queries": ["自然纪录片", "科学公开课", "自然风光"],
+  "providers": ["peertube"],
+  "seeds": [],
+  "allow_plugins": false,
+  "adapter_commit": null,
+  "max_configs": 60,
+  "max_checks": 40,
+  "max_pages": 80,
+  "max_probes": 120,
+  "max_depth": 2,
+  "delay": 1.0,
+  "retain_days": 14
+}

@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from discovery import job
 from discovery.catalog import Catalog
 from discovery.crawl import Settings, sync
 from discovery.demo import fixtures
@@ -48,6 +49,9 @@ def export(settings, catalog):
 
 
 def run(args):
+    if args.command == "publish":
+        show(job.run(args))
+        return 0
     demo = args.command == "demo"
     routes = {}
     if demo:
@@ -117,6 +121,7 @@ def run(args):
 def main():
     cli = argparse.ArgumentParser(description="TVBox 视频发现、多仓校验和配置发布")
     subs = cli.add_subparsers(dest="command", required=True)
+    job.arguments(subs.add_parser("publish", help="采集并生成静态订阅，用 --push 发布到 GitHub"))
     for name, help_text in (("demo", "本地测试画面与示例站点"), ("sync", "采集、校验、发布一次"),
                             ("serve", "仅提供 HTTP 接口"), ("watch", "提供服务并定期采集"),
                             ("report", "查看发现、待审核和失败的地址"), ("history", "查看版本"),
@@ -133,11 +138,12 @@ def main():
             sub.add_argument("--port", default=8787, type=int)
         if name == "rollback":
             sub.add_argument("version", type=int)
+    args = cli.parse_args()
     try:
-        return run(cli.parse_args())
+        return run(args)
     except KeyboardInterrupt:
-        return 0
-    except (OSError, ValueError, TypeError, sqlite3.Error, RuntimeError, subprocess.CalledProcessError) as error:
+        return 130 if args.command == "publish" else 0
+    except (OSError, ValueError, KeyError, TypeError, sqlite3.Error, RuntimeError, subprocess.CalledProcessError) as error:
         cli.error(str(error))
 
 
