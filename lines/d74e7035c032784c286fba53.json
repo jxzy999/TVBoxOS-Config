@@ -1,0 +1,30 @@
+{
+  "flags": [
+    "youku",
+    "qq",
+    "iqiyi",
+    "qiyi",
+    "letv",
+    "sohu",
+    "tudou",
+    "pptv",
+    "mgtv",
+    "wasu",
+    "bilibili",
+    "renrenmi"
+  ],
+  "lives": [
+    {
+      "name": "平台直播",
+      "type": 0,
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E4%BA%8C%E6%9C%88%E7%BA%A2/lives/平台直播.txt"
+    },
+    {
+      "name": "Guovin",
+      "type": 0,
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E4%BA%8C%E6%9C%88%E7%BA%A2/lives/Guovin.txt"
+    }
+  ],
+  "parses": [],
+  "sites": []
+}

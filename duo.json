@@ -1,0 +1,32 @@
+{
+  "urls": [
+    {
+      "name": "合并配置",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/config.json"
+    },
+    {
+      "name": "🚀饭太硬 2026-12-22",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/lines/0c655ee374e490a9c20db15b.json"
+    },
+    {
+      "name": "🚀小米 2026-12-22",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/lines/576bf893d8111661265dd01c.json"
+    },
+    {
+      "name": "🚀王二小 2026-12-22",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/lines/2030add59150a051b028149b.json"
+    },
+    {
+      "name": "🚀南风 2026-12-22",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/lines/ddeed6ad59ebf0cf1203c0b8.json"
+    },
+    {
+      "name": "🚀嗷呜 2026-12-22",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/lines/d8784c6cf448669d58d7b178.json"
+    },
+    {
+      "name": "🚀二月红 2026-12-22",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/lines/d74e7035c032784c286fba53.json"
+    }
+  ]
+}

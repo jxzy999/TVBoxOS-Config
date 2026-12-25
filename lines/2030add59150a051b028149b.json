@@ -1,0 +1,17 @@
+{
+  "lives": [
+    {
+      "name": "Kimentanm",
+      "type": 0,
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E7%8E%8B%E4%BA%8C%E5%B0%8F/lives/Kimentanm.txt"
+    },
+    {
+      "name": "综合直播",
+      "type": 0,
+      "ua": "bingcha/1.1 (mianfeifenxiang)",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E7%8E%8B%E4%BA%8C%E5%B0%8F/lives/综合直播.txt"
+    }
+  ],
+  "parses": [],
+  "sites": []
+}

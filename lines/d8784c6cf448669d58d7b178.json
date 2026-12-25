@@ -1,0 +1,41 @@
+{
+  "lives": [
+    {
+      "name": "Kimentanm",
+      "type": 0,
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E5%97%B7%E5%91%9C/lives/Kimentanm.txt"
+    },
+    {
+      "name": "综合直播",
+      "type": 0,
+      "ua": "bingcha/1.1 (mianfeifenxiang)",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E5%97%B7%E5%91%9C/lives/综合直播.txt"
+    },
+    {
+      "name": "虎牙一起看",
+      "type": 0,
+      "ua": "okHttp/Mod-1.5.0.0",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E5%97%B7%E5%91%9C/lives/虎牙一起看.txt"
+    },
+    {
+      "name": "斗鱼一起看",
+      "type": 0,
+      "ua": "okHttp/Mod-1.5.0.0",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E5%97%B7%E5%91%9C/lives/斗鱼一起看.txt"
+    },
+    {
+      "name": "B站直播",
+      "type": 0,
+      "ua": "okHttp/Mod-1.5.0.0",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E5%97%B7%E5%91%9C/lives/B站直播.txt"
+    },
+    {
+      "name": "YY轮播",
+      "type": 0,
+      "ua": "okHttp/Mod-1.5.0.0",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E5%97%B7%E5%91%9C/lives/YY轮播.txt"
+    }
+  ],
+  "parses": [],
+  "sites": []
+}

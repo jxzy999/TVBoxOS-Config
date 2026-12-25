@@ -1,0 +1,34 @@
+{
+  "lives": [
+    {
+      "name": "Supprise",
+      "type": 0,
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E9%A5%AD%E5%A4%AA%E7%A1%AC/lives/Supprise.txt"
+    },
+    {
+      "name": "Kimentanm",
+      "type": 0,
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E9%A5%AD%E5%A4%AA%E7%A1%AC/lives/Kimentanm.txt"
+    },
+    {
+      "name": "虎牙一起看",
+      "type": 0,
+      "ua": "okHttp/Mod-1.5.0.0",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E9%A5%AD%E5%A4%AA%E7%A1%AC/lives/虎牙一起看.txt"
+    },
+    {
+      "name": "斗鱼一起看",
+      "type": 0,
+      "ua": "okHttp/Mod-1.5.0.0",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E9%A5%AD%E5%A4%AA%E7%A1%AC/lives/斗鱼一起看.txt"
+    },
+    {
+      "name": "YY轮播",
+      "type": 0,
+      "ua": "okHttp/Mod-1.5.0.0",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E9%A5%AD%E5%A4%AA%E7%A1%AC/lives/YY轮播.txt"
+    }
+  ],
+  "parses": [],
+  "sites": []
+}
