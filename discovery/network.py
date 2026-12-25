@@ -7,7 +7,7 @@ import os
 import re
 import time
 from http.client import HTTPException
-from urllib.parse import quote, urlencode, urljoin, urlsplit
+from urllib.parse import quote, unquote, urlencode, urljoin, urlsplit
 from urllib.request import HTTPErrorProcessor, Request, build_opener
 from urllib.robotparser import RobotFileParser
 
@@ -17,6 +17,7 @@ _ROBOTS_LIMIT = 512 * 1024
 _PROBE_LIMIT = 4096
 _REDIRECTS = {301, 302, 303, 307, 308}
 _UNSAFE = re.compile(r"[\s\x00-\x1f\x7f\\]|%(?![0-9a-fA-F]{2})")
+_CODE = re.compile(r"\.(?:js|mjs|py|pyc|jar|dex|apk|so|zip)(?:$|[/?;#&])", re.I)
 _LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 
 
@@ -113,6 +114,8 @@ class Client:
         headers = {"Range": f"bytes=0-{limit - 1}"} if probe else {}
         for _ in range(6):
             origin, url = _address(url)
+            if _CODE.search(unquote(url)):
+                raise ValueError("Not a document or media endpoint")
             if origin not in self.origins:
                 raise ValueError("Origin not approved")
             delay = self.delay

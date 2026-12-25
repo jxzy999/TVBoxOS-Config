@@ -16,25 +16,35 @@ from discovery.catalog import Catalog
 from discovery.crawl import Settings, sync
 from discovery.demo import fixtures
 from discovery.network import Client
-from discovery.server import config, make_server
+from discovery.server import config, index, make_server
 
 
 def show(data):
     print(json.dumps(data, ensure_ascii=False, indent=2), flush=True)
 
 
+EXPORTS = ("config.json", "sites.json", "duo.json")
+
+
 def export(settings, catalog):
-    version, items = catalog.read()
-    if not items:
+    version, items, records = catalog.snapshot()
+    if not items and not records:
+        # A network outage retains the last good snapshot. Empty here with an
+        # existing version means all previously published sources were revoked.
+        if version:
+            for name in EXPORTS:
+                (catalog.directory / name).unlink(missing_ok=True)
         print("当前无已发布条目，请通过 report 查看候选和失败记录。", flush=True)
         return
-    for name in ("config.json", "sites.json"):
+    for name in EXPORTS:
+        payload = (index(settings.base_url, records) if name == "duo.json" else
+                   config(settings.base_url, items, name == "sites.json", records))
         target = catalog.directory / name
         with NamedTemporaryFile("w", dir=catalog.directory, delete=False, encoding="utf-8") as file:
-            json.dump(config(settings.base_url, items, name == "sites.json"), file, ensure_ascii=False, indent=2)
+            json.dump(payload, file, ensure_ascii=False, indent=2)
             file.write("\n")
         os.replace(file.name, target)
-    print(f"版本 {version}，共 {len(items)} 条。配置地址 {settings.base_url}/config.json", flush=True)
+    print(f"版本 {version}，发现视频 {len(items)} 条，上游配置 {len(records)} 条。配置地址 {settings.base_url}/config.json", flush=True)
 
 
 def run(args):
@@ -50,8 +60,10 @@ def run(args):
     else:
         settings = Settings(**json.loads(Path(args.config).read_text(encoding="utf-8-sig")))
 
-    catalog = Catalog(args.data or ("data/demo" if demo else "data/library"),
-                      Client(settings.origins, settings.delay))
+    directory = Path(args.data or ("data/demo" if demo else "data/library"))
+    if not demo and any((directory / n).resolve() == Path(args.config).resolve() for n in EXPORTS):
+        raise ValueError("请将输入配置文件放在导出目录外，避免覆盖")
+    catalog = Catalog(directory, Client(settings.origins, settings.delay), settings)
     if args.command == "history":
         show(catalog.history())
     elif args.command == "report":
@@ -63,7 +75,7 @@ def run(args):
         result = sync(settings, catalog)
         show(result)
         export(settings, catalog)
-        return 0 if result["verified"] else 2
+        return 0 if result["verified"] or result["configs"] else 2
     else:
         with make_server(args.host, args.port, settings.base_url, catalog, routes) as server:
             print(f"正在监听 {args.host}:{args.port}", flush=True)
@@ -80,7 +92,7 @@ def run(args):
                             updated = Settings(**json.loads(Path(args.config).read_text(encoding="utf-8-sig")))
                             if updated.base_url != settings.base_url:
                                 raise ValueError("更改 base_url 后需要重启服务")
-                            catalog.client = Client(updated.origins, updated.delay)
+                            catalog.configure(Client(updated.origins, updated.delay), updated)
                             settings = updated
                         result = sync(settings, catalog)
                         show(result)
@@ -103,7 +115,7 @@ def run(args):
 
 
 def main():
-    cli = argparse.ArgumentParser(description="TVBox 视频发现和配置发布")
+    cli = argparse.ArgumentParser(description="TVBox 视频发现、多仓校验和配置发布")
     subs = cli.add_subparsers(dest="command", required=True)
     for name, help_text in (("demo", "本地测试画面与示例站点"), ("sync", "采集、校验、发布一次"),
                             ("serve", "仅提供 HTTP 接口"), ("watch", "提供服务并定期采集"),

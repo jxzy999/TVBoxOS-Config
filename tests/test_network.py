@@ -72,6 +72,12 @@ class NetworkTests(unittest.TestCase):
             self.client.get(SITE + "/b")
         self.assertEqual(self.urls()[5:], [SITE + "/a", SITE + "/b"])
 
+    def test_redirect_to_plugin_is_not_fetched(self):
+        self.open.side_effect = [reply(404), reply(302, location="/plugin%2Ejar")]
+        with self.assertRaises(ValueError):
+            self.client.get(SITE + "/config")
+        self.assertEqual(self.urls(), [SITE + "/robots.txt", SITE + "/config"])
+
     def test_robots_unavailable_or_redirected(self):
         self.open.side_effect = [reply(503), reply(301, location="//unapproved.example/robots.txt")]
         for site in (SITE, SITE, CDN):

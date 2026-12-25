@@ -1,0 +1,14 @@
+{
+  "base_url": "http://192.168.1.10:8787",
+  "origins": ["http://120.46.39.251"],
+  "upstreams": ["http://120.46.39.251/tvbox/duo.json"],
+  "allow_plugins": false,
+  "max_configs": 60,
+  "max_checks": 40,
+  "max_depth": 2,
+  "seeds": [],
+  "queries": [],
+  "delay": 1.0,
+  "interval": 14400,
+  "retain_days": 14
+}

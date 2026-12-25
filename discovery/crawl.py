@@ -10,6 +10,8 @@ from urllib.parse import unquote, urldefrag, urlsplit
 from . import network
 from .catalog import stable_id
 from .formats import Video, parse
+from .upstream import collect
+from .checks import check_sources
 
 
 @dataclass
@@ -25,6 +27,10 @@ class Settings:
     delay: float = 1.0
     interval: int = 14400
     retain_days: int = 14
+    upstreams: list[str] = field(default_factory=list)
+    max_configs: int = 60
+    max_checks: int = 40
+    allow_plugins: bool = False
 
     def __post_init__(self):
         if not isinstance(self.base_url, str):
@@ -35,14 +41,19 @@ class Settings:
                 or parts.query or parts.fragment or parts.path or parts.port == 0
                 or parts.hostname in ("0.0.0.0", "::") or any(c.isspace() for c in self.base_url)):
             raise ValueError("base_url 应为投影仪可访问的 HTTP(S) 地址，不含路径")
-        for values in (self.seeds, self.origins, self.queries, self.providers):
+        for values in (self.seeds, self.origins, self.queries, self.providers, self.upstreams):
             if not isinstance(values, list) or not all(isinstance(v, str) and v.strip() for v in values):
                 raise ValueError("来源、入口、关键词及提供方必须是字符串列表")
         if set(self.providers) - {"peertube", "brave"} or (self.queries and not self.providers):
             raise ValueError("搜索提供方可选 peertube、brave")
-        if not self.seeds and not self.queries:
-            raise ValueError("至少填写一个入口或关键词")
-        for key, low, high in (("max_pages", 1, 10000), ("max_probes", 1, 20000),
+        if not self.seeds and not self.queries and not self.upstreams:
+            raise ValueError("至少填写一个网页入口、关键词或上游配置")
+        if type(self.allow_plugins) is not bool:
+            raise ValueError("allow_plugins 必须是布尔值")
+        for root in self.upstreams:
+            network._address(root)
+        for key, low, high in (("max_configs", 1, 500), ("max_checks", 0, 1000),
+                               ("max_pages", 1, 10000), ("max_probes", 1, 20000),
                                ("max_depth", 0, 10), ("interval", 60, 31536000), ("retain_days", 1, 3650)):
             n = getattr(self, key)
             if type(n) is not int or not low <= n <= high:
@@ -52,10 +63,12 @@ class Settings:
 
 
 def sync(settings, catalog):
-    version, previous = catalog.read()
     client = catalog.client
+    catalog.configure(client, settings)
+    version, previous, old_records = catalog.snapshot()
     queue, queued, candidates = [], set(), {}
-    last_seen = {record["url"]: record["last_seen"] for record in catalog.report()}
+    history = {r["url"]: r for r in catalog.report()}
+    last_seen = {url: r["last_seen"] for url, r in history.items()}
     observations, fresh = {}, {}
     metrics = Counter()
     now = int(time.time())
@@ -143,17 +156,30 @@ def sync(settings, catalog):
                      cover=video.cover if video.cover and client.allowed(video.cover) else "")
         fresh[media] = entry
         observations[media] = "verified"
+    # The two pipelines share a publication, but have independent budgets and failure modes.
+    records = collect(settings, client, observations) if settings.upstreams else []
+    if records:
+        records = check_sources(records, client, settings.max_checks, observations, history)
     catalog.record(observations)
 
-    # A transient outage must not wipe the published catalog. Unseen entries
-    # expire only on a successful refresh, even if the crawl was partial.
     active = version
-    total = len(previous)
+    items = previous
+    lines = old_records
+    cutoff = now - settings.retain_days * 86400
     if fresh:
-        cutoff = now - settings.retain_days * 86400
         items = list(fresh.values()) + [old for old in previous
                                        if old["url"] not in fresh and old["checked"] >= cutoff]
-        active = catalog.publish(items, version)
-        total = len(items)
-    return dict(metrics, version=active, total=total, verified=len(fresh), probes=min(len(order), settings.max_probes),
+    if records:
+        # Hold the order through partial outages. Android remembers keys, parser names
+        # and live indices. A changed redirect target should update the same line.
+        updated = {r["entry"]: r for r in records}
+        lines = []
+        previous_lines = {r["entry"]: r for r in old_records
+                          if r["entry"] in updated or r["checked"] >= cutoff}
+        previous_lines.update(updated)
+        lines = list(previous_lines.values())
+    if fresh or records:
+        active = catalog.publish(items, version, lines)
+    return dict(metrics, version=active, total=len(items), verified=len(fresh),
+                probes=min(len(order), settings.max_probes), configs=len(records), lines=len(lines),
                 statuses=dict(Counter(observations.values())))

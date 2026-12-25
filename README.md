@@ -1,6 +1,11 @@
 # TVBoxOS-Config
 
-从视频网页、订阅源和关键词搜索中发现站点，生成 TVBox 可直接使用的点播片库。发现、校验和存储在电脑或 NAS 上进行，投影仪只请求配置和分页数据，再从媒体来源直连播放。无需上游 TVBox 配置、专用 JAR、第三方 Python 包或云数据库。
+在电脑或 NAS 上运行，给 TVBox 提供一个固定的配置地址。可以同时使用两种来源。
+
+- 从网页、RSS、搜索结果中发现视频，校验后生成「发现片库」。
+- 从 TVBox 多仓或单仓 JSON 导入站点、直播列表和解析器，校验、去重后与发现片库合并。
+
+投影仪订阅 `http://电脑的局域网地址:8787/config.json`。服务使用 Python 3.10 以上版本的标准库，历史数据保存在本地 SQLite。
 
 ## 从本机演示开始
 
@@ -20,13 +25,41 @@ python3 app.py demo --x3 --host 192.168.1.10
 
 投影仪中打开 **设置 → 配置地址**，填入 `http://192.168.1.10:8787/config.json`。选择「发现片库」，依次测试 360p30、H.264 1080p60、HEVC 4K30。高分辨率片段各 8 秒。使用独立的直播地址时保留该值。投影仪上的 `127.0.0.1` 只指向投影仪本身。
 
+## 接入现有多仓
+
+[多仓示例](config.multirepo.example.json) 引用 [ouomj/my_tvbox](https://github.com/ouomj/my_tvbox) 在 README 中公布的 `duo.json`。这里只订阅数据，不跟踪对方的 Git 分支。入口可随时更换。该示例默认仅允许入口所在主机，且不启用插件。
+
+先执行一次检查，查看哪些线路被保留、哪些需要确认来源。可直接在项目根目录运行。
+
+```bash
+python3 app.py sync --config config.multirepo.example.json --data data/multi
+python3 app.py report --config config.multirepo.example.json --data data/multi
+```
+
+长期运行时，把示例另存为本地 `config.json`。将 `base_url` 和下文的监听地址换成电脑的实际局域网地址。要同时发现新站点，把网页入口放进 `seeds`，关键词放进 `queries`，保留 `upstreams`。将确认可信、可使用的主机加入 `origins`，包括所需的子仓、API 和资源主机。不同协议、端口需分别加入，国际化域名在 `origins` 中使用 Punycode。程序不会根据外部 JSON 自动扩大允许范围。
+
+```bash
+python3 app.py watch --config config.json --host 192.168.1.10
+```
+
+| 参数 | 行为 |
+| --- | --- |
+| `upstreams` | 多个 HTTP(S) 入口，可填单仓、`urls` 或 `storeHouse`。支持相对路径、嵌套索引、JSON 注释和尾逗号，忽略循环与重复地址 |
+| `max_configs` | 每轮读取的配置文档上限，默认 60。与自动发现网页的预算分开。子仓深度共用 `max_depth`，入口深度为 0 |
+| `max_checks` | 每轮最多检查 40 个不同的直接接口或播放列表。优先检查新地址和久未检查的地址。预算不足时，新地址等待下一轮，已通过的地址沿用上次结果。设为 0 仅做配置结构和来源校验 |
+| `allow_plugins` | 默认 `false`，排除依赖外部代码的站点。仅在确认来源可信时设为 `true`，允许保留符合规则的 type 3 插件引用。每条线路的 `spider` 转成各站点自己的 `jar`，避免多仓互相覆盖 |
+
+**校验范围**　服务检查子配置能否读取、JSON 结构、必要字段和依赖地址。对 type 0 XML、type 1 JSON 接口检查响应内容，对普通直播列表检查 M3U 或频道文本。不会逐频道播放。解析器、type 4 接口和插件只进行配置层检查。遇到密文、脚本规则、无法识别的扩展对象或未许可的依赖时跳过对应条目。诊断状态包括 `config-index`、`config-ok`、`config-review`、`config-invalid`、`config-filtered`、`config-unavailable`、`checked-live`、`checked-json`、`checked-xml`、`check-deferred`、`check-failed`。
+
+**插件风险**　同步服务不会执行上游代码。启用插件后，TVBox 客户端可能下载和执行第三方代码。示例入口采用明文 HTTP，无法保证内容完整性。建议保持默认设置，先审查来源。若一个仓里的点播站全部依赖插件，默认导出可能只有直播列表。配置通过检查不代表可播放。
+
 ## 建立自己的片库
 
 ```bash
-cp config.example.json config.json
+cp -n config.example.json config.json
 ```
 
-编辑 `config.json`。示例中的 example.org 是占位域名，实际使用时换成自有或获准采集和分发的站点。
+如果已有本地配置，请直接编辑，保留已有的多仓设置。示例中的 example.org 是占位域名，实际使用时换成自有或获准采集和分发的站点。
 
 | 参数 | 用途 |
 | --- | --- |
@@ -51,11 +84,13 @@ python3 app.py watch --host 192.168.1.10
 
 ## 配置与回退
 
-- `/config.json` 聚合成一个站点，`/sites.json` 按来源主机分站。二者都是 type 1 JSON 接口。只需订阅一个。服务还必须保持运行，单独复制 JSON 文件无法提供点播接口。
+- `/config.json` 为主订阅，优先放置「发现片库」，再合并上游点播、直播和解析器。`/sites.json` 将发现片库按主机分站，使用相同的上游合并结果。支持纯多仓模式，未发现视频时不生成空的本地站点。
+- `/duo.json` 的第一项固定指向主订阅，其余项为清理后的单仓 `/lines/<标识>.json`。上游入口地址不变时，即使重定向到新文件，单仓地址仍然不变。TVBox 保存首个子地址后仍能收到整合更新。
+- 相同功能的条目保留第一份，API 相同但插件或扩展参数不同的站点分别保留。重名或重复 key 自动区分。局部失败时保留上次成功的线路和原有顺序，超过 `retain_days` 后在下一次有成功线路的发布中移除。本轮各线路均失败时保留整个上一版。同一版本保存发现片库和上游配置，回滚时一同恢复。
 - `/api/all` 返回首页和分类，支持 `?ac=detail&t=分类ID&pg=1`、`?wd=关键词` 和 `?ac=detail&ids=影片ID`。每页 20 条。同一媒体 URL 的 ID 稳定，按完整地址去重，保留查询参数。
-- `/health` 显示当前版本和可见条数。无可发布条目时配置端点返回 HTTP 503，避免客户端用空片库替换有效配置。
+- `/health` 显示当前版本、发现视频数和可见子仓数。无可发布条目时配置端点返回 HTTP 503，避免客户端用空片库替换有效配置。
 - `report` 输出本地记录。重点查看 `review`、`review-media`、`unknown`、`unsupported`、`unavailable` 和 `probe-failed`。确认站点许可后才能加入来源列表。未知格式需另行适配。
-- 正式状态保存在 `data/library/`，演示保存在 `data/demo/`。SQLite 事务切换版本，保留最近 30 次成功发布。JSON 导出文件也在相应目录。不同环境可用 `--config` 和 `--data` 分开运行。
+- 正式状态保存在 `data/library/`，演示保存在 `data/demo/`。SQLite 事务切换版本，保留最近 30 次成功发布。每次同步和回滚导出 `config.json`、`sites.json` 和 `duo.json`，数据目录须与输入配置分开。单仓和发现片库的分页接口由服务动态提供，使用时请保持服务运行。不同环境可用 `--config` 和 `--data` 分开运行。
 
 ```bash
 python3 app.py history

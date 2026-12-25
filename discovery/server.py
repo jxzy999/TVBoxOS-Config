@@ -5,19 +5,31 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 from .catalog import category_id, stable_id
+from .merge import merge_config
 
 PAGE_SIZE = 20
 
 
-def config(base_url, items, grouped=False):
+def config(base_url, items, grouped=False, records=()):
     sites = []
-    sources = sorted({urlsplit(v["source"]).netloc for v in items}) if grouped else [""]
+    sources = sorted({urlsplit(v["source"]).netloc for v in items}) if grouped else ([""] if items else [])
     for source in sources:
         suffix = stable_id(source) if source else "all"
         sites.append({"key": "discovery_" + suffix, "name": source or "发现片库",
                       "type": 1, "api": f"{base_url}/api/{suffix}", "searchable": 1,
                       "quickSearch": 1, "filterable": 0, "playUrl": ""})
-    return {"sites": sites, "parses": [], "lives": []}
+    return merge_config({"sites": sites, "parses": [], "lives": []}, records)
+
+
+def line_path(record):
+    return "/lines/" + stable_id(record["entry"]) + ".json"
+
+
+def index(base_url, records):
+    # TVBox may save only the first child URL. Keep the merged feed first.
+    urls = [{"name": "合并配置", "url": base_url + "/config.json"}]
+    urls.extend({"name": r["name"], "url": base_url + line_path(r)} for r in records)
+    return {"urls": urls}
 
 
 def vod(item):
@@ -82,16 +94,26 @@ def make_server(host, port, base_url, catalog, fixtures=None):
                     return fixtures[path](self)
                 if path == "/robots.txt":
                     return self.send(200, b"User-agent: *\nDisallow: /api/\n", "text/plain")
-                if path not in ("/", "/config.json", "/sites.json", "/health") and not path.startswith("/api/"):
+                if (path not in ("/", "/config.json", "/sites.json", "/duo.json", "/health")
+                        and not path.startswith(("/api/", "/lines/"))):
                     return self.send(404, {"error": "not found"})
-                version, items = catalog.read()
+                version, items, records = catalog.snapshot()
                 if path in ("/", "/health"):
                     return self.send(200, {"version": version, "items": len(items),
-                                           "config": base_url + "/config.json"})
-                if not items:
-                    return self.send(503, {"error": "no published videos"})
+                                           "lines": len(records), "config": base_url + "/config.json"})
+                if not items and not records:
+                    return self.send(503, {"error": "no published sources"})
                 if path in ("/config.json", "/sites.json"):
-                    return self.send(200, config(base_url, items, path == "/sites.json"))
+                    return self.send(200, config(base_url, items, path == "/sites.json", records))
+                if path == "/duo.json":
+                    return self.send(200, index(base_url, records))
+                if path.startswith("/lines/"):
+                    for record in records:
+                        if path == line_path(record):
+                            return self.send(200, merge_config({}, [record]))
+                    return self.send(404, {"error": "unknown line"})
+                if not items:
+                    return self.send(404, {"error": "no discovered videos"})
                 if path != "/api/all":
                     items = [v for v in items if path == "/api/" + stable_id(urlsplit(v["source"]).netloc)]
                     if not items:
