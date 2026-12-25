@@ -1,0 +1,13 @@
+{
+  "base_url": "http://192.168.1.10:8787",
+  "origins": ["https://media.example.org", "https://cdn.example.org"],
+  "seeds": ["https://media.example.org/videos/", "https://media.example.org/feed.xml"],
+  "queries": [],
+  "providers": ["peertube"],
+  "max_depth": 2,
+  "max_pages": 60,
+  "max_probes": 120,
+  "delay": 1.0,
+  "interval": 14400,
+  "retain_days": 14
+}
