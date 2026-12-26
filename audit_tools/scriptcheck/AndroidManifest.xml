@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.x3.scriptcheck">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="23" />
+    <application android:debuggable="true" android:allowBackup="false" android:label="X3 Script Check">
+        <activity android:name=".Check" android:exported="true" android:screenOrientation="landscape"/>
+    </application>
+</manifest>

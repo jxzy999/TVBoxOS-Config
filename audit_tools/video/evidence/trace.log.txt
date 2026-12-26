@@ -1,0 +1,5 @@
+BEGIN 0
+{"index":0,"width":1000,"height":568,"durationUs":8000000,"mime":"video\/avc","decoder":"OMX.google.h264.decoder","eos":true,"status":"submitted_only","elapsedMs":12979,"firstOutputMs":1478,"framesSubmitted":48,"renderCallbacks":0,"firstPtsUs":333333,"lastPtsUs":8166666}
+BEGIN 1
+{"index":1,"width":1000,"height":568,"durationUs":8000000,"mime":"video\/avc","decoder":"OMX.google.h264.decoder","eos":true,"status":"submitted_only","elapsedMs":12676,"firstOutputMs":920,"framesSubmitted":48,"renderCallbacks":0,"firstPtsUs":333333,"lastPtsUs":8166666}
+END

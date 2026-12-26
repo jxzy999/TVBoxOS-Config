@@ -2,6 +2,12 @@
 
 自动发现视频，读取 [ouomj/my_tvbox](https://github.com/ouomj/my_tvbox) 公布的多仓入口，检查并合并点播站点、直播列表和解析器。支持 GitHub 静态订阅和局域网服务两种用法。
 
+## 坚果 X3 多仓核验
+
+见 [核验结果与发布流程](audit/README.md)、[957 个站点](audit/resources.csv)、[直播、解析及自采样片](audit/extras.csv) 和 [频道明细](audit/channels.csv)。X3 的单线路预览已在 Android 6 云模拟器中导入。预览含 16 个点播目录和 12 个直播入口，线上版本保持原样。目录解析和实播分开记录。
+
+使用 Python 3.11+ 和新建的私有工作区。完成离线核验后运行 `python3 -m audit_tools.release "$W"` 生成预览。X3 正式发布由该命令校验逐条播放日志、授权和隐私复核记录。下面的通用发布流程与 X3 写入同一分支，切勿交替自动推送。
+
 ## 坚果 X3 固定订阅
 
 [主配置](https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/config.json) 可直接复制到 TVBox。首版从 6 份配置合并出 17 份直播列表，点播站点为 0。已有点播源的用户建议在 **设置 → 配置地址 → 直播** 填入下方地址，保留「点播」原值。直播列表通过了格式检查，频道需要在设备所在网络中试播。
@@ -12,16 +18,13 @@ https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/config.json
 
 需要手动挑选线路时也可用 [多仓索引 duo.json](https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/duo.json)。第一项是合并配置。GitHub Raw 提供公开文件，无需自建服务器或启用 Pages。电脑只需在更新时运行。投影仪要能访问 GitHub Raw 和实际播放源。刷新时可能短暂命中旧缓存。
 
-## 一次性生成和发布
+## 通用采集与预览
 
 使用 Python 3.10 或更高版本和 Git。在源码分支 `feature/video-discovery` 的仓库根目录执行。定期运行的完整说明见 [给小毛的任务说明](XIAOMAO.md)。
 
 ```bash
 # 本地预览，采集一轮并生成 data/publish/preview.zip
 python3 app.py publish
-
-# 定期任务只需要执行这一行，会重新采集并按需更新 publish 分支
-python3 app.py publish --push
 ```
 
 - 默认读取 [config.publish.example.json](config.publish.example.json)。`upstreams` 接收多仓和单仓地址。默认只允许访问示例上游所在主机和指定的搜索服务，禁用第三方插件。每轮按预算检查直接接口和列表，按功能去重，优先保留先出现的来源。

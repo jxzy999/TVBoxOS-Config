@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X3 · 云端核验</title>
+<style>
+*{box-sizing:border-box}body{background:#0b111c;color:#edf5fc;margin:0;font:15px 'Noto Sans CJK SC',sans-serif}
+main{margin:auto;padding:22px 24px;width:min(100%,130vh,1440px)}
+header,.label,.stats{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:24px;margin:0}b{color:#6bebcd}small,footer{color:#acc1d6;font-size:13px}
+.stats{padding:15px 0;color:#b9cadd;gap:18px;flex-wrap:wrap}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+article{border:1px solid #233549;border-radius:10px;overflow:hidden;background:#152133}
+.label{padding:9px 12px}img{display:block;aspect-ratio:16/9;width:100%;object-fit:contain;background:black}
+footer{padding:12px 0}progress{accent-color:#52d4b3;width:105px;vertical-align:middle}span{font-variant-numeric:tabular-nums}
+@media(max-width:760px){section{grid-template-columns:1fr}main{padding:12px}h1{font-size:19px}}
+</style>
+<main>
+<header><h1>TVBox X3 &nbsp; / &nbsp; 云端核验</h1><small id="clock"></small></header>
+<div class="stats"><span>Android 6.0 · ARMv7</span><span>配置检查 <b>1,081 / 1,081</b></span><span>已开始隔离运行 &nbsp;<b id="count"></b> &nbsp;<progress max="919" value="0"></progress></span></div>
+<section id="tiles"><article><div class="label"><strong>X3 正式版 · 配置导入后</strong><small>留存截图</small></div><img src="/app" alt="正式版配置导入"></article></section>
+<footer id="foot">下方与右侧为云模拟器屏幕快照，约每 10 秒采集一次。设备编译、等待或离线时画面可能静止。运行计数包含超时和错误。</footer>
+</main>
+<script>
+async function refresh(){
+ const data=await (await fetch('/state')).json()
+ document.querySelector('#clock').textContent=(data.done?'核验已结束 · 末次快照':'云电脑 · '+data.now)
+ document.querySelector('#count').textContent=data.started+' / 919'
+ document.querySelector('progress').value=data.started
+ for(const [p,[stamp,n,last]] of Object.entries(data.ports)){
+  let tile=document.getElementById('e'+p)
+  if(!tile){
+   tile=document.createElement('article');tile.id='e'+p
+   tile.innerHTML='<div class="label"><strong></strong><small></small></div><img alt="正在读取安卓画面">'
+   document.getElementById('tiles').appendChild(tile)
+  }
+  tile.querySelector('strong').textContent='模拟器 '+p+' · '+last
+  tile.querySelector('small').textContent=n+' 条启动记录　'+(stamp||'正在取图')
+  if(stamp&&tile.dataset.stamp!==stamp){tile.querySelector('img').src='/'+p+'?t='+stamp;tile.dataset.stamp=stamp}
+ }
+ if(data.done)document.querySelector('#foot').textContent='已停止采集。当前保留各台模拟器末次截图。运行计数包含超时和错误。'
+}
+refresh();setInterval(refresh,3000)
+</script></html>

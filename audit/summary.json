@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-26T03:57:21+00:00",
+  "attempts": 919,
+  "batchedProbeSha256": "19ad0472ffd1afb2e66ed09e0c5e67d0b67d45304972f1ae67ab2ba7712d94e4",
+  "channels": 11822,
+  "configPassed": 1080,
+  "configSha256": "925e891dd8663ee89c75c6e6daa5d81f9add2420d2c194df9dbd191da024f974",
+  "dexErrors": {
+    "ClassNotFoundException": 8,
+    "INIT_OK": 284,
+    "JSONException": 37,
+    "NoClassDefFoundError": 139,
+    "NoSuchFieldError": 3,
+    "NullPointerException": 207,
+    "SecurityException": 13,
+    "TIMEOUT": 226
+  },
+  "dexNotStarted": 0,
+  "emulator": {
+    "JS 模块编译通过": 1,
+    "JS 缺少导入模块": 13,
+    "入口未加载": 145,
+    "初始化异常": 262,
+    "包名不匹配后退出": 1,
+    "启动阶段超时": 1,
+    "已初始化": 222,
+    "本地返回列表": 62,
+    "目录与详情通过": 18,
+    "脚本可读，主机语法通过": 1,
+    "调用超时": 226,
+    "配置通过": 2,
+    "配置通过，依赖缺失": 3
+  },
+  "inputs": {
+    "duo.json": "c847c454e039e8c8ad15aff55b29c844f74621527c2591f54c21bf5c224fbd63",
+    "prior.csv": "4320b3e9c02bebb97925d873c4e118abd57ef9f12e53f658ef90630c77c79112",
+    "prior.zip": "e0534e09b1a0ce5738cad37bcc0ae1892eb15f7349f68857ddd270bfffd3bdb5"
+  },
+  "lines": 19,
+  "liveReplay": 18,
+  "preview": {
+    "excluded_lines": 0,
+    "excluded_videos": 0,
+    "lines": 1,
+    "lives": 12,
+    "parses": 0,
+    "sites": 16,
+    "videos": 2
+  },
+  "previousComplete": 116,
+  "probeSha256": "f998389d9137d193218b978cc108f3a08435cc024cce99638236702f84273a47",
+  "resources": 1081,
+  "runtimeResults": 917,
+  "sites": 957
+}

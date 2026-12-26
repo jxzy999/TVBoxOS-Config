@@ -1,0 +1,80 @@
+[
+  {
+    "index": 0,
+    "width": 1000,
+    "height": 568,
+    "durationUs": 8000000,
+    "mime": "video/avc",
+    "decoder": "OMX.google.h264.decoder",
+    "eos": true,
+    "elapsedMs": 12979,
+    "firstOutputMs": 1478,
+    "framesSubmitted": 48,
+    "renderCallbacks": 0,
+    "firstPtsUs": 333333,
+    "lastPtsUs": 8166666,
+    "codecStatus": "submitted_only",
+    "urlSha256": "1ab802a4552c2ac807d3d1f42d4f0a748c2f7e3c75d411415c9856ea80534a02",
+    "contentSha256": "cb3136174429749968d28de77bd6846cdb1c6f5aaf5d94b0e13aa4f15092dd44",
+    "apkSha256": "765674fb2507a4dc7ca503bc627dbc90c99240ddd46400994d2e62d14b5f90d8",
+    "startedAt": "2026-12-26T03:32:13.468341+00:00",
+    "androidApi": 23,
+    "engine": "MediaExtractor + MediaCodec + SurfaceView",
+    "transport": "offline_apk_asset",
+    "sourceFps": 6,
+    "screenshots": [
+      {
+        "file": "0-0.png",
+        "sha256": "86c89f6104e5e3e35f23f28d64f3240377961a5c970bb58251bce03d6c1f147d",
+        "frameIndex": 10,
+        "mae": 3.2809
+      },
+      {
+        "file": "0-1.png",
+        "sha256": "19a890e5f89fdf32168279f04fa110697373a7e9fbb799433a82511aa36ea10e",
+        "frameIndex": 26,
+        "mae": 3.3491
+      }
+    ],
+    "status": "visible_progress"
+  },
+  {
+    "index": 1,
+    "width": 1000,
+    "height": 568,
+    "durationUs": 8000000,
+    "mime": "video/avc",
+    "decoder": "OMX.google.h264.decoder",
+    "eos": true,
+    "elapsedMs": 12676,
+    "firstOutputMs": 920,
+    "framesSubmitted": 48,
+    "renderCallbacks": 0,
+    "firstPtsUs": 333333,
+    "lastPtsUs": 8166666,
+    "codecStatus": "submitted_only",
+    "urlSha256": "d3b5627c3052a6cafb82cab481cc14f7777fd53beebb6822653aba00e0d94f91",
+    "contentSha256": "f80fed9f4fdf4dd84851784710778d0416b5174bbed2b6b7c10a6ab89834f1d3",
+    "apkSha256": "765674fb2507a4dc7ca503bc627dbc90c99240ddd46400994d2e62d14b5f90d8",
+    "startedAt": "2026-12-26T03:32:13.468341+00:00",
+    "androidApi": 23,
+    "engine": "MediaExtractor + MediaCodec + SurfaceView",
+    "transport": "offline_apk_asset",
+    "sourceFps": 6,
+    "screenshots": [
+      {
+        "file": "1-0.png",
+        "sha256": "cc2458a5ea0ce9efe70b396f98f23c9c9b096ea94581c085daeae15b00e95d10",
+        "frameIndex": 11,
+        "mae": 3.2194
+      },
+      {
+        "file": "1-1.png",
+        "sha256": "471d72a4b33bea5321fb89e837a23c9b6043b370d7d5b0660f950b0000226d44",
+        "frameIndex": 29,
+        "mae": 3.5245
+      }
+    ],
+    "status": "visible_progress"
+  }
+]

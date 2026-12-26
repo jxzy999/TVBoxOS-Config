@@ -1,0 +1,12 @@
+{
+  "L05-S054": {
+    "hash": "06bcf31d2fdbc8572d3e8ed6fb961b87eacb984d8b7da2238f76baa90f6bd9ec",
+    "dep": "19ca20400ffa9c32fd31d63ba91b1ac2d9809dabfa7b1288b33fe0bfc98625aa",
+    "note": "启动阶段超时"
+  },
+  "L05-S055": {
+    "hash": "8f2a5123a1e41c1957b901de24c217de810ce0e24f26caff200a6677efff7460",
+    "dep": "19ca20400ffa9c32fd31d63ba91b1ac2d9809dabfa7b1288b33fe0bfc98625aa",
+    "note": "包名不匹配后退出"
+  }
+}

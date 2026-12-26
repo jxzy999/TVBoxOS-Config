@@ -1,0 +1,29 @@
+{
+  "api": 23,
+  "abi": "armeabi-v7a",
+  "package": "com.github.tvbox.osc.jun.x3",
+  "versionName": "1.1.3",
+  "transport": "offline_adb_reverse",
+  "sourceSha256": "925e891dd8663ee89c75c6e6daa5d81f9add2420d2c194df9dbd191da024f974",
+  "appCacheSha256": "925e891dd8663ee89c75c6e6daa5d81f9add2420d2c194df9dbd191da024f974",
+  "httpRequest": {
+    "at": "2026-12-26T03:48:14+00:00",
+    "path": "/config.json",
+    "fullSha256": "925e891dd8663ee89c75c6e6daa5d81f9add2420d2c194df9dbd191da024f974",
+    "first": 0,
+    "last": 5361,
+    "size": 5362
+  },
+  "sourceCounts": {
+    "lives": 12,
+    "parses": 0,
+    "sites": 16
+  },
+  "displayedHomeSite": "影视 | 电影天堂",
+  "screenshots": {
+    "input.png": "4003d7f414dd78ac942feac8caf3e936ebb39605b346d44ee82df0d0a7a8f6f3",
+    "loaded.png": "f66ffb13b1a37407a71ecfcd7b10455214a9f1636cfd944f58ca0fca2d20e2e8"
+  },
+  "status": "CONFIG_CACHED_AND_HOME_SHOWN",
+  "onlinePlayback": false
+}

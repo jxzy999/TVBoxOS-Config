@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.x3.playlists">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="23" />
+    <application android:allowBackup="false" android:label="X3 playlist QA">
+        <activity android:name=".Replay" android:screenOrientation="landscape" android:exported="true"/>
+    </application>
+</manifest>

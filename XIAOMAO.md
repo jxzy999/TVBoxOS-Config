@@ -1,24 +1,28 @@
 # 给小毛的任务说明
 
-每次触发时只更新一次 [TVBoxOS-Config 的公开订阅](https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/config.json)。按用户指定的频率运行。无需启动常驻服务或另建定时器。
+## X3 任务
 
-## 运行一次
+每次触发执行一轮[多仓核验](audit/README.md)，使用 Python 3.11+ 和新的私有目录。先更新目录与证据，再用 `python3 -m audit_tools.release "$W"` 生成本地预览。汇报站点、清单、实播通过和待复核数量。缺少隔离模拟器、审核记录或当轮日志时，保留[当前公开订阅](https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/config.json)，列出未完成步骤。
+
+只有明确获准发布且逐条审核通过后才执行文档中的 `--approvals … --push`。通用任务和 X3 共用 `publish` 分支。不要用 `app.py publish --push`、旧版本回退或直接提交预览替代 X3 核验。无需启动常驻服务或另建定时器。
+
+## 通用采集任务的本地预览
 
 在这台云电脑上执行以下命令。
 
 ```bash
-cd /workspace/TVBoxOS-Config && python3 app.py publish --push
+cd /workspace/TVBoxOS-Config && python3 app.py publish
 ```
 
-如果使用另一台电脑，准备 Python 3.10 以上版本、Git 和具有本仓库写权限的 Git 登录环境。首次使用时克隆源码，后续复用同一目录。
+如果使用另一台电脑，准备 Python 3.10 以上版本和 Git。首次使用时克隆源码，后续复用同一目录。
 
 ```bash
 git clone --branch feature/video-discovery https://github.com/jxzy999/TVBoxOS-Config.git
 cd TVBoxOS-Config
-python3 app.py publish --push
+python3 app.py publish
 ```
 
-- 始终在源码分支运行。程序会读取远端 `publish` 分支，只在生成文件变化时提交。无需执行 `git add`、切换到 `publish`、手工提交或强制推送。不要把凭据写入远端地址、配置或日志。
+- 始终在源码分支运行。只有明确获准发布通用订阅后，才可使用有仓库写权限的 Git 环境。发布时程序会读取远端 `publish` 分支，只在生成文件变化时提交。无需执行 `git add`、切换到 `publish`、手工提交或强制推送。不要把凭据写入远端地址、配置或日志。
 - 默认使用 `config.publish.example.json`。用户指定本地配置后，每次都追加 `--config config.publish.local.json`。不要自行扩大允许的来源或启用插件。
 - 请持久保存 `data/publish/`。临时工作区可用 `--data /持久目录/tvbox-publish`，所有命令使用同一路径。此目录包含本地历史、复查记录和任务锁，不能提交到 GitHub，也不能与局域网同步共用。
 
@@ -37,7 +41,7 @@ python3 app.py publish --history
 
 前者列出尚待审核的地址，后者列出本地采集版本。二者均不执行采集或推送。`data/publish/last-run.json` 记录最近一次生成任务，`candidates.json` 只统计待审核的视频来源，`preview.zip` 是最近一次成功生成的预览，可能与线上版本不同。
 
-需要恢复旧内容时，先暂停定时更新，选定本地版本号。以下示例中的 `1` 要替换为实际编号。第一行重建预览，确认后第二行才发布。不会重新抓取，也不会改写 Git 历史。已移出当前允许范围的来源不会恢复。
+仅在明确要求回退通用订阅时，先暂停定时更新，选定本地版本号。以下示例中的 `1` 要替换为实际编号。第一行重建预览，核实线上版本与发布授权后才执行第二行。不会重新抓取，也不会改写 Git 历史。已移出当前允许范围的来源不会恢复。
 
 ```bash
 python3 app.py publish --from-version 1

@@ -1,0 +1,174 @@
+{
+  "checkedAt": "2026-12-26T03:52:46+00:00",
+  "api": 23,
+  "abi": "armeabi-v7a",
+  "test": "TxtSubscribe.parseToJsonArray",
+  "playback": false,
+  "parserSha256": "f51014570dc918b8a28a07e9d0e62a6e6cd0f14b8e4732db54f6aa538ae48612",
+  "defaultConfigSha256": "4e15f996ede8a95fc0fe57b17023cb976308c3c8ba9db9e3cd6ec9f4d8401162",
+  "gsonSha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
+  "results": [
+    {
+      "id": "L05-L002",
+      "sha256": "fa17ef8214b22d710da7565df62e4f51eb9ed99ab0fbbfb0dbff4ee4b56ccad0",
+      "groups": 87,
+      "channels": 4358,
+      "urls": 6248,
+      "status": "PARSED",
+      "elapsedMs": 78523
+    },
+    {
+      "id": "L07-L001",
+      "sha256": "6c3cdaadcaf51ad3ba73259a1dbc9859d34e695f8f8303045c2b0c68d2f871b2",
+      "groups": 5,
+      "channels": 275,
+      "urls": 783,
+      "status": "PARSED",
+      "elapsedMs": 6670
+    },
+    {
+      "id": "L07-L002",
+      "sha256": "f58e9b08a99863379971b30dcf7abbe2f7198c81e8105d66b6c32ef2dbd0e6d7",
+      "groups": 4,
+      "channels": 122,
+      "urls": 122,
+      "status": "PARSED",
+      "elapsedMs": 1727
+    },
+    {
+      "id": "L07-L003",
+      "sha256": "198b32142b96b4a299bc6a127e4fe01d63b0e8fc92db1627b52381c2fb24fac2",
+      "groups": 4,
+      "channels": 953,
+      "urls": 973,
+      "status": "PARSED",
+      "elapsedMs": 65394
+    },
+    {
+      "id": "L07-L004",
+      "sha256": "e4100479af5c07f07bfab70972d54b749c124a2462d5308b2be0fe6b2ada17b8",
+      "groups": 4,
+      "channels": 919,
+      "urls": 919,
+      "status": "PARSED",
+      "elapsedMs": 42395
+    },
+    {
+      "id": "L07-L005",
+      "sha256": "fe22e437b66bce93cba42c409bd5fa7971ca57009d0973cca87a1974a325f8d9",
+      "groups": 6,
+      "channels": 458,
+      "urls": 539,
+      "status": "PARSED",
+      "elapsedMs": 18647
+    },
+    {
+      "id": "L08-L001",
+      "sha256": "f58e9b08a99863379971b30dcf7abbe2f7198c81e8105d66b6c32ef2dbd0e6d7",
+      "groups": 4,
+      "channels": 122,
+      "urls": 122,
+      "status": "PARSED",
+      "elapsedMs": 987
+    },
+    {
+      "id": "L10-L001",
+      "sha256": "f58e9b08a99863379971b30dcf7abbe2f7198c81e8105d66b6c32ef2dbd0e6d7",
+      "groups": 4,
+      "channels": 122,
+      "urls": 122,
+      "status": "PARSED",
+      "elapsedMs": 771
+    },
+    {
+      "id": "L10-L002",
+      "sha256": "bb53b4c3fb4c0c2d6dfd3864faa23bb5a2e691c4c49d2fffce5e6264e460b96e",
+      "groups": 6,
+      "channels": 112,
+      "urls": 188,
+      "status": "PARSED",
+      "elapsedMs": 2162
+    },
+    {
+      "id": "L14-L001",
+      "sha256": "642a23605a7a442228a5c1c4d8124a293c67c5ea442cdd892eb8737344c60f49",
+      "groups": 11,
+      "channels": 894,
+      "urls": 1073,
+      "status": "PARSED",
+      "elapsedMs": 14358
+    },
+    {
+      "id": "L17-L001",
+      "sha256": "f58e9b08a99863379971b30dcf7abbe2f7198c81e8105d66b6c32ef2dbd0e6d7",
+      "groups": 4,
+      "channels": 122,
+      "urls": 122,
+      "status": "PARSED",
+      "elapsedMs": 1629
+    },
+    {
+      "id": "L17-L002",
+      "sha256": "bb53b4c3fb4c0c2d6dfd3864faa23bb5a2e691c4c49d2fffce5e6264e460b96e",
+      "groups": 6,
+      "channels": 112,
+      "urls": 188,
+      "status": "PARSED",
+      "elapsedMs": 1591
+    },
+    {
+      "id": "L17-L004",
+      "sha256": "198b32142b96b4a299bc6a127e4fe01d63b0e8fc92db1627b52381c2fb24fac2",
+      "groups": 4,
+      "channels": 953,
+      "urls": 973,
+      "status": "PARSED",
+      "elapsedMs": 66190
+    },
+    {
+      "id": "L17-L005",
+      "sha256": "e4100479af5c07f07bfab70972d54b749c124a2462d5308b2be0fe6b2ada17b8",
+      "groups": 4,
+      "channels": 919,
+      "urls": 919,
+      "status": "PARSED",
+      "elapsedMs": 38174
+    },
+    {
+      "id": "L17-L006",
+      "sha256": "b441b3d20ab08edb6046f92772a162b7fd49a8f427e9df9595f2e7650f1ebcb5",
+      "groups": 13,
+      "channels": 185,
+      "urls": 189,
+      "status": "PARSED",
+      "elapsedMs": 1660
+    },
+    {
+      "id": "L17-L007",
+      "sha256": "fe22e437b66bce93cba42c409bd5fa7971ca57009d0973cca87a1974a325f8d9",
+      "groups": 6,
+      "channels": 458,
+      "urls": 539,
+      "status": "PARSED",
+      "elapsedMs": 19860
+    },
+    {
+      "id": "L18-L001",
+      "sha256": "b2700d5f43a0adb68b60dba05ab678d57e5b58067776daa64e747285e316942f",
+      "groups": 9,
+      "channels": 128,
+      "urls": 128,
+      "status": "PARSED",
+      "elapsedMs": 148
+    },
+    {
+      "id": "L18-L002",
+      "sha256": "5951bb6e8c7a5f5b4a30996b991e7ee56ae41d94e503c9fac4e9ea8957a867e3",
+      "groups": 40,
+      "channels": 610,
+      "urls": 1619,
+      "status": "PARSED",
+      "elapsedMs": 31086
+    }
+  ]
+}
