@@ -9508,3 +9508,15 @@ L08-S040,e4db185f1d40ddedc3bfaf264d6ffcbd26806bc89b841b7ee1af2145760947b2,2026-1
 L08-S041,53df8f8d4264ecb7ee95dd5e51432100aaa33556af12b489dce9707f6fe526a4,2026-12-26T13:45:52Z,Linux 联网,公开分类文件转换出21个栏目，缺少可核对的公开栏目请求，未取视频,适配/bili.public,083-public-menus
 L08-S042,f1340f2be4ba07e8a1f0f8bf3f13fa72c70b9a74fdbf40a650af488ddd0fd8fd,2026-12-26T13:45:52Z,Linux 联网,公开分类文件转换出25个栏目，复用站点访问限制记录，未取视频,适配/bili.public,083-public-menus
 L17-S070,9da23a547278515a7e9d5caaa5189b5d9a48c43132fb225c679ac4d034a83e12,2026-12-26T13:45:52Z,Linux 联网,限长解包后的分类文件转换出39个栏目，复用站点访问限制记录，未取视频,适配/bili.public,083-public-menus
+L17-S071,8471b209974a8120a18e3f5582b17db85f9bb7e439f433fe5ff5e70ae895f18c,2026-12-26T13:43:45Z,Linux 联网,OK,适配/bili.public/请求1,084-public-menus
+L17-S072,f475261cf6f2f1826529110bad583c8da30c7fe6afec0aea3be78bb7be45f636,2026-12-26T13:43:57Z,Linux 联网,HTTP_503,适配/bili.public/请求1,084-public-menus
+L17-S073,7312fa2adf3b70524f3882a7124387099f7d95676f44c196ac88037e10dea210,2026-12-26T13:44:13Z,Linux 联网,OK,适配/bili.public/请求1,084-public-menus
+L17-S075,dbde2defda4db2c34207360f4e61b380796eb91e08584ce5d2a1fbddb3722dc1,2026-12-26T13:44:13Z,Linux 联网,OK,适配/bili.public/请求1,084-public-menus
+L17-S074,9a55ca47fdddc21be59977680949776fa5508ef7e1c7c3e4a015eac1bcfdfcc3,2026-12-26T13:44:14Z,Linux 联网,OK,适配/bili.public/请求1,084-public-menus
+L17-S076,0d1b01390e1053b567d3c7a0d8995a0e678a018d71fabd57cdd05cad4a0b6e7c,2026-12-26T13:44:22Z,Linux 联网,OK,适配/bili.public/请求1,084-public-menus
+L17-S071,8471b209974a8120a18e3f5582b17db85f9bb7e439f433fe5ff5e70ae895f18c,2026-12-26T13:45:56Z,Linux 联网,限长解包后的分类文件转换出8个栏目，复用站点访问限制记录，未取视频,适配/bili.public,084-public-menus
+L17-S072,f475261cf6f2f1826529110bad583c8da30c7fe6afec0aea3be78bb7be45f636,2026-12-26T13:45:56Z,Linux 联网,上游菜单文件获取失败，未确认目录和播放功能,适配/bili.public,084-public-menus
+L17-S073,7312fa2adf3b70524f3882a7124387099f7d95676f44c196ac88037e10dea210,2026-12-26T13:45:56Z,Linux 联网,限长解包后的分类文件转换出14个栏目，复用站点访问限制记录，未取视频,适配/bili.public,084-public-menus
+L17-S074,9a55ca47fdddc21be59977680949776fa5508ef7e1c7c3e4a015eac1bcfdfcc3,2026-12-26T13:45:56Z,Linux 联网,限长解包后的分类文件转换出18个栏目，缺少可核对的公开栏目请求，未取视频,适配/bili.public,084-public-menus
+L17-S075,dbde2defda4db2c34207360f4e61b380796eb91e08584ce5d2a1fbddb3722dc1,2026-12-26T13:45:56Z,Linux 联网,限长解包后的分类文件转换出21个栏目，缺少可核对的公开栏目请求，未取视频,适配/bili.public,084-public-menus
+L17-S076,0d1b01390e1053b567d3c7a0d8995a0e678a018d71fabd57cdd05cad4a0b6e7c,2026-12-26T13:45:56Z,Linux 联网,限长解包后的分类文件转换出25个栏目，复用站点访问限制记录，未取视频,适配/bili.public,084-public-menus

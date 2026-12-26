@@ -91,5 +91,35 @@
     "hash": "9da23a547278515a7e9d5caaa5189b5d9a48c43132fb225c679ac4d034a83e12",
     "ref": "6b52dc38f8ff3a80f4bdb5c400b547cf1470136856975ea4500a58cae80c6806",
     "size": 8474
+  },
+  "L17-S071": {
+    "body": "e0176bb2a3210e166c6ae551ee1090456249c1dd1e3a38e4e219ebfcbf7e6dff",
+    "hash": "8471b209974a8120a18e3f5582b17db85f9bb7e439f433fe5ff5e70ae895f18c",
+    "ref": "0c250fc0303c4628bfd1881d291f2415013c947baf9727c2dafc3594496b8548",
+    "size": 2126
+  },
+  "L17-S073": {
+    "body": "2ad2067ab8cb84437566d2571a52a1bb57bc67cf9090b6336855bfa1d0c1c950",
+    "hash": "7312fa2adf3b70524f3882a7124387099f7d95676f44c196ac88037e10dea210",
+    "ref": "cfe7ecbdc7b5d5a3c5729af1d7eb0f77f4e6bc20c9b2d08a45b0bb79cfe3311a",
+    "size": 448
+  },
+  "L17-S074": {
+    "body": "2b797c80046e917c649214fec0f5ea03263b364bd3c10e30f6bb4cf882478601",
+    "hash": "9a55ca47fdddc21be59977680949776fa5508ef7e1c7c3e4a015eac1bcfdfcc3",
+    "ref": "ca2090272574285efddef0c1185a167f3ddd09025ae8804150ab5d0d518d27da",
+    "size": 691
+  },
+  "L17-S075": {
+    "body": "c8026a560d2e1f0c91d9d61a3c4660af27380f2e0464146ad19317bb07b677e1",
+    "hash": "dbde2defda4db2c34207360f4e61b380796eb91e08584ce5d2a1fbddb3722dc1",
+    "ref": "8b904fbeacdb4f72d683bdce8e74fb62a9551236b82d2915ecb88a1c9fa88bb4",
+    "size": 1652
+  },
+  "L17-S076": {
+    "body": "104f9f498d75dd9fddec959c9cea73f1be20feb9fc11c737828bcc12d1b881f0",
+    "hash": "0d1b01390e1053b567d3c7a0d8995a0e678a018d71fabd57cdd05cad4a0b6e7c",
+    "ref": "ba69de63e83620c0a4ef86109bebcc2c86dfe83c48ecd8d2d5d92bbb8105dad2",
+    "size": 1717
   }
 }
