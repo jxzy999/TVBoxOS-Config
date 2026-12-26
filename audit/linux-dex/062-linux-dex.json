@@ -1,0 +1,157 @@
+{
+  "batch": "062-linux-dex",
+  "entries": [
+    {
+      "at": "2026-12-26T13:26:30Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "1ee7348b86996673ebb094d09f5e5bc3e3206be474b65479c5588fe12827261d",
+      "id": "L14-S065",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 615,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:30Z"
+    },
+    {
+      "at": "2026-12-26T13:26:31Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "80f942a8659c838769c25a7551e9174fc03c68c7887910f82e26123dcc1a8ed9",
+      "id": "L14-S066",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 943,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:30Z"
+    },
+    {
+      "at": "2026-12-26T13:26:32Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "10cf31cac8480920b55030d47e0a57b3425d3a015ea1f2aad395bf3bc9a928e2",
+      "id": "L14-S067",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1589,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:30Z"
+    },
+    {
+      "at": "2026-12-26T13:26:32Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "81744840d54d9c799ec4d1df19ac5ea0dfbebdeaec33706b749175e4b88ba214",
+      "id": "L14-S068",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1569,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:30Z"
+    },
+    {
+      "at": "2026-12-26T13:26:32Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "da3c084da6efcc9620c4aca6dc240ba0178d3dcb4c1f523d43897674d8b74c6c",
+      "id": "L14-S069",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1565,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:30Z"
+    },
+    {
+      "at": "2026-12-26T13:26:32Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "c0f4590f3b72355a154df6f6e34b3406104b37ba00271fa40c3d846b45a94d32",
+      "id": "L14-S075",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "extOmitted": true,
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1217,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:31Z"
+    },
+    {
+      "at": "2026-12-26T13:26:33Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "24e5441025908bb3f26b71c65fd30c10d39e88d91d6101954e69220a6c94c2c2",
+      "id": "L14-S082",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1220,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:32Z"
+    },
+    {
+      "at": "2026-12-26T13:26:33Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "99e181452aee79a041e05f4f43bd006fafa6de9410b0b649e0bc50b330f5a8c2",
+      "id": "L14-S086",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1364,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:32Z"
+    },
+    {
+      "at": "2026-12-26T13:26:33Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "ec1da873dbecedbfd222f5361d133071398a614608485924d4134bbaa37dd6e3",
+      "id": "L14-S088",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1363,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:32Z"
+    },
+    {
+      "at": "2026-12-26T13:26:33Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "c2c6ee0991fb8d29b82642adfba81d5fc5c356f0e1c2c981a9a7db579c2255cf",
+      "id": "L14-S089",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1267,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:32Z"
+    }
+  ],
+  "version": 1
+}
