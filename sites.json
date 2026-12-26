@@ -117,5 +117,24 @@
     }
   ],
   "parses": [],
-  "sites": []
+  "sites": [
+    {
+      "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+      "filterable": 0,
+      "key": "x3_cms_662ecff9666ccdd6",
+      "name": "影视 | 率率[直连]",
+      "quickSearch": 0,
+      "searchable": 0,
+      "type": 1
+    },
+    {
+      "api": "http://sdzyapi.com/api.php/provide/vod/",
+      "filterable": 0,
+      "key": "x3_cms_1639ff6282072f66",
+      "name": "闪电资源(切)",
+      "quickSearch": 0,
+      "searchable": 0,
+      "type": 1
+    }
+  ]
 }
