@@ -1,0 +1,182 @@
+{
+  "batch": "063-linux-dex",
+  "entries": [
+    {
+      "at": "2026-12-26T13:26:33Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "eb0a074300da5d8d0a12401d30c7dcc10a2667258a3c2d30625dd4fa784812d8",
+      "id": "L14-S090",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 425,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:33Z"
+    },
+    {
+      "at": "2026-12-26T13:26:36Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "e020f3771cc53fbe4d7df25d1a57f56ea43b229ade7e115f2baa6b8309c7cae1",
+      "id": "L14-S091",
+      "jvm": {
+        "category": {
+          "ms": 1853,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 3,
+          "ms": 78,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "ms": 0,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 2792,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:33Z"
+    },
+    {
+      "at": "2026-12-26T13:26:34Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "27b544f10a74b9b8a17bee77b650afb54e8fe3a05bbd87970ff93c424cbc04ed",
+      "id": "L14-S093",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "extOmitted": true,
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1042,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:33Z"
+    },
+    {
+      "at": "2026-12-26T13:26:34Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "c0034abcaa1a28c94efe32098d9ce05acabea8fc5d6071e89ad94f8f027570dc",
+      "id": "L14-S094",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "extOmitted": true,
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1091,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:33Z"
+    },
+    {
+      "at": "2026-12-26T13:26:34Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "9a8e234694185cf83db7681fe37854286cf4d796d8c2e68948b5dc26fb3e5dee",
+      "id": "L14-S095",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "extOmitted": true,
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1021,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:33Z"
+    },
+    {
+      "at": "2026-12-26T13:26:35Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "75ae21159a605b9e3af6c6873fcbb452d3e1a67ce281ec77175c545579c47403",
+      "id": "L14-S096",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "extOmitted": true,
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 492,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:34Z"
+    },
+    {
+      "at": "2026-12-26T13:26:35Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "434bd18fdc94c06ee905e34b9ac9549407f2b7ebb688c85df5938715d26db832",
+      "id": "L14-S097",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "extOmitted": true,
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 662,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:34Z"
+    },
+    {
+      "at": "2026-12-26T13:26:35Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "3af4b7dc431d09e7b53e431bf7dc122e509a00ee17fccf6fc3c957e90ac9a444",
+      "id": "L14-S098",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "extOmitted": true,
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 554,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:34Z"
+    },
+    {
+      "at": "2026-12-26T13:26:35Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "9f0477bcba544634f1a23f14007a57ffb867e72214ee2455e9bc9624511eac18",
+      "id": "L14-S099",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "extOmitted": true,
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 433,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:35Z"
+    },
+    {
+      "at": "2026-12-26T13:26:35Z",
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "48b56ca968f992cae35fd1f52bd19ca0fc8a1e68e0f84b618db27a1ff06a99ea",
+      "id": "L14-S100",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "extOmitted": true,
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 429,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:35Z"
+    }
+  ],
+  "version": 1
+}
