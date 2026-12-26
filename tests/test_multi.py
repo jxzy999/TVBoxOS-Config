@@ -419,6 +419,9 @@ class PublicLabs(TestCase):
             page.assert_called_once()
             data = json.loads(path.read_bytes())
             self.assertEqual((data["state"], data["previous_status"], data["at"]), ("OK", "HTTP_429", 130001))
+            inventory(self.work, [BASE + "sample.json"], self.work / "review")
+            report = (self.work / "review/upstreams.csv").read_text(encoding="utf-8-sig")
+            self.assertIn("1970-01-02T12:06:41Z,HTTP_429,", report)
 
     def test_candidate_alias_redaction(self):
         manifest = [dict(repo="org/tvbox", branch="master"), dict(repo="org/private", branch="main")]

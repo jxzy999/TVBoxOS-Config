@@ -18,7 +18,25 @@ LABS = {"gitlab.com": "gitlab", "jihulab.com": "jihu"}
 HERE = Path(__file__).resolve().parent
 REPO = re.compile(r"[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)+")
 BRANCH = re.compile(r"[A-Za-z0-9._-]+")
-HEADER = ["项目编号", "托管平台", "公开项目地址", "读取分支", "目录状态", "候选文件数", "当前刷新起点数"]
+HEADER = [
+    "项目编号",
+    "托管平台",
+    "公开项目地址",
+    "读取分支",
+    "目录状态",
+    "候选文件数",
+    "当前刷新起点数",
+    "目录记录 UTC",
+    "上次目录状态",
+    "上次目录记录 UTC",
+]
+
+
+def directory_record(path):
+    record = json.loads(path.read_bytes())
+    # Historical scanner batches stored the receipt time only on the file.
+    record.setdefault("at", int(path.stat().st_mtime))
+    return record
 
 
 def public_root(host, repo, branch):
@@ -61,13 +79,13 @@ def directory_rows(work, host):
             for row in json.loads(manifest.read_bytes()):
                 docs[row["repo"].casefold()] = dict(row, state="PENDING")
         for path in sorted((work / "trees").glob("*.json")):
-            row = json.loads(path.read_bytes())
+            row = directory_record(path)
             docs[row["repo"].casefold()] = row
         return list(docs.values())
     folder = work / (LABS[host] + "-trees")
     documents = {i: dict(row, state="PENDING") for i, row in pages(work, host).items()}
     for p in folder.glob("*.json"):
-        r = json.loads(p.read_bytes())
+        r = directory_record(p)
         if r.get("id") in documents:
             documents[r["id"]] = r
     return list(documents.values())
@@ -105,6 +123,9 @@ def inventory(work, seeds, out, *, now=None):
                     state,
                     n,
                     seed_counts.get(key, 0),
+                    iso(r.get("at")),
+                    r.get("previous_status", ""),
+                    iso(r.get("previous_recorded")),
                 )
             )
         platform_counts[host] = dict(
