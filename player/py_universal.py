@@ -89,7 +89,7 @@ def validate(rule):
     ops = rule["operations"]
     if (
         type(ops) is not dict
-        or set(ops) != {"home", "category", "item", "search", "detail", "play", "media"}
+        or set(ops) - {"tabs"} != {"home", "category", "item", "search", "detail", "play", "media"}
         or not _path(ops["home"])
         or not _template(ops["item"], ("id",))
         or (
@@ -117,6 +117,18 @@ def validate(rule):
         or ((ops["play"] == "webview") == bool(ops["media"]))
     ):
         raise ValueError("Unsupported operation or media policy")
+    if "tabs" in ops:
+        tabs = ops["tabs"]
+        if (
+            "{line}" not in ops["detail"]
+            or type(tabs) is not dict
+            or set(tabs) != {"layout", "exclude"}
+            or tabs["layout"] != "parallel"
+            or type(tabs["exclude"]) is not list
+            or not 1 <= len(tabs["exclude"]) <= 24
+            or any(not _label(v) or len(v) > 40 for v in tabs["exclude"])
+        ):
+            raise ValueError("Invalid tab selection")
     seen = set()
     for group in ops["category"]:
         if (
@@ -172,6 +184,13 @@ class _Page(HTMLParser):
         self.anchors, self.media, self.documents = [], [], []
         self.title = []
         self._a = None
+        self._divs = 0
+        self._tab_depth = None
+        self._label_depth = None
+        self._spans = 0
+        self._headings = []
+        self._tabs = []
+        self._invalid_tabs = False
         self._in_title = self._ld = self._video = False
         self._snippet = []
         self.feed(data.decode("utf-8-sig", errors="replace"))
@@ -179,11 +198,30 @@ class _Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attr = dict(attrs)
+        classes = (attr.get("class") or "").split()
+        if tag == "div":
+            self._divs += 1
+            if "episode-list" in classes:
+                if self._tab_depth is not None or len(self._tabs) >= 96:
+                    self._invalid_tabs = True
+                else:
+                    self._tab_depth = self._divs
+                    self._tabs.append([])
+        elif tag == "span":
+            self._spans += 1
+            if "source-item-label" in classes:
+                if self._label_depth is not None or len(self._headings) >= 96:
+                    self._invalid_tabs = True
+                else:
+                    self._label_depth = self._spans
+                    self._headings.append([])
         if tag == "title":
             self._in_title = True
         elif tag == "a" and len(self.anchors) < 6000:
             self._a = [attr.get("href") or "", [attr.get("title") or ""], []]
             self.anchors.append(self._a)
+            if self._tab_depth is not None:
+                self._tabs[-1].append(self._a)
         elif tag == "img" and self._a:
             self._a[1].append(attr.get("alt") or "")
         elif tag == "script" and attr.get("type") == "application/ld+json":
@@ -197,6 +235,14 @@ class _Page(HTMLParser):
             self.media.append(attr["src"])
 
     def handle_endtag(self, tag):
+        if tag == "div":
+            if self._tab_depth == self._divs:
+                self._tab_depth = None
+            self._divs = max(0, self._divs - 1)
+        elif tag == "span":
+            if self._label_depth == self._spans:
+                self._label_depth = None
+            self._spans = max(0, self._spans - 1)
         if tag == "title":
             self._in_title = False
         elif tag == "a":
@@ -214,6 +260,8 @@ class _Page(HTMLParser):
                     pass
 
     def handle_data(self, data):
+        if self._label_depth is not None:
+            self._headings[-1].append(data)
         if self._ld:
             self._snippet.append(data)
         elif self._in_title:
@@ -221,14 +269,38 @@ class _Page(HTMLParser):
         elif self._a and data.strip():
             self._a[2].append(data.strip())
 
-    def links(self, origin, template, field):
+    def _selected(self, tabs):
+        if tabs is None:
+            return [(None, item) for item in self.anchors]
+        if (
+            self._invalid_tabs
+            or self._tab_depth is not None
+            or self._label_depth is not None
+            or not self._headings
+            or len(self._tabs) != len(self._headings)
+        ):
+            return []
+        blocked = {v.casefold().strip() for v in tabs["exclude"]}
+        groups = []
+        omitted = set()
+        for tab, (parts, anchors) in enumerate(zip(self._headings, self._tabs), 1):
+            label = _label("".join(parts))
+            if not label:
+                return []
+            if any(word in label.casefold() for word in blocked):
+                omitted.update(v[0] for v in anchors)
+            else:
+                groups.extend((str(tab), v) for v in anchors)
+        return [(tab, v) for tab, v in groups if v[0] not in omitted]
+
+    def links(self, origin, template, field, tabs=None):
         regex = re.escape(template).replace(re.escape("{" + field + "}"), "(" + _ID + ")")
         multiple = field == "episode" and "{line}" in template
         if multiple:
             regex = regex.replace(re.escape("{line}"), "(?P<line>[1-9][0-9]{0,3})")
             regex = regex.replace("(" + _ID + ")", "(?P<episode>" + _ID + ")")
         seen = set()
-        for link, attrib, text in self.anchors:
+        for tab, (link, attrib, text) in self._selected(tabs):
             if not link or len(link) > 512 or "\\" in link or re.search(r"[\s\x00-\x1f]", link):
                 continue
             try:
@@ -238,6 +310,8 @@ class _Page(HTMLParser):
             if not match:
                 continue
             key = (match["line"], match["episode"]) if multiple else match[1]
+            if tab is not None:
+                key = (*key, tab)
             if key in seen:
                 continue
             label = next((v for v in map(_label, attrib + text) if v), "")
@@ -383,6 +457,8 @@ class Spider:
         ):
             raise ValueError("Choose a listed item")
         ident = ids[0]
+        # Never keep stale choices when a detail page changes or fails to load.
+        self._episodes = {k: v for k, v in self._episodes.items() if not k[1].startswith(ident + "_")}
         path = self.ops["item"].format(id=ident)
         page = self._get(path)
         if not _label(" ".join(page.title)):
@@ -393,7 +469,7 @@ class Spider:
         else:
             pattern = self.ops["detail"].replace("{id}", ident)
             items = []
-            for key, label in page.links(self.base, pattern, "episode"):
+            for key, label in page.links(self.base, pattern, "episode", self.ops.get("tabs")):
                 if isinstance(key, tuple):
                     link = pattern.format(line=key[0], episode=key[1])
                 else:
@@ -403,6 +479,8 @@ class Spider:
             flag = "x3_public"
             if isinstance(key, tuple):
                 flag += "_" + key[0]
+                if len(key) == 3:
+                    flag += "_" + key[2]
                 ref = ident + "_" + "_".join(key)
             else:
                 ref = ident + "_" + key

@@ -10289,3 +10289,16 @@ L19-S034,9ee3e1f965394dca871e9803d63a50ee59e2ac4fca082c70f3e6200f52d35bba,2026-1
 L19-S035,b2c4f272c7e1cdcf3b8fa4a6b89bcbdace0097ef1b139db9f664ba9fe6213302,2026-12-26T13:59:18Z,Linux 隔离,入口中断 / ClassNotFoundException / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,161-jvm-hosts
 L19-S036,064cf564e2b3598573bf4b0b581db6a92a22ad74dd5dd7751379cefa3fb05383,2026-12-26T13:59:18Z,Linux 隔离,入口中断 / ClassNotFoundException / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,161-jvm-hosts
 L19-S037,72f279d59dc6985ad39f089732e21386a56312e857a0327505e80aa3c065d500,2026-12-26T13:59:18Z,Linux 隔离,入口中断 / ClassNotFoundException / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,161-jvm-hosts
+L18-S018,c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904,2026-12-26T14:02:43Z,Linux 联网,OK,适配/html.public/请求1,162-host-followup
+L08-S020,1a6be71a683b005d4a26613b3038d4618bda6b3cb24563ba7c148d814c617c6f,2026-12-26T14:02:46Z,Linux 联网,OK,适配/web.observed/请求1,162-host-followup
+L18-S018,c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904,2026-12-26T14:02:50Z,Linux 联网,OK,适配/html.public/请求2,162-host-followup
+L08-S002,eddb007dee089c0872e8b5d649fd5fedd673588dd56b647b0e3b6b1ae0674961,2026-12-26T14:02:54Z,Linux 联网,HTTP_409,适配/web.observed/请求1,162-host-followup
+L18-S018,c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904,2026-12-26T14:03:41Z,Linux 联网,OK,适配/html.public/请求3,162-host-followup
+L18-S018,c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904,2026-12-26T14:03:48Z,Linux 联网,OK,适配/html.public/请求4,162-host-followup
+L18-S018,c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904,2026-12-26T14:04:29Z,Linux 联网,OK,适配/html.public/请求5,162-host-followup
+L18-S018,c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904,2026-12-26T14:07:56Z,Linux 联网,OK,适配/html.public/请求6,162-host-followup
+L18-S018,c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904,2026-12-26T14:08:08Z,Linux 联网,OK,适配/html.public/请求7,162-host-followup
+L08-S002,eddb007dee089c0872e8b5d649fd5fedd673588dd56b647b0e3b6b1ae0674961,2026-12-26T14:08:58Z,Linux 联网,复核插件指向的主页或分类主机，访问规则不允许继续或未能读取，未请求内容,适配/web.observed,162-host-followup
+L08-S020,1a6be71a683b005d4a26613b3038d4618bda6b3cb24563ba7c148d814c617c6f,2026-12-26T14:08:58Z,Linux 联网,复核插件指向的主页或分类主机，访问规则不允许继续或未能读取，未请求内容,适配/web.observed,162-host-followup
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:08:58Z,离线重放,复核原插件公开故事分类的回调格式，列表返回404，保留网页规则及已有样本结果,适配/txb.catalogue,162-host-followup
+L18-S018,c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904,2026-12-26T14:08:58Z,Linux 联网,入口来自插件首页调用，首页80条分类48条，搜索依赖页面表单状态，按原规则排除一条线路，另有19个选项，离线浏览器抽查三页均未获得媒体元素,适配/html.public,162-host-followup

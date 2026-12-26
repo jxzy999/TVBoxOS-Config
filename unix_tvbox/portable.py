@@ -18,6 +18,19 @@ FAMILY = "html.public"
 # Audited shapes, keyed by public origin fingerprint. No site code in the config.
 # These profiles are inferred from observed markup, not from similar site names.
 _PRESETS = {
+    "66be0b123f7d3ba68b84ed6263229b1e72c73e47d57aad47bbfeadc260c6f210": dict(
+        category=[
+            ("电影", "/channel/1.html"),
+            ("连续剧", "/channel/2.html"),
+            ("动漫", "/channel/3.html"),
+            ("综艺纪录", "/channel/4.html"),
+            ("短剧", "/channel/6.html"),
+        ],
+        item="/detail/{id}.html",
+        detail="/play/{id}-{line}-{episode}.html",
+        play="webview",
+        tabs={"layout": "parallel", "exclude": ["4K"]},
+    ),
     "6250cdbcbda54d9d192db24b9aeb775e800c9b499c9708567f4969f370c412b3": dict(
         category=[
             ("电影", "/vodtype/dianying.html"),
@@ -55,7 +68,9 @@ _PRESETS = {
 }
 
 
-def create(origin, *, category, item, play, media=(), home="/", search="disabled", detail="single"):
+def create(
+    origin, *, category, item, play, media=(), home="/", search="disabled", detail="single", tabs=None
+):
     if not allowed(origin) or not all(allowed(v) for v in media):
         raise ValueError("Public origins required")
     ops = dict(
@@ -67,6 +82,8 @@ def create(origin, *, category, item, play, media=(), home="/", search="disabled
         detail=detail,
         media=list(media),
     )
+    if tabs is not None:
+        ops["tabs"] = tabs
     return py_universal.validate(dict(version=1, family=FAMILY, origin=origin, operations=ops))
 
 
@@ -114,7 +131,19 @@ def compile_rule(source, origins, tags):
         spec = _PRESETS.get(universal.fingerprint(base))
         if not spec:
             continue
-        spec = dict(spec)
+        spec = json.loads(json.dumps(spec, ensure_ascii=False))
+        if "tabs" in spec:
+            if (
+                source.digest != "c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904"
+                or data.get("api") != "csp_DyXia"
+            ):
+                continue
+            try:
+                config = json.loads(data.get("ext", ""))
+            except (TypeError, ValueError, RecursionError):
+                continue
+            if config != {"blockedFroms": spec["tabs"]["exclude"]}:
+                continue
         if data.get("searchable", 1) in (0, "0", False):
             spec["search"] = "disabled"
         matches.append(create(base, **spec))

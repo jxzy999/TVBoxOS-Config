@@ -1,0 +1,168 @@
+{
+  "batch": "162-host-followup",
+  "entries": [
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T14:08:58Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T14:02:43Z",
+          "status": "OK",
+          "target": "f42216bc7e45ffed75d128f17c38a7656d078ab6d37bae01d259e4c8925a61c5"
+        },
+        {
+          "at": "2026-12-26T14:02:50Z",
+          "status": "OK",
+          "target": "f04192f977d59ce78de4e7d3ca9a5936913536956e350a6f72cd44a8e9dad4bb"
+        },
+        {
+          "at": "2026-12-26T14:03:41Z",
+          "status": "OK",
+          "target": "b086cba2680a7e94ed926e8a8cefa631314f1f966d30a886d9bab6b08bc2baef"
+        },
+        {
+          "at": "2026-12-26T14:03:48Z",
+          "status": "OK",
+          "target": "d5c19a0b94d575f866337f07a1f972945eed95f0be57c9c8b095b99e6f712757"
+        },
+        {
+          "at": "2026-12-26T14:04:29Z",
+          "status": "OK",
+          "target": "133a802c38a14b6e1f44263023721a9a38f21e060a3ecfd24354e3d6a320c369"
+        },
+        {
+          "at": "2026-12-26T14:07:56Z",
+          "status": "OK",
+          "target": "02f0ff3e55e1ba01c367fbd073e422a023f8d1bb45ddea026eff2513b992a543"
+        },
+        {
+          "at": "2026-12-26T14:08:08Z",
+          "status": "OK",
+          "target": "b5219245708264f76561adfef749bdb20b36f222da5d547db8fc2192e28133bf"
+        }
+      ],
+      "hash": "c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904",
+      "id": "L18-S018",
+      "mode": "Linux 联网",
+      "planHash": "1fe2e366cd688408ebf46816d6c52de6128b2a253fef6202260bcfb6ae1b980a",
+      "reason": "入口来自插件首页调用，首页80条分类48条，搜索依赖页面表单状态，按原规则排除一条线路，另有19个选项，离线浏览器抽查三页均未获得媒体元素",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 48,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 19,
+          "groups": 19,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 19,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 5,
+          "count": 80,
+          "status": "OK"
+        },
+        "manifest": {
+          "status": "OFFLINE_DOM_NO_MEDIA",
+          "tests": 3
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "profile": {
+          "count": 1,
+          "status": "BLOCKED_SOURCE_EXCLUDED"
+        },
+        "resolve": {
+          "direct": 0,
+          "status": "BROWSER_REQUIRED"
+        },
+        "search": {
+          "status": "FORM_STATE_REQUIRED"
+        }
+      }
+    },
+    {
+      "adapter": "web.observed",
+      "at": "2026-12-26T14:08:58Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T14:02:54Z",
+          "status": "HTTP_409",
+          "target": "15ddbdda05381bd3b4fc1e53cb87747cdd2d63294069f0c9dbda51b78ddce58a"
+        }
+      ],
+      "hash": "eddb007dee089c0872e8b5d649fd5fedd673588dd56b647b0e3b6b1ae0674961",
+      "id": "L08-S002",
+      "mode": "Linux 联网",
+      "planHash": "",
+      "reason": "复核插件指向的主页或分类主机，访问规则不允许继续或未能读取，未请求内容",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "status": "ROBOTS_HTTP_409"
+        },
+        "play": {
+          "status": "SKIPPED"
+        }
+      }
+    },
+    {
+      "adapter": "web.observed",
+      "at": "2026-12-26T14:08:58Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T14:02:46Z",
+          "status": "OK",
+          "target": "3164186d7b7cf3bb74311763586a50be9638e4857580f1b3d295d09f7df21f7e"
+        }
+      ],
+      "hash": "1a6be71a683b005d4a26613b3038d4618bda6b3cb24563ba7c148d814c617c6f",
+      "id": "L08-S020",
+      "mode": "Linux 联网",
+      "planHash": "",
+      "reason": "复核插件指向的主页或分类主机，访问规则不允许继续或未能读取，未请求内容",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "home": {
+          "status": "ROBOTS_DENIED"
+        },
+        "play": {
+          "status": "SKIPPED"
+        }
+      }
+    },
+    {
+      "adapter": "txb.catalogue",
+      "at": "2026-12-26T14:08:58Z",
+      "attempts": [],
+      "hash": "d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b",
+      "id": "L12-S097",
+      "mode": "离线重放",
+      "planHash": "",
+      "reason": "复核原插件公开故事分类的回调格式，列表返回404，保留网页规则及已有样本结果",
+      "route": "待确认",
+      "stages": {
+        "category": {
+          "status": "HTTP_404"
+        }
+      },
+      "supplement": true
+    }
+  ],
+  "version": 1
+}

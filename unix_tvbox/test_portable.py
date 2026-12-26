@@ -113,6 +113,38 @@ class Portable(unittest.TestCase):
             with self.assertRaises(ValueError):
                 portable.validate(spec)
 
+    def test_parallel_tabs_respect_site_exclusions_and_duplicate_lines(self):
+        spec = rule()
+        spec["operations"].update(
+            detail="/play/{id}-{line}-{episode}.html", tabs={"layout": "parallel", "exclude": ["4K"]}
+        )
+        headings = b'<span class="source-item-label">HD</span><span class="source-item-label">4k</span><span class="source-item-label">Backup</span>'
+        links = b"".join(
+            b'<div class="episode-list"><a href="/play/8-5-%d.html">Clip</a></div>' % n for n in (1, 2, 3)
+        )
+        other = b'<a href="/play/8-5-2.html">Play now</a>'
+        sp = plugin.Spider(
+            Mock(
+                side_effect=[
+                    LIST,
+                    b"<title>Title</title>" + headings + other + links,
+                    b"<title>Title</title>" + headings + links + links,
+                ]
+            )
+        )
+        sp.init(json.dumps(spec))
+        sp.homeContent(False)
+        item = sp.detailContent(["8"])["list"][0]
+        self.assertEqual(item["vod_play_from"], "x3_public_5_1$$$x3_public_5_3")
+        self.assertNotIn("8_5_2", item["vod_play_url"])
+        self.assertTrue(sp.playerContent("x3_public_5_3", "8_5_3_3", [])["url"].endswith("-3.html"))
+        self.assertFalse(sp.detailContent(["8"])["list"][0]["vod_play_url"])
+        with self.assertRaises(ValueError):
+            sp.playerContent("x3_public_5_3", "8_5_3_3", [])
+        spec["operations"]["tabs"]["exclude"] = []
+        with self.assertRaises(ValueError):
+            portable.validate(spec)
+
     def test_disabled_and_unknown_ids(self):
         s = plugin.Spider(Mock(return_value=LIST))
         spec = rule()
