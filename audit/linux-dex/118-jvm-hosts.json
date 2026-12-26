@@ -1,0 +1,385 @@
+{
+  "batch": "118-jvm-hosts",
+  "entries": [
+    {
+      "at": "2026-12-26T13:56:49Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "7db7bd67728ad1f98f23b105359a6f24de6b4464aa1349257d38773e9cdad395",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "7db7bd67728ad1f98f23b105359a6f24de6b4464aa1349257d38773e9cdad395",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "7db7bd67728ad1f98f23b105359a6f24de6b4464aa1349257d38773e9cdad395",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "7db7bd67728ad1f98f23b105359a6f24de6b4464aa1349257d38773e9cdad395",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "ae493b59da5f6f96f00cdfb3652edcfde89dbf6a8c5247b85ac9b5a700664ccc",
+      "id": "L12-S005",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 538,
+          "status": "JSONException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 2,
+          "status": "JSONException"
+        }
+      },
+      "ms": 1365,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:56:48Z"
+    },
+    {
+      "at": "2026-12-26T13:56:49Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "recent",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "recent",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "ce030dd405878b0e7a869fe7096619b085a732bfd6f7a430b4f0e03c55a55d66",
+      "id": "L12-S006",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 391,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 2,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1147,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:56:48Z"
+    },
+    {
+      "at": "2026-12-26T13:56:53Z",
+      "attempts": [],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "da8a481f0ac80a8b787a0165dd26e318b6a7de435f7329a0457e7dae7602e173",
+      "id": "L12-S007",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "BYTECODE",
+          "ms": 88,
+          "status": "VerifyError"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "BYTECODE",
+          "ms": 11,
+          "status": "VerifyError"
+        },
+        "search": {
+          "component": "BYTECODE",
+          "ms": 3507,
+          "status": "VerifyError"
+        }
+      },
+      "ms": 4717,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:56:48Z"
+    },
+    {
+      "at": "2026-12-26T13:56:49Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 9,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "recent",
+          "via": "https"
+        },
+        {
+          "count": 9,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "recent",
+          "via": "dns"
+        },
+        {
+          "count": 2,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 2,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "43aa92a4a9cba276aa1b4f29b3cedd0ffeb5832de996b0c56192a888c3dd6876",
+      "id": "L12-S008",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "BYTECODE",
+          "ms": 237,
+          "status": "VerifyError"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "BYTECODE",
+          "ms": 5,
+          "status": "VerifyError"
+        },
+        "search": {
+          "component": "BYTECODE",
+          "ms": 6,
+          "status": "VerifyError"
+        }
+      },
+      "ms": 849,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:56:49Z"
+    },
+    {
+      "at": "2026-12-26T13:56:53Z",
+      "attempts": [],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "0a2c12a9bb87e0f47d6cade12cacc7b53cdc6a32da13d13a188beda7546a2829",
+      "id": "L12-S009",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "ms": 1503,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "ms": 1501,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 3569,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:56:49Z"
+    },
+    {
+      "at": "2026-12-26T13:56:50Z",
+      "attempts": [],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "1598600e1e62063c7c13e6af750f9cf0187d8bcecb6c4bb40fe10b4a6127de8a",
+      "id": "L12-S010",
+      "jvm": {
+        "category": {
+          "component": "BYTECODE",
+          "ms": 1,
+          "status": "VerifyError"
+        },
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "count": 0,
+          "groups": 4,
+          "ms": 2,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "BYTECODE",
+          "ms": 82,
+          "status": "VerifyError"
+        },
+        "search": {
+          "component": "BYTECODE",
+          "ms": 1,
+          "status": "VerifyError"
+        }
+      },
+      "ms": 464,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:56:49Z"
+    },
+    {
+      "at": "2026-12-26T13:56:50Z",
+      "attempts": [],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "09ff7da07f047fa5cfa3b91e79f70a276ab6dcb422435623af742b46f9090a0b",
+      "id": "L12-S011",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "component": "BYTECODE",
+          "ms": 24,
+          "status": "VerifyError"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "IllegalArgumentException"
+        }
+      },
+      "ms": 313,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:56:49Z"
+    },
+    {
+      "at": "2026-12-26T13:56:50Z",
+      "attempts": [],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "2de021968068ede94c8c08f107816172c1b3be9985b4f892bc6b95d031557b58",
+      "id": "L12-S012",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "component": "BYTECODE",
+          "ms": 24,
+          "status": "VerifyError"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "IllegalArgumentException"
+        }
+      },
+      "ms": 386,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:56:50Z"
+    },
+    {
+      "at": "2026-12-26T13:56:50Z",
+      "attempts": [],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "e400c67936535706d963d53d683a71df7e729683c3f3210bc417cdd05e7bdca2",
+      "id": "L12-S013",
+      "jvm": {
+        "component": "BYTECODE",
+        "error": "VerifyError",
+        "extOmitted": true,
+        "package": "OK"
+      },
+      "ms": 325,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:56:50Z"
+    },
+    {
+      "at": "2026-12-26T13:56:50Z",
+      "attempts": [],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "de83c140fd2675e473085680a9bf16d5003e25f22796ea32f155c0cb178d9049",
+      "id": "L12-S014",
+      "jvm": {
+        "component": "BYTECODE",
+        "error": "VerifyError",
+        "extOmitted": true,
+        "package": "OK"
+      },
+      "ms": 303,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:56:50Z"
+    }
+  ],
+  "version": 1
+}
