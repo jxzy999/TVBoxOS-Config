@@ -22,6 +22,10 @@ def iso(epoch):
     return datetime.fromtimestamp(int(epoch), UTC).isoformat().replace("+00:00", "Z")
 
 
+def previous_checks(row):
+    return " / ".join(iso(p["at"]) + " " + p["status"] for p in row.get("prior", ()))
+
+
 def write(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf8")
@@ -366,7 +370,7 @@ class Inventory:
                     "保留上轮"
                     if source_id(url) in self.retained
                     else ("本轮" if r["status"] == "OK" else "未读到"),
-                    " / ".join(iso(p["at"]) + " " + p["status"] for p in r.get("prior", [])),
+                    previous_checks(r),
                 )
                 for url, r in sorted(records.items())
             ),

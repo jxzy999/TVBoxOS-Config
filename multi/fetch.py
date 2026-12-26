@@ -34,6 +34,27 @@ def store(path, data):
     tmp.replace(path)
 
 
+def resume_gateway(row):
+    """One retry on a later pass through a private work directory, never a retry loop."""
+    return (
+        row["status"] == "GATEWAY_ERROR"
+        and row["at"] + 180 <= time.time()
+        and not any(p["status"] == "GATEWAY_ERROR" for p in row.get("prior", ()))
+    )
+
+
+def history(row):
+    """Preserve timing and outcome only. No response data or arbitrary headers."""
+    return [*row.get("prior", ()), dict(status=row["status"], at=row["at"])]
+
+
+def save_probe(path, new, prior):
+    if prior:
+        new["prior"] = history(prior)
+    store(path, json.dumps(new, sort_keys=True).encode())
+    return new
+
+
 def text(body):
     return bool(
         body
@@ -57,8 +78,7 @@ class Archive:
     def save(self, url, status, body=b"", target="", observed=None):
         row = dict(url=url, status=status, at=int(observed or time.time()))
         if self.path(url).is_file():
-            old = self.record(url)
-            row["prior"] = [*old.get("prior", []), dict(status=old["status"], at=old["at"])]
+            row["prior"] = history(self.record(url))
         if target and target != url:
             row["target"] = target
         if status == "OK":
@@ -241,10 +261,7 @@ class Pull:
     def cached(self, url):
         if not self.archive.path(url).is_file():
             return False
-        r = self.archive.record(url)
-        if r["status"] == "GATEWAY_ERROR" and r["at"] + 120 <= time.time() and not r.get("prior"):
-            return False
-        return True
+        return not resume_gateway(self.archive.record(url))
 
     def one(self, url):
         if not url or canon(url, readme=True) != url:

@@ -9,6 +9,7 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, mock
+from urllib.parse import urlsplit
 
 from multi import catalog, documents
 from multi.assemble import ROOT
@@ -473,6 +474,69 @@ class MultiFiles(TestCase):
         summary = self.build()
         self.assertEqual(summary["quick_search_sites"], 1)
         self.assertEqual(summary["search"], {"MATCH": 1})
+
+    def test_same_cycle_gateway_recovery_records_all_checks(self):
+        now = int(time.time())
+        old = dict(at=now - 190, status="GATEWAY_ERROR")
+        error = dict(status="GATEWAY_ERROR", categories=0, items=0)
+        self.result.write_bytes(b({"at": old["at"], "url": API, "1": error, "0": error}))
+        site = native(SITE)
+        key = site["key"]
+        url = BASE + "public.m3u"
+        for root, target, info in (
+            ("search", search_url(site), dict(old, matches=0)),
+            ("live-samples", url, dict(old, sample=0)),
+        ):
+            path = self.work / root
+            path.mkdir()
+            (path / (digest(target) + ".json")).write_bytes(b(info))
+
+        def fetch(u):
+            if u == url:
+                return "OK", b"A,https://cdn.example.org/a\nB,https://cdn.example.org/b\n"
+            return "OK", b(dict(list=[dict(vod_id=2, vod_name="中国地理")]))
+
+        with mock.patch.object(Pull, "read", side_effect=fetch) as io:
+            # Offline passes and a paused host cannot mutate the cached result.
+            self.assertEqual(
+                catalog.checks({key: site}, self.work / "catalog")[key]["status"], "GATEWAY_ERROR"
+            )
+            self.assertEqual(
+                catalog.checks(
+                    {key: site}, self.work / "catalog", network=True, hold=[urlsplit(API).hostname]
+                )[key]["status"],
+                "GATEWAY_ERROR",
+            )
+            io.assert_not_called()
+            for _ in range(2):
+                result = catalog.checks({key: site}, self.work / "catalog", network=True)
+                sample({key: site}, result, self.work / "search", network=True)
+                sample_lists([url], self.work / "live-samples", network=True)
+            self.assertEqual(io.call_count, 3)
+        summary = self.build()
+        for name in ("catalogue", "search", "live"):
+            self.assertEqual(summary[name + "_retries"], 1)
+            self.assertEqual(summary[name + "_recoveries"], 1)
+        for name in ("live", "native", "probes"):
+            self.assertIn("GATEWAY_ERROR", (self.out / ("ledger/" + name + ".csv")).read_text())
+
+    def test_gateway_cooldown_and_single_retry(self):
+        folder = self.work / "live-samples"
+        url = BASE + "public.m3u"
+        with (
+            mock.patch.object(Pull, "read", return_value=("GATEWAY_ERROR", b"")) as io,
+            mock.patch("multi.fetch.time.time") as clock,
+        ):
+            for age, calls in [(0, 1), (179, 1), (180, 2), (500, 2)]:
+                clock.return_value = 100000 + age
+                result = sample_lists([url], folder, network=True)
+                self.assertEqual(io.call_count, calls)
+            self.assertEqual(len(result[url]["prior"]), 1)
+        for state in ("HTTP_429", "HTTP_403", "HTTP_503", "HTTP_451", "TXT", "HOST_PAUSED"):
+            (folder / (digest(url) + ".json")).write_bytes(b(dict(at=1, status=state, sample=0)))
+            with mock.patch.object(Pull, "read") as io:
+                sample_lists([url], folder, network=True)
+                io.assert_not_called()
 
     def test_successful_second_refresh(self):
         self.build()

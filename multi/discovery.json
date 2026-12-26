@@ -1,0 +1,39 @@
+{
+  "date_utc": "2026-12-26T17:12:54Z",
+  "scope": "公开项目搜索。只统计候选目录，不代表配置有效或视频可播。",
+  "projects": 5838,
+  "platforms": {
+    "github.com": {
+      "candidate_projects": 5041,
+      "directory_status": {
+        "HTTP_404": 3,
+        "OK": 5035,
+        "ROOT_ONLY": 2,
+        "TOO_LARGE": 1
+      },
+      "candidate_files_found_in": 4968
+    },
+    "gitlab.com": {
+      "candidate_projects": 213,
+      "directory_status": {
+        "HTTP_404": 1,
+        "HTTP_429": 5,
+        "OK": 56,
+        "PENDING": 151
+      },
+      "candidate_files_found_in": 54
+    },
+    "jihulab.com": {
+      "candidate_projects": 584,
+      "directory_status": {
+        "HTTP_404": 3,
+        "OK": 192,
+        "PENDING": 389
+      },
+      "candidate_files_found_in": 188
+    }
+  },
+  "seed_documents": 5654,
+  "seed_projects_or_hosts": 2019,
+  "project_aliases_redacted": 36
+}

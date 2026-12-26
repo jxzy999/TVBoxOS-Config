@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
-from .fetch import Pull, digest, store
+from .fetch import Pull, digest, resume_gateway, save_probe
 from .sites import cms_url
 
 
@@ -66,11 +66,16 @@ def checks(sites, folder: Path, *, network=False, workers=10, timeout=8, hold=()
 
     def check(url):
         path = folder / (digest(url) + ".json")
+        previous = None
         if path.is_file():
             cached = json.loads(path.read_bytes())
             if cached.get("url") != url:
                 raise ValueError("wrong CMS result")
-            return cached
+            if not network or any(cached.get(t, {}).get("status") != "GATEWAY_ERROR" for t in ("0", "1")):
+                return cached
+            previous = dict(cached, status="GATEWAY_ERROR")
+            if not resume_gateway(previous) or urlsplit(url).hostname in client.stop:
+                return cached
         if not network:
             return None
         status, raw = client.read(url)
@@ -78,8 +83,7 @@ def checks(sites, folder: Path, *, network=False, workers=10, timeout=8, hold=()
         for t in (0, 1):
             flag, count, items = inspect(raw, t) if status == "OK" else (status, 0, 0)
             row[str(t)] = dict(status=flag, categories=count, items=items)
-        store(path, json.dumps(row, sort_keys=True).encode())
-        return row
+        return save_probe(path, row, previous)
 
     order = defaultdict(list)
     for url in sorted(by_url):

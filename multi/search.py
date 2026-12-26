@@ -11,7 +11,7 @@ from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree as ET
 
 from .catalog import _pair
-from .fetch import Pull, digest, store
+from .fetch import Pull, digest, resume_gateway, save_probe
 from .sites import cms_url
 
 WORD = "中国"
@@ -68,16 +68,18 @@ def sample(sites, results, folder, *, network, workers=6, hold=()):
             return key, dict(status="DISABLED", at=0, matches=0)
         url = search_url(site)
         file = folder / (digest(url) + ".json")
+        previous = None
         if file.is_file():
-            return key, json.loads(file.read_bytes())
+            previous = json.loads(file.read_bytes())
+            if not network or not resume_gateway(previous) or urlsplit(url).hostname in worker.stop:
+                return key, previous
         if not network:
             return key, dict(status="UNCHECKED", at=0, matches=0)
         status, raw = worker.read(url)
         # Do not follow results, redirects or returned playback addresses.
         state, count = matches(raw, site["type"]) if status == "OK" else (status, 0)
         report = dict(status=state, at=int(time.time()), matches=count)
-        store(file, json.dumps(report).encode())
-        return key, report
+        return key, save_probe(file, report, previous)
 
     counters = Counter()
     with ThreadPoolExecutor(max_workers=workers) as threads:

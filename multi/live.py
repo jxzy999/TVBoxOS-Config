@@ -9,7 +9,7 @@ from urllib.parse import urljoin, urlsplit
 from discovery.public_urls import public_url
 
 from .documents import label
-from .fetch import Pull, digest, store
+from .fetch import Pull, digest, resume_gateway, save_probe
 from .sites import PRIVATE_KEYS, dependency
 from .urls import canon
 
@@ -105,15 +105,17 @@ def sample_lists(urls, folder, *, network, workers=6, hold=()):
         if not url or playlist(url) != url:
             raise ValueError("unsafe list")
         path = folder / (digest(url) + ".json")
+        previous = None
         if path.exists():
-            return url, json.loads(path.read_bytes())
+            previous = json.loads(path.read_bytes())
+            if not network or not resume_gateway(previous) or urlsplit(url).hostname in client.stop:
+                return url, previous
         if not network:
             return url, dict(status="UNCHECKED", sample=0, at=0)
         status, raw = client.read(url)
         state, size = inspect_list(raw) if status == "OK" else (status, 0)
         result = dict(status=state, sample=size, at=int(time.time()))
-        store(path, json.dumps(result).encode())
-        return url, result
+        return url, save_probe(path, result, previous)
 
     counts = Counter()
     res = {}

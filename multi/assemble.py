@@ -4,7 +4,7 @@ import re
 from collections import Counter, defaultdict
 from urllib.parse import urlsplit
 
-from .ledger import csvfile, iso, jsonlines, read_lines, write
+from .ledger import csvfile, iso, jsonlines, previous_checks, read_lines, write
 from .live import ready, shortlist
 from .report import report
 from .search import WORD, published_site
@@ -121,6 +121,8 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, list
             "收录分组",
             "接口地址",
             "原仓编号示例",
+            "本轮更早的目录检查 UTC 与状态",
+            "本轮更早的搜索 UTC 与状态",
         ],
         (
             (
@@ -138,6 +140,8 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, list
                 publication.get(s["key"], ""),
                 s["api"],
                 obj["sources"][0],
+                previous_checks(r),
+                previous_checks(r["search"]),
             )
             for obj in sites
             for s, r in [(obj["site"], obj["catalog"])]
@@ -186,6 +190,7 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, list
             "开头匹配的频道地址数",
             "公开订阅地址",
             "来源编号示例",
+            "本轮更早的清单检查 UTC 与状态",
         ],
         (
             (
@@ -196,6 +201,7 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, list
                 lists[u]["sample"],
                 u,
                 min(inventory.live[u]),
+                previous_checks(lists[u]),
             )
             for row in lives
             for u in [row["url"]]
@@ -227,12 +233,18 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, list
         catalogue=dict(sorted(Counter(x["status"] for x in results.values()).items())),
         catalogue_sites=len(direct),
         search_word=WORD,
+        search_retries=sum(len(x["search"].get("prior", ())) for x in results.values()),
+        search_recoveries=sum(
+            bool(x["search"].get("prior")) and x["search"]["status"] == "MATCH" for x in results.values()
+        ),
         search=dict(sorted(Counter(r["catalog"]["search"]["status"] for r in direct).items())),
         quick_search_sites=sum(published_site(r["site"], r["catalog"])["quickSearch"] for r in direct),
         catalogue_hosts=len({urlsplit(s["site"]["api"]).hostname for s in direct}),
         native_groups=len(index),
         all_lines=len(full),
         live_subscriptions=len(lives),
+        live_retries=sum(len(x.get("prior", ())) for x in lists.values()),
+        live_recoveries=sum(bool(x.get("prior")) and ready(x) for x in lists.values()),
         live_text_ok=sum(ready(r) for r in lists.values()),
         live_shortlist=len(short),
         live_sample=dict(sorted(Counter(r["status"] for r in lists.values()).items())),
@@ -258,7 +270,10 @@ def finish(folder, previous, summary, completed_at):
                 "catalogue_sites",
                 "native_groups",
                 "original_lines",
+                "all_lines",
+                "search",
                 "live_subscriptions",
+                "live_text_ok",
                 "changes",
             )
         }
