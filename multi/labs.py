@@ -19,7 +19,7 @@ from .fetch import Archive, Pull
 from .inventory import HERE, LABS, pages, public_root
 from .ledger import write
 from .pace import cooldown
-from .roots import rank
+from .roots import git_blob_id, rank
 from .urls import canon
 
 CAP = 2 * 1024 * 1024
@@ -148,7 +148,7 @@ class Client:
             done += 1
         return done
 
-    def targets(self, archive):
+    def objects(self, archive):
         origins = {}
         for path in sorted(self.folder.glob("*.json")):
             row = json.loads(path.read_bytes())
@@ -168,21 +168,68 @@ class Client:
             for quality, url, sha in sorted(picks)[:24]:
                 if sha not in origins or archive.path(url).is_file():
                     origins[sha] = (quality, url)
-        return [u for _, u in sorted(origins.values())]
+        return sorted((quality, url, sha) for sha, (quality, url) in origins.items())
 
-    def read(self, limit):
+    def targets(self, archive):
+        return [url for _, url, _ in self.objects(archive)]
+
+    def known_objects(self, archive, wanted):
+        """Only locally present, checked bytes can suppress a second discovery download."""
+        candidates = set()
+        for sha in wanted:
+            meta = self.work / "blobs" / (sha + ".json")
+            if meta.is_file():
+                row = json.loads(meta.read_bytes())
+                if row["state"] == "OK":
+                    candidates.add(row["url"])
+        for host, name in LABS.items():
+            path = self.work / (name + "-links.txt")
+            if host != self.host and path.is_file() and path.stat().st_size:
+                candidates.update(read_seeds(path))
+        known = set()
+        for url in candidates:
+            if not archive.path(url).is_file():
+                continue
+            row = archive.record(url)
+            if row["status"] == "OK":
+                known.add(git_blob_id(archive.read(row)))
+        return known & wanted
+
+    def plan(self, archive, *, new_content=False):
+        rows = self.objects(archive)
+        known = self.known_objects(archive, {sha for _, _, sha in rows}) if new_content else set()
+        for quality, url, sha in rows:
+            state = "NEW"
+            if archive.path(url).is_file():
+                row = archive.record(url)
+                state = row["status"]
+                if (
+                    state == "HTTP_429"
+                    and self.pause.is_file()
+                    and json.loads(self.pause.read_bytes())["until"] > row["at"]
+                    and not any(r["status"] == "HTTP_429" for r in row.get("prior", []))
+                ):
+                    # read() checks the persisted cooldown before resuming.
+                    state = "RETRY"
+            if state == "NEW" and sha in known:
+                # Never save a success receipt for a mirror we didn't contact.
+                state = "DUPLICATE_CONTENT"
+            yield quality, url, state
+
+    def read(self, limit, *, new_content=False):
         folder = self.work / "work"
         archive = Archive(folder)
         path = self.work / (LABS[self.host] + "-links.txt")
-        targets = self.targets(archive)
+        jobs = list(self.plan(archive, new_content=new_content))
+        targets = {url for _, url, state in jobs if state != "DUPLICATE_CONTENT"}
         links = set(read_seeds(path)) if path.exists() and path.stat().st_size else set()
-        path.write_text("".join(u + "\n" for u in sorted(links | set(targets))), encoding="utf-8")
+        path.write_text("".join(u + "\n" for u in sorted(links | targets)), encoding="utf-8")
         reader = Pull(folder, workers=1)
         stats = Counter()
-        for url in targets:
+        for _, url, action in jobs:
             if sum(stats.values()) >= limit:
                 break
-            if archive.path(url).exists():
+            if action not in ("NEW", "RETRY"):
                 continue
             self.ready()
             state, body = reader.read(url)
@@ -206,11 +253,12 @@ class Client:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("mode", choices=("scan", "read"))
+    ap.add_argument("mode", choices=("scan", "plan", "read"))
     ap.add_argument("host", choices=sorted(LABS))
     ap.add_argument("work", type=Path)
     ap.add_argument("--pages", type=int, default=1)
     ap.add_argument("--limit", type=int, default=50)
+    ap.add_argument("--new-content", action="store_true", help="skip file copies already read on other hosts")
     args = ap.parse_args()
     if not (1 <= args.pages <= 10 and 1 <= args.limit <= 1000):
         ap.error("request budget out of range")
@@ -221,8 +269,11 @@ def main():
     try:
         if args.mode == "scan":
             print(client.scan(args.pages, args.limit), "additional project directories")
+        elif args.mode == "plan":
+            jobs = client.plan(Archive(args.work / "work"), new_content=args.new_content)
+            print(dict(Counter(state for _, _, state in jobs)))
         else:
-            print(client.read(args.limit))
+            print(client.read(args.limit, new_content=args.new_content))
     except Paused as e:
         print(args.host, e)
 

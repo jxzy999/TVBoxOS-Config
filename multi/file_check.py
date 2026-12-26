@@ -2,7 +2,6 @@
 
 import argparse
 import gzip
-import hashlib
 import json
 import re
 from collections import Counter, defaultdict
@@ -12,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 from .fetch import LIMIT, text
 from .ledger import csvfile, iso, read_lines
 from .live import ListReader, inspect_list, playlist, ready
+from .roots import git_blob_id
 
 HEADER = [
     "公开清单地址",
@@ -36,8 +36,7 @@ def prefix(work, sha, size):
             body = f.read(LIMIT + 1)
         if not text(body) or len(body) != size:
             raise ValueError("unexpected Git payload")
-        git_id = hashlib.sha1(b"blob " + str(size).encode() + b"\0" + body, usedforsecurity=False).hexdigest()
-        if git_id != sha:
+        if git_blob_id(body) != sha:
             raise ValueError("Git payload does not match public directory")
         return body[: ListReader.prefix], row["at"], "同轮 Git 文件开头"
     # Optional trusted file-reader export. A sample alone cannot authenticate

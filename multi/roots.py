@@ -1,5 +1,6 @@
 """Rank data documents from published GitHub trees, collapsing identical Git blobs."""
 
+import hashlib
 import json
 import re
 from urllib.parse import quote
@@ -20,6 +21,12 @@ IGNORE = re.compile(
     r"(?i)^(?:package(-lock)?|tsconfig|lint|lock|requirements|cmakelists|version|update|changes|manifest|token|channels?|lives?|iptv|epg|config[-_]sample|composer|vercel|meta|rules?|robots|headers?|openapi|swagger|logs?|changelog|poetry)\."
 )
 NON_TEXT = re.compile(r"(?i)\.(?!(?:jsonc?|txt|conf|config|api|jsn|box)$)[^.]+$")
+
+
+def git_blob_id(body):
+    """Git's public file identifier for grouping duplicate text files only."""
+    header = b"blob " + str(len(body)).encode() + b"\0"
+    return hashlib.sha1(header + body, usedforsecurity=False).hexdigest()
 
 
 def rank(path, size):

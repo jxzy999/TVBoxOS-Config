@@ -32,7 +32,7 @@ from multi.register import (
     write_seeds,
 )
 from multi.review import review
-from multi.roots import rank
+from multi.roots import git_blob_id, rank
 from multi.search import matches, published_site, sample, search_url
 from multi.sites import cms_url, dependency, native
 from multi.urls import canon
@@ -402,6 +402,59 @@ class PublicLabs(TestCase):
             get.assert_not_called()
         with mock.patch("multi.labs.time.time", return_value=130201):
             again.ready()
+
+    def test_only_verified_bytes_can_deduplicate_discovery(self):
+        origin = "https://raw.githubusercontent.com/group/repo/main/duo.json"
+        mirror = "https://gitlab.com/group/repo/-/raw/main/duo.json"
+        payload = b(dict(sites=[SITE]))
+        sha = git_blob_id(payload)
+        p = self.api.folder / "7.json"
+        p.write_bytes(b(dict(repo="group/repo", branch="main", state="OK", files=[["duo.json", sha]])))
+        (self.work / "blobs").mkdir()
+        (self.work / "blobs" / (sha + ".json")).write_bytes(b({"url": origin, "state": "OK"}))
+        archive = Archive(self.work / "work")
+
+        def plan():
+            return list(self.api.plan(archive, new_content=True))
+
+        self.assertEqual(plan(), [(0, mirror, "NEW")])
+        archive.save(origin, "OK", b"file has changed")
+        self.assertEqual(plan(), [(0, mirror, "NEW")])
+        archive.save(origin, "OK", payload)
+        self.assertEqual(plan(), [(0, mirror, "DUPLICATE_CONTENT")])
+        with mock.patch.object(Pull, "read", return_value=("OK", payload)) as get:
+            self.assertEqual(self.api.read(3, new_content=True), {})
+            self.assertFalse(archive.path(mirror).exists())
+            get.assert_not_called()
+            self.assertEqual(self.api.read(1), {"OK": 1})
+            get.assert_called_once_with(mirror)
+            self.assertEqual(plan(), [(0, mirror, "OK")])
+
+    def test_throttled_file_resumes_once_with_prior_timestamp(self):
+        url = "https://gitlab.com/group/repo/-/raw/main/duo.json"
+        archive = Archive(self.work / "work")
+        archive.save(url, "HTTP_429", observed=120000)
+        items = [(0, url, "a" * 40)]
+        with (
+            mock.patch.object(self.api, "objects", return_value=items),
+            mock.patch.object(Pull, "read", return_value=("HTTP_429", b"")) as get,
+            mock.patch("multi.labs.time.time") as t,
+        ):
+            t.return_value = 120010
+            self.assertEqual(self.api.read(5), {})
+            self.api.pause.write_bytes(b({"until": 119990}))
+            self.assertEqual(self.api.read(5), {})
+            self.api.pause.write_bytes(b({"until": 130000}))
+            with self.assertRaises(Paused):
+                self.api.read(5)
+            get.assert_not_called()
+            t.return_value = 130001
+            with self.assertRaises(Paused):
+                self.api.read(5)
+            t.return_value = 140001
+            self.assertEqual(self.api.read(5), {})
+            self.assertEqual(archive.record(url)["prior"], [{"at": 120000, "status": "HTTP_429"}])
+            get.assert_called_once_with(url)
 
     def test_old_throttle_records_resume_after_cooldown(self):
         project = dict(id=12, repo="org/tvbox", branch="main")

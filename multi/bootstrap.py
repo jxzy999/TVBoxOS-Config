@@ -3,7 +3,6 @@
 import argparse
 import concurrent.futures
 import gzip
-import hashlib
 import http.client
 import json
 import os
@@ -17,7 +16,7 @@ from urllib.parse import urlsplit
 
 from .discover import _AGENT, NoRedirect
 from .pace import Budget
-from .roots import select
+from .roots import git_blob_id, select
 
 local = threading.local()
 
@@ -65,13 +64,7 @@ def fetch(inputs, folder, workers=6, rate=4):
             return state
         if state == "OK":
             # Git object identity is used for change detection and duplicate suppression.
-            if (
-                len(data) != row["size"]
-                or hashlib.sha1(
-                    b"blob " + str(len(data)).encode() + b"\0" + data, usedforsecurity=False
-                ).hexdigest()
-                != row["blob"]
-            ):
+            if len(data) != row["size"] or git_blob_id(data) != row["blob"]:
                 state = "CHANGED"
             elif b"\0" in data[:32] or data.startswith((b"PK\x03\x04", b"\xff\xd8\xff", b"\x89PNG")):
                 state = "NOT_TEXT"
