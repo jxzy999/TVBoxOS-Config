@@ -1,5 +1,5 @@
 {
-  "date_utc": "2026-12-26T17:26:11Z",
+  "date_utc": "2026-12-26T17:52:41Z",
   "scope": "公开项目搜索。只统计候选目录，不代表配置有效或视频可播。",
   "projects": 5838,
   "platforms": {
@@ -26,14 +26,14 @@
     "jihulab.com": {
       "candidate_projects": 584,
       "directory_status": {
-        "HTTP_404": 3,
-        "OK": 192,
-        "PENDING": 389
+        "HTTP_404": 4,
+        "OK": 296,
+        "PENDING": 284
       },
-      "candidate_files_found_in": 188
+      "candidate_files_found_in": 290
     }
   },
-  "seed_documents": 6140,
-  "seed_projects_or_hosts": 2030,
+  "seed_documents": 6190,
+  "seed_projects_or_hosts": 2065,
   "project_aliases_redacted": 36
 }
