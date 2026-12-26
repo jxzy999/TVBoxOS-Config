@@ -1,0 +1,95 @@
+[
+  {
+    "target": "46040f4e755d0383e70a9a10ae2a22af20fa1fcf05c76ec184501dcc42b52d97",
+    "at": "2026-12-26T15:23:14Z",
+    "ms": 6373,
+    "previous": "REQUEST_FAILED",
+    "status": "ROBOTS_DENIED",
+    "source": [
+      {
+        "id": "L14-S089",
+        "hash": "c2c6ee0991fb8d29b82642adfba81d5fc5c356f0e1c2c981a9a7db579c2255cf"
+      }
+    ]
+  },
+  {
+    "target": "54fa1fb2e5531ee3f4d5d9ddd3542c7f11b688cc3c10b1fb6a4017a4a9644609",
+    "at": "2026-12-26T15:23:08Z",
+    "ms": 611,
+    "previous": "REQUEST_FAILED",
+    "status": "ROBOTS_DNS_ERROR",
+    "source": [
+      {
+        "id": "L12-S020",
+        "hash": "0d6c8f251fe38b6a030b7e94b5dd622653283c578553ddc9b132fa8885914639"
+      }
+    ]
+  },
+  {
+    "target": "59e634cb9c8a01314663e8c369c29143c6ab0b9b9a9ecaf267c32e2e0497bc59",
+    "at": "2026-12-26T15:23:09Z",
+    "ms": 1015,
+    "previous": "HTTP_503",
+    "status": "ROBOTS_HTTP_503",
+    "source": [
+      {
+        "id": "L12-S048",
+        "hash": "d2899779b808efb8bff6c9a2e62687e0a61230c1db098568137d2b16f13d477e"
+      }
+    ]
+  },
+  {
+    "target": "82d229029c45f58f82db6b155adda8bb311ed9bc95c72bfbfd4806ecb01ac04a",
+    "at": "2026-12-26T15:23:11Z",
+    "ms": 2803,
+    "previous": "REQUEST_FAILED",
+    "status": "ROBOTS_HTTP_302",
+    "source": [
+      {
+        "id": "L08-S018",
+        "hash": "9b74cf6d1a452d8be748a85830cecac3c125e328e6d612ed5529df98bb379404"
+      }
+    ]
+  },
+  {
+    "target": "91c21fec03dd2687519e72e5701fba3953d4617692e62a64b6c91cf2b9a0b7aa",
+    "at": "2026-12-26T15:23:25Z",
+    "ms": 16611,
+    "previous": "REQUEST_FAILED",
+    "status": "RESPONSE",
+    "source": [
+      {
+        "id": "L12-S066",
+        "hash": "a345cceaa3ca76397bb145c63c1c96e1abd4a5db7de18a8ceba40c95ea6a491b"
+      }
+    ],
+    "bytes": 48,
+    "responseHash": "87c904981e04c4d01c6d4490de8679572965351d8eabfb124b47f0a950c338c7"
+  },
+  {
+    "target": "9da21060e690b8f10e93215f774d7b4057575df5d8d4ccfd2540625e2d33a65c",
+    "at": "2026-12-26T15:23:15Z",
+    "ms": 6284,
+    "previous": "HTTP_502",
+    "status": "ROBOTS_HTTP_502",
+    "source": [
+      {
+        "id": "L13-S055",
+        "hash": "042860df46682c5edf5cfe6a01fba71276c063b7b3b3ecb4114675c3a8ace30a"
+      }
+    ]
+  },
+  {
+    "target": "a337c7470cfcd36bc419cd9c2494ccbc791b911bf7959743de029164c3dc0e7d",
+    "at": "2026-12-26T15:23:21Z",
+    "ms": 10034,
+    "previous": "HTTP_503",
+    "status": "ROBOTS_TIMEOUT",
+    "source": [
+      {
+        "id": "L15-S004",
+        "hash": "0a2c9f86583ed9aa5938c3906f35e3329990bb070b7a534586b1969165254c8f"
+      }
+    ]
+  }
+]
