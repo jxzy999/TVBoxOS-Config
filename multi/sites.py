@@ -120,7 +120,7 @@ def native(item, deps=None):
         type=t,
         api=api,
         searchable=int(str(item.get("searchable", 1)).lower() not in ("false", "0")),
-        quickSearch=0,
+        quickSearch=int(str(item.get("quickSearch", 1)).lower() not in ("false", "0")),
         filterable=0,
     )
     if not public_entry(obj):

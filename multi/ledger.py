@@ -92,6 +92,7 @@ def caption(url, title):
 def transient(status):
     return status in {
         "TIMEOUT",
+        "GATEWAY_ERROR",
         "REQUEST_FAILED",
         "DNS_ERROR",
         "HTTP_429",
@@ -129,7 +130,6 @@ class Inventory:
         self.live = defaultdict(dict)
         self.retained = set()
         self.changes = []
-        self.aliases = Counter()
         self.classifications = Counter()
 
     def ingest(self, records, edges, archive):
@@ -152,7 +152,9 @@ class Inventory:
             self.native.add(items, rid)
             for ref, name in references(cfg).items():
                 self.live[ref][rid] = name
-            identity = digest(cfg.sha + (" " + cfg.base.rsplit("/", 1)[0] if cfg.relative else ""))[:24]
+            identity = digest(
+                (cfg.normalized or cfg.sha) + (" " + cfg.base.rsplit("/", 1)[0] if cfg.relative else "")
+            )[:24]
             self.sources[rid] = dict(
                 id=rid,
                 url=url,
@@ -195,7 +197,7 @@ class Inventory:
                 change = "CHANGED"
             else:
                 continue
-            self.changes.append((rid, change, (now or was)["kind"], (now or was)["checked"]))
+            self.changes.append((rid, change, (now or was)["kind"], now["checked"] if now else 0))
         return self
 
     def public_originals(self):
@@ -219,8 +221,86 @@ class Inventory:
             for k, v in by_bin.items()
         }
 
-    def log(self, folder, records, edges):
+    def rollups(self, root, edges, ready):
+        grouped = defaultdict(list)
+        indices = []
+        for row in self.sources.values():
+            if row["retained"]:
+                continue
+            if row["kind"] in {"SITES", "LIVE", "INDEX"}:
+                grouped[row["project"]].append(row)
+            if row["kind"] != "INDEX":
+                continue
+            children = [self.sources.get(source_id(u)) for u in edges.get(row["url"], [])]
+            leaves = [r for r in children if r and not r["retained"] and r["kind"] == "SITES"]
+            nested = sum(bool(r and not r["retained"] and r["kind"] == "INDEX") for r in children)
+            indices.append(
+                (
+                    row["id"],
+                    row["name"],
+                    len(children),
+                    len(leaves),
+                    nested,
+                    sum(r["counts"]["sites"] for r in leaves),
+                    sum(r["x3"] for r in leaves),
+                    len({k for r in leaves for k in ready[r["id"]]}),
+                    iso(row["checked"]),
+                    row["url"],
+                )
+            )
+        csvfile(
+            root / "indexes.csv",
+            [
+                "多仓编号",
+                "名称",
+                "直连子文档数",
+                "含站点的子文档",
+                "下级多仓",
+                "直接声明站点数",
+                "符合 X3 结构的子文档",
+                "贡献的目录可读接口数",
+                "检查 UTC",
+                "入口地址",
+            ],
+            sorted(indices, key=lambda r: (-r[3], r[0])),
+        )
+
+        def projects():
+            for project, items in sorted(grouped.items()):
+                kinds = Counter(x["kind"] for x in items)
+                head = min(
+                    items,
+                    key=lambda x: (x["kind"] != "INDEX", -x["refs"], -x["counts"].get("sites", 0), x["url"]),
+                )
+                yield (
+                    project,
+                    len(items),
+                    kinds["INDEX"],
+                    kinds["SITES"],
+                    kinds["LIVE"],
+                    sum(x["counts"].get("sites", 0) for x in items),
+                    len({k for x in items for k in ready[x["id"]]}),
+                    head["url"],
+                )
+
+        csvfile(
+            root / "projects.csv",
+            [
+                "项目或独立域名",
+                "文档数",
+                "多仓",
+                "站点配置",
+                "纯直播配置",
+                "站点声明",
+                "贡献的目录可读接口数",
+                "样例入口",
+            ],
+            projects(),
+        )
+
+    def log(self, folder, records, edges, started_at, ready):
         root = folder / "ledger"
+        self.rollups(root, edges, ready)
         captured = sorted(self.sources.values(), key=lambda r: r["id"])
         jsonlines(root / "sources.jsonl", captured)
         csvfile(
@@ -265,7 +345,16 @@ class Inventory:
         )
         csvfile(
             root / "attempts.csv",
-            ["文档编号", "首个父仓编号", "层数", "检查 UTC", "拉取结果", "解析类型", "新鲜度"],
+            [
+                "文档编号",
+                "首个父仓编号",
+                "层数",
+                "检查 UTC",
+                "拉取结果",
+                "解析类型",
+                "新鲜度",
+                "本轮更早的检查 UTC 与状态",
+            ],
             (
                 (
                     source_id(url),
@@ -277,6 +366,7 @@ class Inventory:
                     "保留上轮"
                     if source_id(url) in self.retained
                     else ("本轮" if r["status"] == "OK" else "未读到"),
+                    " / ".join(iso(p["at"]) + " " + p["status"] for p in r.get("prior", [])),
                 )
                 for url, r in sorted(records.items())
             ),
@@ -284,7 +374,7 @@ class Inventory:
         csvfile(
             root / "changes.csv",
             ["文档编号", "变化", "类型", "检查 UTC"],
-            ((rid, change, kind, iso(at)) for rid, change, kind, at in self.changes),
+            ((rid, change, kind, iso(at or started_at)) for rid, change, kind, at in self.changes),
         )
         for kind in ("drive", "proxy"):
             csvfile(

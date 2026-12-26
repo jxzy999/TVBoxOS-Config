@@ -1,9 +1,13 @@
 """Build a flat phone/TV index, local CMS groups and opt-in third-party indexes."""
 
-from collections import Counter
+import re
+from collections import Counter, defaultdict
 from urllib.parse import urlsplit
 
 from .ledger import csvfile, iso, jsonlines, read_lines, write
+from .live import ready, shortlist
+from .report import report
+from .search import WORD, published_site
 
 ROOT = "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/"
 BATCH = 20
@@ -20,6 +24,18 @@ def urlitem(title, path):
     return dict(name=title, url=ROOT + path)
 
 
+def group_name(num, group):
+    # Two short examples make numbered TV groups easier to find with the remote.
+    names = []
+    for r in group:
+        short = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9]", "", r["site"]["name"])[:8]
+        if short and short not in names and not short.isdigit() and short != "公共接口":
+            names.append(short)
+        if len(names) == 2:
+            break
+    return f"{num:02d} 目录 · {len(group)} 站" + (" · " + " / ".join(names) if names else "")
+
+
 def original_entry(s, num):
     hint = "插件" if s["plugin"] else "原仓"
     return dict(name=f"{num:04d} {hint} · {s['name']} · {s['counts']['sites']}站", url=s["url"])
@@ -32,6 +48,7 @@ def order(sites):
         site = i["site"]
         res = i["catalog"]
         return (
+            res["search"]["status"] != "MATCH",
             not (res["categories"] and res["items"]),
             not res["categories"],
             not site["searchable"],
@@ -49,11 +66,10 @@ def order(sites):
     return [x for _, _, x in sorted(rows)]
 
 
-def build(folder, inventory, results, records, edges, stats, started_at, *, batch=BATCH):
+def build(folder, inventory, results, records, edges, stats, started_at, *, lists, batch=BATCH):
     if not 1 <= batch <= 40:
         raise ValueError("group size outside 1-40")
     led = folder / "ledger"
-    changes = inventory.log(folder, records, edges)
     sites = [
         dict(site=site, sources=sources, catalog=results[key])
         for key, site, sources in inventory.native.groups()
@@ -61,20 +77,32 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, batc
     direct = [s for s in sites if s["catalog"]["status"] == "CATALOG"]
     if not direct:
         raise ValueError("no confirmed catalogue; preserving previous feed")
+    ready_sites = defaultdict(set)
+    for r in direct:
+        for rid in r["sources"]:
+            ready_sites[rid].add(r["site"]["key"])
+    changes = inventory.log(folder, records, edges, started_at, ready_sites)
     jsonlines(led / "native.jsonl", sites)
+    csvfile(
+        led / "probes.csv",
+        ["站点编号", "同轮序号", "检查 UTC", "目录结果"],
+        (
+            (r["site"]["key"], number, iso(probe["at"]), probe["status"])
+            for r in sites
+            for number, probe in enumerate([*r["catalog"]["prior"], r["catalog"]], 1)
+        ),
+    )
     index = []
     publication = {}
     for num, group in chunks(order(direct), batch):
         filename = f"lines/cms-{num:03d}.json"
         plain = []
         for i, row in enumerate(group, 1):
-            s = row["site"]
+            s = published_site(row["site"], row["catalog"])
             plain.append(dict(s, name=f"{i:02d} {s['name']}"))
             publication[s["key"]] = filename
         write(folder / filename, dict(sites=plain, lives=[], parses=[], flags=[]))
-        index.append(
-            urlitem(f"{num:02d} 目录可读 · {len(plain)} 站 · {group[0]['site']['name'][:14]}", filename)
-        )
+        index.append(urlitem(group_name(num, group), filename))
     write(folder / "duo.json", dict(urls=index))
     csvfile(
         led / "native.csv",
@@ -86,6 +114,9 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, batc
             "目录结果",
             "分类数",
             "条目数",
+            "搜索 UTC",
+            "搜索结果",
+            "匹配数",
             "声明来源数",
             "收录分组",
             "接口地址",
@@ -100,6 +131,9 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, batc
                 r["status"],
                 r["categories"],
                 r["items"],
+                iso(r["search"]["at"]),
+                r["search"]["status"],
+                r["search"]["matches"],
                 len(obj["sources"]),
                 publication.get(s["key"], ""),
                 s["api"],
@@ -127,15 +161,44 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, batc
     write(folder / "storehouse.json", dict(storeHouse=houses))
     lives = [
         dict(type=0, name=min(by_id.values(), key=lambda x: (len(x), x)), url=url)
-        for url, by_id in sorted(inventory.live.items(), key=lambda x: (-len(x[1]), x[0]))
+        for url, by_id in sorted(
+            inventory.live.items(),
+            key=lambda x: (
+                not ready(lists[x[0]]),
+                not x[0].startswith("https://"),
+                -len(x[1]),
+                -lists[x[0]]["sample"],
+                x[0],
+            ),
+        )
     ]
     write(folder / "live.json", dict(lives=lives))
+    short = shortlist(lives, lists)
+    write(folder / "live-lite.json", dict(lives=short))
+    jsonlines(led / "live.jsonl", (dict(url=u, **lists[u]) for u in sorted(lists)))
     csvfile(
         led / "live.csv",
-        ["名称", "引用来源数", "公开订阅地址", "来源编号示例"],
+        [
+            "名称",
+            "引用来源数",
+            "检查 UTC",
+            "抽样状态",
+            "开头匹配的频道地址数",
+            "公开订阅地址",
+            "来源编号示例",
+        ],
         (
-            (row["name"], len(inventory.live[row["url"]]), row["url"], min(inventory.live[row["url"]]))
+            (
+                row["name"],
+                len(inventory.live[u]),
+                iso(lists[u]["at"]),
+                lists[u]["status"],
+                lists[u]["sample"],
+                u,
+                min(inventory.live[u]),
+            )
             for row in lives
+            for u in [row["url"]]
         ),
     )
     fresh = [r for r in inventory.sources.values() if not r["retained"]]
@@ -158,13 +221,21 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, batc
         retained_documents=len(inventory.retained),
         changes=changes,
         native_candidates=len(sites),
+        catalogue_retries=sum(len(r["prior"]) for r in results.values()),
+        catalogue_recoveries=sum(bool(r["prior"]) and r["status"] == "CATALOG" for r in results.values()),
         native_hosts=len({urlsplit(s["site"]["api"]).hostname for s in sites}),
         catalogue=dict(sorted(Counter(x["status"] for x in results.values()).items())),
         catalogue_sites=len(direct),
+        search_word=WORD,
+        search=dict(sorted(Counter(r["catalog"]["search"]["status"] for r in direct).items())),
+        quick_search_sites=sum(published_site(r["site"], r["catalog"])["quickSearch"] for r in direct),
         catalogue_hosts=len({urlsplit(s["site"]["api"]).hostname for s in direct}),
         native_groups=len(index),
         all_lines=len(full),
         live_subscriptions=len(lives),
+        live_text_ok=sum(ready(r) for r in lists.values()),
+        live_shortlist=len(short),
+        live_sample=dict(sorted(Counter(r["status"] for r in lists.values()).items())),
         **{cat + "_lines": len(original.get(cat, [])) for cat in GROUPS},
     )
     return ledger
@@ -173,6 +244,7 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, batc
 def finish(folder, previous, summary, completed_at):
     summary["completed_at"] = iso(completed_at)
     write(folder / "ledger/current.json", summary)
+    (folder / "README.md").write_text(report(summary, ROOT), encoding="utf8")
     history = list(read_lines(previous / "ledger/history.jsonl"))
     history.append(
         {

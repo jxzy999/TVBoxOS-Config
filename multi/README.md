@@ -1,0 +1,104 @@
+# 多仓采集与三天刷新
+
+`tvbox-multi` 独立维护公开订阅。只需一台能联网、装有 Python 3.11 或 3.12 和 Git 的 Linux 电脑。采集器按次运行，生成物是静态文件，不需要常驻服务、Android 模拟器、第三方插件或私有 API 密钥。
+
+## 日常运行
+
+在本分支的仓库根目录运行以下命令。前三条不下载上游文件。
+
+```bash
+python3 -m unittest tests.test_multi
+python3 -m multi.verify feed
+python3 -m multi.refresh --check-due --by-day
+python3 -m multi.refresh --if-due --by-day
+```
+
+- `--if-due --by-day` 比较上次成功完成的 UTC 日期和今天。每天调用一次即可，前两天跳过，日期差达到三天再重新拉取。跨月、跨年和闰日沿用同一规则。运行耗时不同，两次采集的实际小时数可能略有出入。
+- `--if-due` 严格按上次成功完成时间加 72 小时判断。每天只检查一次时，刚好差几分钟也会顺延到下一次检查。
+- `--check-due` 只返回 `true` 或 `false`。加上 `--by-day` 使用自然日口径。
+- `--force` 立即拉取一次，适合新建分支、手动补跑或验证新增上游。它仍然执行完整的输出校验和异常降幅保护。
+- `--hold 主机名` 可重复使用，暂停指定来源的网络请求。工作目录里的同轮成功记录仍可读取。
+
+脚本成功后只替换本地 `feed/`。日常更新只提交这个目录。手工审核种子变更时另行提交 `multi/seeds.txt`。不要把整个工作区一起加入 Git。
+
+```bash
+python3 -m multi.verify feed
+git status --short -- feed
+git add -A -- feed
+git diff --cached --check
+git commit -m "更新公开多仓与本轮核对记录"
+git push origin HEAD:refs/heads/tvbox-multi
+```
+
+## GitHub Actions 接入
+
+[工作流样例](examples/refresh.yml.example) 以普通文本保存，在此位置不会运行。GitHub 的计划事件只读取[默认分支上的工作流](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。本项目默认分支为 `feature/video-discovery`。实际启用时的目标路径是默认分支的 `.github/workflows/tvbox-multi.yml`。无需把整个多仓分支合到默认分支。
+
+样例每天 UTC 02:17（北京时间 10:17）先读本仓时间记录，仅在到期时拉取上游。举例来说，12 月 30 日成功，下次在 1 月 2 日到期。GitHub 可能延迟执行。定时入口与手动入口共用并发锁，只有手动勾选强制刷新才会跳过间隔限制。
+
+采集任务只读本仓，检出时不保留写凭据。它只上传通过校验的 `feed/`。独立的发布任务再校验一次，检查分支头未发生变化，只把 `feed/` 提交到 `tvbox-multi`。不强推，不写 `publish`，不修改 Android 仓库。仓库必须允许该发布任务写入分支。失败时远端成功时间不变，下次检查仍可补跑。
+
+## 收集和更新上游
+
+[种子表](seeds.txt) 每行一个公开文档地址，以 `#` 开头的行是说明。常规刷新读取当前地址的最新内容，随后跟随新增的多仓和子线路。GitHub 搜索、项目目录扫描与日常刷新分开，避免每三天反复扫描数千个完整项目。
+
+1. 读取公开的 `urls`、`storeHouse`、`sourceUrl`、相对路径、JSON、部分 JSONC 和明确标注的订阅链接。按重定向后的实际地址解析相对引用，按规范地址去重，阻断自引用和循环。
+2. 只接受公开 HTTP 或 HTTPS 文本。不读取登录区，不收集用户授权，不使用上游提供的请求头，不执行 JAR、DEX、JS、Python、WebView 或原生库。跳过私有地址、带凭据或查询参数的订阅、媒体文件、插件包和无法辨认的内容。
+3. 同轮已下载的文件只读本地副本。每份配置上限 3 MiB，默认展开六层、最多三万个文档。普通主机每轮最多取 200 个文档。达到全局预算时终止并保留前版。遇到 429 或要求稍后再试的响应即暂停该主机。连续出现 GitHub Raw 网关异常时停止发布。
+4. 提取原生 XML、JSON 采集接口及明确公开标准地址的 `csp_HBcms10CAT`。接口仅保留白名单字段。按协议类型和规范地址去重，单次读取同址目录，分别按声明的格式解析。分类或节目有合法编号及名称才进入本地分组。每组最多 20 站，优先分散不同主机。
+5. 对允许搜索且目录有效的接口，按 X3 的 XML 或 JSON 参数用“中国”取一次搜索样本。必须有编号且标题包含关键词才算命中。无匹配不代表搜索失效。普通搜索保留上游声明，快捷搜索仅对允许且命中的接口启用。
+6. 直播只检查公开 TXT 或 M3U 清单前 64 KiB。至少两个不同的公开频道地址才列入可读候选，短表最多 60 项。不会读取频道内容、视频或音频。完整直播索引保留未确认项。
+7. 准备独立的上游索引，对 X3 读取使用的字段做结构检查。忽略空格、注释及对象键顺序差异，保留数组顺序和相对依赖的基准路径。原仓仅引用来源地址。带网盘或代理标识的混合原仓另列。识别依据是配置声明，无法证明每个节目都需要授权或代理。
+8. 对暂时失败的来源保留一次历史摘要并标记。失效的原仓地址不会进入本轮可选原仓。既有标准接口须在本轮重新读到目录才会进入分组。主动撤下、明确拒绝访问和已删除的引用不靠历史强行恢复。没有目录证据或核心覆盖量降到前轮一半以下时，拒绝用残缺结果替换现有文件。
+
+### 增补 GitHub 候选
+
+可直接在种子表中加一个已公开的订阅，或按下列步骤从公开项目目录生成待审列表。也可以自行提供包含 `repo` 和 `branch` 字段的 JSON 数组。公开 GitHub API 有匿名调用额度，扫描器在接近限额时停止。有同轮记录时，目录和内容扫描会跳过已处理项。
+
+```bash
+WORK=$(mktemp -d)
+python3 -m multi.register search "$WORK/projects.json" --query "TVBox 多仓"
+python3 -m multi.discover "$WORK/projects.json" "$WORK/trees"
+python3 -m multi.bootstrap "$WORK/projects.json" "$WORK" --per-repo 24
+python3 -m multi.register merge "$WORK" "$WORK/new-seeds.txt"
+diff -u multi/seeds.txt "$WORK/new-seeds.txt"
+```
+
+项目扫描只读取公开目录和候选文本。按 Git 文件对象去重，核对内容是否与目录条目相符。审核新增地址后再更新种子表。对其他托管平台，可以直接在种子表中加入公开的原始文件地址。
+
+### 同轮恢复和离线重建
+
+不传 `--work` 时默认用临时目录，结束即清理。需要保存本轮证据时，工作目录必须在仓库外且归自己所有。它可能含有未筛选的上游原文，不要公开或上传为 Actions 构件。断网后可在同一轮内重用该目录。跨轮使用新目录。在线构建拒绝超过 12 小时的工作数据。
+
+```bash
+WORK=$(mktemp -d)
+python3 -m multi.refresh --force --work "$WORK"
+python3 -m multi.refresh --offline --work "$WORK" --output "$WORK/replay"
+python3 -m multi.verify "$WORK/replay"
+```
+
+离线模式不联网，只写入新的输出目录，不能推进正式订阅的成功时间。对不完整快照，未采集到的证据会显示为未检查。复现历史版本时同时保留当时的种子表和本地缓存。
+
+### 可选的 X3 读取检查
+
+有可信的 `JMGO-X3` 本地 Git 检出、JDK 17 或更新版本、应用使用的 Gson 2.10.1 时，可在 Linux 上运行以下命令。仅编译指定版本的应用配置读取方法、`ConfigDocument` 和小型测试程序。不会加载第三方插件或请求媒体。省略 `--archive` 时只检查生成的本地文件。
+
+```bash
+python3 -m multi.x3check --app /path/to/TVBoxOS --rev JMGO-X3 \
+  --gson /path/to/gson-2.10.1.jar --feed feed --archive "$WORK/work"
+```
+
+## 如何看记录
+
+[本次报告](../feed/README.md) 按文档、配置和接口分别统计。一个项目可以提供多仓，一条线路可能包含很多重复站点。一个主机也可以有不同接口。目录可读、搜索命中、清单有频道、实际播放是不同的证据。本工程不把任何一项换算为视频播放成功率。
+
+| 文件 | 用途 |
+| --- | --- |
+| [项目表](../feed/ledger/projects.csv) / [多仓表](../feed/ledger/indexes.csv) | 统计项目和每个多仓直接引用的子文档贡献，避免嵌套重复累计 |
+| [来源表](../feed/ledger/sources.csv) / [引用表](../feed/ledger/links.csv) | 用稳定来源编号回溯文档及父子关系 |
+| [拉取记录](../feed/ledger/attempts.csv) | 包含失败和暂停，未确认的外部地址只记编号 |
+| [原生接口](../feed/ledger/native.csv) / [复验记录](../feed/ledger/probes.csv) | 核对来源数量、目录结果、搜索结果和 UTC 时间 |
+| [网盘](../feed/ledger/drive.csv) / [代理](../feed/ledger/proxy.csv) / [直播](../feed/ledger/live.csv) | 单列依赖标识和直播清单抽样 |
+| [变更](../feed/ledger/changes.csv) / [本轮](../feed/ledger/current.json) / [历史](../feed/ledger/history.jsonl) | 新增、变化、恢复、保留和移除。各轮明细可用 Git 历史回溯 |
+
+原仓属于第三方，来源内容、授权和隐私行为由各自维护者决定。配置可读不能保证其中的插件安全。仅使用自己有权访问的服务。

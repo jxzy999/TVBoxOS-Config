@@ -18,6 +18,8 @@ from .catalog import checks
 from .crawl import collect, read_seeds
 from .fetch import Archive, Pull
 from .ledger import Inventory
+from .live import sample_lists
+from .search import sample
 from .urls import DATA_HOSTS
 from .verify import check
 
@@ -25,12 +27,16 @@ INTERVAL = 72 * 3600
 HERE = Path(__file__).resolve().parent
 
 
-def due(previous, now):
+def due(previous, now, *, by_day=False):
     if not previous:
         return True
     stamp = datetime.fromisoformat(previous["completed_at"].replace("Z", "+00:00"))
     if stamp.tzinfo is None:
         raise ValueError("success timestamp must include timezone")
+    if by_day:
+        # A 02:17 job finishing at 03:10 would otherwise skip the third
+        # 02:17 check and routinely turn a three-day schedule into four.
+        return (datetime.fromtimestamp(now, UTC).date() - stamp.astimezone(UTC).date()).days >= 3
     return now >= stamp.astimezone(UTC).timestamp() + INTERVAL
 
 
@@ -40,8 +46,8 @@ def guard(old, new):
     for metric in ("fresh_sites", "catalogue_sites"):
         if new[metric] * 2 < old[metric]:
             raise ValueError("large coverage drop in " + metric + "; previous feed preserved")
-    for metric in ("original_lines", "live_subscriptions"):
-        if old[metric] >= 10 and new[metric] * 2 < old[metric]:
+    for metric in ("original_lines", "live_subscriptions", "live_text_ok"):
+        if old.get(metric, 0) >= 10 and new[metric] * 2 < old[metric]:
             raise ValueError("large coverage drop in " + metric + "; previous feed preserved")
 
 
@@ -95,11 +101,30 @@ def update(
     results = checks(
         sites, work / "catalog", network=network and not offline_probe, workers=workers, hold=blocked
     )
-    if network and any(r["at"] and r["at"] < started - 12 * 3600 for r in results.values()):
+    sample(
+        sites,
+        results,
+        work / "search",
+        network=network and not offline_probe,
+        workers=min(6, workers),
+        hold=blocked,
+    )
+    if network and any(
+        t and t < started - 12 * 3600 for r in results.values() for t in (r["at"], r["search"]["at"])
+    ):
         raise ValueError("expired catalogue cache")
+    lists = sample_lists(
+        inv.live,
+        work / "live-samples",
+        network=network and not offline_probe,
+        workers=min(6, workers),
+        hold=blocked,
+    )
+    if network and any(r["at"] and r["at"] < started - 12 * 3600 for r in lists.values()):
+        raise ValueError("expired live metadata")
     with tempfile.TemporaryDirectory(dir=out.parent, prefix=".tvbox-stage-") as tmp:
         stage = Path(tmp) / "next"
-        summary = build(stage, inv, results, records, edges, stats, started)
+        summary = build(stage, inv, results, records, edges, stats, started, lists=lists)
         guard(previous, summary)
         completed = (
             int(time.time())
@@ -136,6 +161,9 @@ def main(args=None):
     mode.add_argument(
         "--check-due", action="store_true", help="print true or false and exit without network access"
     )
+    parser.add_argument(
+        "--by-day", action="store_true", help="three UTC calendar days for one daily scheduler check"
+    )
     parser.add_argument("--seeds", type=Path, default=HERE / "seeds.txt")
     parser.add_argument("--output", type=Path, default=HERE.parent / "feed")
     parser.add_argument(
@@ -147,6 +175,8 @@ def main(args=None):
     parser.add_argument("--hold", action="append", default=[], help="do not request this hostname")
     opts = parser.parse_args(args)
     os.umask(0o077)
+    if opts.by_day and not (opts.check_due or opts.if_due):
+        parser.error("--by-day needs --if-due or --check-due")
     if not 1 <= opts.limit <= 60000 or not 0 <= opts.depth <= 10:
         parser.error("budget out of range")
     if opts.output.is_symlink():
@@ -164,12 +194,12 @@ def main(args=None):
         if out.exists() and not state.is_file():
             parser.error("not a managed feed")
         old = json.loads(state.read_bytes()) if state.is_file() else None
-        ready = due(old, time.time())
+        ready = due(old, time.time(), by_day=opts.by_day)
         if opts.check_due:
             print("true" if ready else "false")
             return
         if opts.if_due and not ready:
-            print("Skipped. Fewer than 72 hours since last successful refresh.")
+            print("Skipped. Next refresh is not due yet.")
             return
         seeds = read_seeds(opts.seeds)
         with (

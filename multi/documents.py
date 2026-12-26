@@ -13,7 +13,16 @@ from discovery.upstream import _document
 from .fetch import digest
 from .urls import canon
 
-SOURCES = ("urls", "storeHouse", "storehouse", "storeHouses", "repositories", "sources")
+SOURCES = (
+    "urls",
+    "storeHouse",
+    "storehouse",
+    "storeHouses",
+    "storehouses",
+    "repositories",
+    "sources",
+    "store",
+)
 TEXT_LINK = re.compile(r'https?://[^\s<>\x60\[\](){}"\x27，。；：】【（）<>]+', re.I)
 KEYWORDS = re.compile(
     "多仓|仓库|多线|接口|配置|订阅|备用|影视源|单仓|线路|自用|源地址|TVBox|影视仓|猫影视|聚合|影视盒子|影视接口|点播|TV源",
@@ -44,6 +53,7 @@ class Config:
     blocked: int = 0
     compatible: bool = False
     relative: bool = False
+    normalized: str = ""
 
 
 def label(value, fallback="", width=36):
@@ -60,24 +70,61 @@ def label(value, fallback="", width=36):
     return value[:width].rstrip(" =+@-#|丨") or fallback
 
 
+def strip_comments(text):
+    """Remove JSON comments only outside strings. Refuse an unfinished block."""
+    start = i = 0
+    buf = []
+    while i < len(text):
+        if text[i] == '"':
+            _, i = json.decoder.scanstring(text, i + 1, False)
+        elif text.startswith(("//", "/*"), i):
+            buf.extend((text[start:i], " "))
+            if text[i + 1] == "/":
+                end = text.find("\n", i)
+                i = end if end != -1 else len(text)
+            else:
+                end = text.find("*/", i + 2)
+                if end == -1:
+                    raise ValueError("unterminated comment")
+                i = end + 2
+            start = i
+        else:
+            i += 1
+    return "".join(buf) + text[start:]
+
+
 def obj(text):
     try:
-        return json.loads(text), True
+        return json.loads(text), True, True
+    except (ValueError, RecursionError):
+        pass
+    if not text.startswith(("{", "[", "/*", "//")) and "{" not in text[:501]:
+        return None, False, False
+    try:
+        # Gson's JsonParser accepts JSON with comments. Only mark these files
+        # eligible if removing comments alone yields a valid document.
+        return json.loads(strip_comments(text)), False, True
     except (ValueError, RecursionError):
         pass
     try:
-        return _document(text.encode()), False
+        return _document(text.encode()), False, False
     except (UnicodeError, ValueError, RecursionError):
+        pass
+    try:
+        # Some older public text includes raw newlines inside strings. Extract
+        # the fields for local checks only. Never link this whole file in X3.
+        return json.loads(strip_comments(text), strict=False), False, False
+    except (ValueError, RecursionError):
         pass
     # Some files add a text description before a literal object. Accept only
     # a standalone data block. No assignment, function call or embedded JS.
     p = text.find("{")
     if 0 < p <= 500 and text.rstrip().endswith("}") and not re.search(r"[=();<>]", text[:p]):
         try:
-            return _document(text[p:].encode()), False
+            return _document(text[p:].encode()), False, False
         except (ValueError, UnicodeError, RecursionError):
             pass
-    return None, False
+    return None, False, False
 
 
 def clean_refs(s):
@@ -156,7 +203,7 @@ def parse(row, raw):
         _children(cfg, readme_refs(source))
         cfg.state = "README"
         return cfg
-    d, strict = obj(source.strip())
+    d, strict, gson = obj(source.strip())
     if (
         isinstance(d, list)
         and d
@@ -171,7 +218,9 @@ def parse(row, raw):
                 cfg.state = "LINKS"
         return cfg
     try:
-        json.dumps(d, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        cfg.normalized = digest(
+            json.dumps(d, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        )
     except (UnicodeError, ValueError, RecursionError):
         return cfg
     cfg.strict = strict
@@ -186,7 +235,7 @@ def parse(row, raw):
     cfg.plugin = bool(
         d.get("spider") or any(s.get("jar") or str(s.get("type")) == "3" for s in cfg.providers)
     )
-    cfg.compatible = bool(utf and strict and cfg.providers and x3_shape(d))
+    cfg.compatible = bool(utf and gson and cfg.providers and x3_shape(d))
     cfg.relative = bool(
         re.search(r'"(?:spider|ext|api|jar|url)"\s*:\s*"(?![a-z]+://|csp_|[{}])[^"]+', source, re.I)
     )

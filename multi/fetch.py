@@ -56,6 +56,9 @@ class Archive:
 
     def save(self, url, status, body=b"", target="", observed=None):
         row = dict(url=url, status=status, at=int(observed or time.time()))
+        if self.path(url).is_file():
+            old = self.record(url)
+            row["prior"] = [*old.get("prior", []), dict(status=old["status"], at=old["at"])]
         if target and target != url:
             row["target"] = target
         if status == "OK":
@@ -93,6 +96,9 @@ class Archive:
 
 
 class Pull:
+    # Only the optional public TXT/M3U reader consumes a bounded prefix.
+    prefix = 0
+
     def __init__(self, folder, *, workers=10, timeout=11, hold=()):
         self.archive = Archive(folder)
         self.guard = threading.Lock()
@@ -102,6 +108,7 @@ class Pull:
         self.last = {}
         self.count = Counter()
         self.errors = Counter()
+        self.outage = threading.Event()
         self.workers = workers
         self.timeout = timeout
         self.local = threading.local()
@@ -122,6 +129,8 @@ class Pull:
         # Normal public file services accept concurrent data downloads.
         common = host in DATA_HOSTS
         with lock:
+            if self.outage.is_set():
+                raise ConnectionError("public file service unavailable; resume with the same work directory")
             if host in self.stop:
                 return "HOST_PAUSED", b""
             if not common:
@@ -138,7 +147,18 @@ class Pull:
             self.last[host] = time.monotonic()
             if not common:
                 return self.http(url, host)
-        return self.http(url, host)
+        response = self.http(url, host)
+        if host == "raw.githubusercontent.com":
+            with self.guard:
+                self.errors[host] = (
+                    self.errors[host] + 1
+                    if response[0] in {"GATEWAY_ERROR", "HTTP_503", "HTTP_502", "HTTP_504"}
+                    else 0
+                )
+                if self.errors[host] >= 8:
+                    self.outage.set()
+                    raise ConnectionError("repeated GitHub Raw gateway failures; no publication")
+        return response
 
     def http(self, url, host):
         if not hasattr(self.local, "opener"):
@@ -151,10 +171,12 @@ class Pull:
                 "Accept": "application/json,text/plain,*/*;q=0.2",
             },
         )
+        if self.prefix:
+            req.add_header("Range", f"bytes=0-{self.prefix - 1}")
         try:
             with self.local.opener.open(req, timeout=self.timeout) as res:
                 mime = res.headers.get_content_type()
-                if res.status != 200:
+                if res.status != 200 and not (self.prefix and res.status == 206):
                     return "HTTP_" + str(res.status), b""
                 if res.getheader("Content-Encoding", "identity").lower() != "identity":
                     return "ENCODING", b""
@@ -164,6 +186,17 @@ class Pull:
                     "application/vnd.android.package-archive",
                 ):
                     return "NOT_CONFIG", b""
+                if self.prefix:
+                    if mime not in {
+                        "text/plain",
+                        "application/x-mpegurl",
+                        "application/vnd.apple.mpegurl",
+                        "text/x-mpegurl",
+                        "application/mpegurl",
+                    }:
+                        return "NOT_LIST_TEXT", b""
+                    body = res.read(self.prefix)
+                    return ("OK", body) if text(body) else ("NOT_TEXT", b"")
                 if int(res.getheader("Content-Length", "0")) > LIMIT:
                     return "TOO_LARGE", b""
                 body = res.read(LIMIT + 1)
@@ -189,16 +222,34 @@ class Pull:
                 to = canon(e.headers.get("Location", ""), url)
                 if to and not (url.startswith("https:") and to.startswith("http:")):
                     return "REDIRECT", to
+            if (
+                e.code == 503
+                and e.headers.get("Server", "").lower() == "envoy"
+                and not e.headers.get("Retry-After")
+            ):
+                try:
+                    if e.read(160).startswith(b"upstream connect error"):
+                        return "GATEWAY_ERROR", b""
+                except (OSError, http.client.HTTPException):
+                    pass
             return "HTTP_" + str(e.code), b""
         except (TimeoutError, socket.timeout):
             return "TIMEOUT", b""
         except (OSError, http.client.HTTPException, ValueError):
             return "REQUEST_FAILED", b""
 
+    def cached(self, url):
+        if not self.archive.path(url).is_file():
+            return False
+        r = self.archive.record(url)
+        if r["status"] == "GATEWAY_ERROR" and r["at"] + 120 <= time.time() and not r.get("prior"):
+            return False
+        return True
+
     def one(self, url):
         if not url or canon(url, readme=True) != url:
             return "INVALID"
-        if self.archive.path(url).is_file():
+        if self.cached(url):
             return "CACHED"
         path = url
         seen = set()
@@ -222,7 +273,7 @@ class Pull:
         # with the same host waiting on a cooldown.
         groups = defaultdict(list)
         for url in dict.fromkeys(items):
-            if self.archive.path(url).is_file():
+            if self.cached(url):
                 self.count["CACHED"] += 1
                 continue
             if url and canon(url, readme=True) == url:

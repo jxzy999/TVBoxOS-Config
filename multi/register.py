@@ -1,0 +1,133 @@
+"""One-off public project discovery and seed curation, separate from each 3-day refresh."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlencode
+
+from .crawl import import_blobs, read_seeds
+from .discover import _AGENT, _NAME, NoRedirect
+from .documents import parse
+from .fetch import Archive
+from .ledger import write
+from .urls import canon
+
+QUERIES = ("TVBox 多仓", "TVBox 接口", "影视仓 多仓", "TVBox 配置", "猫影视 接口")
+DEFAULT = Path(__file__).with_name("seeds.txt")
+
+
+def repositories(items):
+    for item in items:
+        if (
+            not isinstance(item, dict)
+            or item.get("private") is not False
+            or item.get("archived")
+            or item.get("disabled")
+            or item.get("visibility", "public") != "public"
+        ):
+            continue
+        name = item.get("full_name", "")
+        branch = item.get("default_branch", "")
+        if (
+            not isinstance(name, str)
+            or not _NAME.fullmatch(name)
+            or not isinstance(branch, str)
+            or not re.fullmatch(r"[A-Za-z0-9_.-]+", branch)
+        ):
+            continue
+        if canon(f"https://raw.githubusercontent.com/{name}/{branch}/README.md", readme=True):
+            yield dict(repo=name, branch=branch)
+
+
+def search(queries, dest):
+    """Use only GitHub's public API; respect the anonymous allowance and pause on refusal."""
+    found = {}
+    opener = urllib.request.build_opener(NoRedirect)
+    for i, term in enumerate(queries):
+        if i:
+            time.sleep(6.2)
+        url = "https://api.github.com/search/repositories?" + urlencode(
+            dict(q=term + " is:public archived:false", per_page=100, sort="updated")
+        )
+        req = urllib.request.Request(
+            url, headers={"User-Agent": _AGENT, "Accept": "application/vnd.github+json"}
+        )
+        try:
+            with opener.open(req, timeout=20) as r:
+                entries = json.loads(r.read(4 * 1024 * 1024))["items"]
+                for repo in repositories(entries):
+                    found.setdefault(repo["repo"].casefold(), repo)
+                if r.headers.get("X-RateLimit-Remaining") == "0":
+                    break
+        except urllib.error.HTTPError as e:
+            print("public project search paused", e.code)
+            break
+    if not found:
+        raise ValueError("no public repositories returned; previous project list left intact")
+    write(dest, list(found.values()))
+    print(len(found), "public repositories")
+
+
+def candidates(archive, urls):
+    """Promote explicit subscription data, never an arbitrary page or an unparsed body."""
+    for url in sorted(set(urls)):
+        if not url or url != canon(url, readme=True) or not archive.path(url).is_file():
+            continue
+        r = archive.record(url)
+        if r["status"] != "OK":
+            continue
+        cfg = parse(r, archive.read(r))
+        if cfg.state in {"INDEX", "SITES", "LIVE"} or (cfg.state in {"LINKS", "README"} and cfg.children):
+            yield cfg.state, url
+
+
+def write_seeds(path, manual, extra):
+    fixed = list(dict.fromkeys(manual))
+    additions = sorted(set(extra) - set(fixed))
+    urls = fixed + additions
+    if not urls or not all(u and canon(u, readme=True) == u for u in urls):
+        raise ValueError("invalid or missing seed")
+    head = ["# TVBox 公开订阅起点。每行一个 URL。仅解析文本。", "# ouomj/my_tvbox 与维护者指定的公开多仓"]
+    if fixed:
+        head.extend(fixed)
+    if additions:
+        head.extend(["", "# 从公开项目目录和配置中识别的订阅文档", *additions])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(head) + "\n", encoding="utf-8")
+    return len(urls)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    sub = p.add_subparsers(dest="mode", required=True)
+    sp = sub.add_parser("search", help="optional public GitHub project search")
+    sp.add_argument("dest", type=Path)
+    sp.add_argument("--query", action="append")
+    reg = sub.add_parser("merge", help="merge identity-checked GitHub text files into an existing seed list")
+    reg.add_argument("work", type=Path)
+    reg.add_argument("dest", type=Path)
+    reg.add_argument("--seeds", type=Path, default=DEFAULT)
+    args = p.parse_args()
+    os.umask(0o077)
+    if args.mode == "search":
+        return search(args.query or QUERIES, args.dest)
+    if args.work.resolve().is_relative_to(DEFAULT.parent.parent):
+        p.error("store private downloads outside Git")
+    archive = Archive(args.work / "work")
+    active = list(candidates(archive, import_blobs(archive, args.work / "blobs")))
+    print(Counter(t for t, u in active))
+    if not active:
+        raise ValueError("no usable candidate file")
+    print(write_seeds(args.dest, read_seeds(args.seeds), (u for t, u in active)), "seed documents")
+
+
+if __name__ == "__main__":
+    main()

@@ -15,9 +15,11 @@ from multi.assemble import ROOT
 from multi.crawl import collect, read_seeds
 from multi.fetch import Archive, Pull, digest
 from multi.ledger import Inventory
-from multi.live import playlist
+from multi.live import ListReader, inspect_list, playlist, sample_lists
 from multi.refresh import due, guard, main, update
+from multi.register import candidates, repositories, write_seeds
 from multi.roots import rank
+from multi.search import matches, published_site, sample, search_url
 from multi.sites import cms_url, dependency, native
 from multi.urls import canon
 from multi.verify import check
@@ -109,6 +111,36 @@ class MultiData(TestCase):
         cfg = documents.parse(dict(url=BASE + "README.md"), content.encode())
         self.assertEqual(cfg.children, [("", "https://public.org/x.json")])
 
+    def test_comments_and_semantic_duplicates(self):
+        raw = b(dict(sites=[SITE]))
+        cfg = documents.parse(dict(url=BASE + "a.json"), raw)
+        mirror = documents.parse(dict(url=BASE + "b.json"), raw.replace(b"{", b"{/* note */", 1))
+        self.assertTrue(mirror.compatible)
+        self.assertFalse(mirror.strict)
+        self.assertEqual(cfg.normalized, mirror.normalized)
+        self.assertNotEqual(cfg.sha, mirror.sha)
+        self.assertFalse(documents.parse(dict(url=BASE + "c"), raw[:-1] + b",}").compatible)
+        self.assertFalse(canon("https://public.org/x:/config.txt"))
+
+    def test_search_proof(self):
+        self.assertEqual(search_url(SITE), API + "?wd=%E4%B8%AD%E5%9B%BD&ac=detail")
+        self.assertNotIn("ac=", search_url(dict(SITE, type=0)))
+        self.assertEqual(matches(b(dict(list=[dict(vod_id=1, vod_name="中国地理")])), 1), ("MATCH", 1))
+        self.assertEqual(matches(b(dict(list=[dict(vod_id=1, vod_name="其他节目")])), 1), ("NO_MATCH", 0))
+        self.assertEqual(
+            matches("<rss><list><video><name>中国</name><id>1</id></video></list></rss>".encode(), 0),
+            ("MATCH", 1),
+        )
+        for payload in (b'{"code":200}', b"<!DOCTYPE rss><rss></rss>", b'{"list":[null]}'):
+            self.assertNotEqual(matches(payload, 0)[0], "MATCH")
+        self.assertEqual(published_site(native(SITE), dict(search=dict(status="NO_MATCH")))["quickSearch"], 0)
+        self.assertEqual(
+            published_site(native(dict(SITE, quickSearch=0)), dict(search=dict(status="MATCH")))[
+                "quickSearch"
+            ],
+            0,
+        )
+
     def test_native_constraints(self):
         self.assertEqual(native(SITE)["key"], native(dict(SITE, api=API + "?ac=list"))["key"])
         self.assertEqual(
@@ -156,6 +188,15 @@ class MultiData(TestCase):
             self.assertNotEqual(catalog.inspect(payload, 1)[0], "CATALOG")
         self.assertEqual(catalog.inspect(b"<!DOCTYPE root><rss/>", 0)[0], "INVALID")
 
+    def test_list_signatures(self):
+        prefix = b"#EXTM3U\n#EXTINF:-1,channel A\nhttps://cdn.example.org/a\n#EXTINF:-1,channel B\nhttps://cdn.example.org/b\n"
+        self.assertEqual(inspect_list(prefix), ("M3U", 2))
+        self.assertEqual(inspect_list(b"#EXT-X-STREAM-INF:some\n" + prefix), ("NOT_LIST", 0))
+        text = b"channel A,https://cdn.example.org/a\nchannel B,https://cdn.example.org/b"
+        self.assertEqual(inspect_list(text), ("TXT", 2))
+        self.assertEqual(inspect_list(text.replace(b"/b", b"/a")), ("NO_GROUP", 1))
+        self.assertEqual(inspect_list(text.replace(b"cdn.example.org", b"127.0.0.1")), ("NO_GROUP", 0))
+
     def test_gate(self):
         stamp = "2026-12-30T23:59:58Z"
         prior = dict(completed_at=stamp)
@@ -173,6 +214,42 @@ class MultiData(TestCase):
             due(dict(completed_at="2026-12-01T00:00:00"), t)
         with self.assertRaises(ValueError):
             guard({"fresh_sites": 7}, {"fresh_sites": 3})
+
+    def test_three_day_calendar(self):
+        for before, early, ready in (
+            ("2026-12-30", "2027-01-01", "2027-01-02"),
+            ("2028-02-28", "2028-03-01", "2028-03-02"),
+            ("2027-02-28", "2027-03-02", "2027-03-03"),
+            ("2026-04-30", "2026-05-02", "2026-05-03"),
+        ):
+            state = dict(completed_at=before + "T03:25:00Z")
+
+            def tick(day):
+                return datetime.fromisoformat(day + "T02:17:00Z").timestamp()
+
+            self.assertFalse(due(state, tick(early), by_day=True))
+            self.assertTrue(due(state, tick(ready), by_day=True))
+            self.assertFalse(due(state, tick(ready)))
+
+    def test_project_filter(self):
+        good = dict(full_name="o/p", private=False, default_branch="main")
+        projects = [
+            good,
+            dict(good, private=True),
+            dict(good, archived=True),
+            dict(good, visibility="private"),
+            dict(good, full_name="o/../p"),
+        ]
+        self.assertEqual(list(repositories(projects)), [dict(repo="o/p", branch="main")])
+
+    def test_inactive_example(self):
+        raw = (Path(__file__).parents[1] / "multi/examples/refresh.yml.example").read_text()
+        self.assertIn("17 2 * * *", raw)
+        self.assertNotIn("*/6", raw)
+        self.assertIn("--check-due --by-day", raw)
+        self.assertIn("--if-due --by-day", raw)
+        self.assertIn("git push origin HEAD:refs/heads/tvbox-multi", raw)
+        self.assertNotIn("refs/heads/publish", raw)
 
 
 class MultiFiles(TestCase):
@@ -317,3 +394,106 @@ class MultiFiles(TestCase):
         p.write_text(self.root + "\n" + BASE + "private/foo\n")
         with self.assertRaises(ValueError):
             read_seeds(p)
+
+    def test_register(self):
+        p = self.dir / "project-seeds.txt"
+        self.a.save(BASE + "unrelated.txt", "OK", b"plain text")
+        urls = [self.root, BASE + "second.json", BASE + "unrelated.txt", BASE + "module.py"]
+        found = list(candidates(self.a, urls))
+        self.assertEqual(found, [("INDEX", self.root), ("SITES", BASE + "second.json")])
+        self.assertEqual(write_seeds(p, [self.root], (url for kind, url in found)), 2)
+        self.assertEqual(read_seeds(p), urls[:2])
+
+    def test_failed_refresh_preserves_previous(self):
+        self.build()
+        before = {p: p.read_bytes() for p in self.out.rglob("*") if p.is_file()}
+        with mock.patch.object(Pull, "read", return_value=("HTTP_503", b"")):
+            with self.assertRaises(ValueError):
+                update(self.out, self.dir / "network-failure", [self.root], network=True)
+        self.assertEqual(before, {p: p.read_bytes() for p in self.out.rglob("*") if p.is_file()})
+
+    def test_recheck_history(self):
+        r = json.loads(self.result.read_bytes())
+        r["prior"] = [dict(status="TIMEOUT", at=r["at"] - 100)]
+        self.result.write_bytes(b(r))
+        report = self.build()
+        self.assertEqual(report["catalogue_recoveries"], 1)
+        self.assertEqual(report["catalogue_retries"], 1)
+        probes = (self.out / "ledger/probes.csv").read_text()
+        self.assertIn("TIMEOUT", probes)
+        self.assertIn("CATALOG", probes)
+
+    def test_streams_are_never_fetched(self):
+        url = BASE + "public.m3u"
+        data = b"#EXTM3U\n#EXTINF:-1,a\nhttps://cdn.example.org/a\n#EXTINF:-1,b\nhttps://cdn.example.org/b"
+        folder = self.work / "live-samples"
+        with mock.patch.object(Pull, "read", return_value=("OK", data)) as get:
+            sample_lists([url, url], folder, network=True)
+            get.assert_called_once_with(url)
+        self.assertNotIn(b"cdn.example.org", next(folder.glob("*.json")).read_bytes())
+        report = self.build()
+        self.assertEqual(report["live_text_ok"], 1)
+        self.assertEqual(report["live_shortlist"], 1)
+        with self.assertRaises(ValueError):
+            ListReader(folder).read(BASE + "video.mp4")
+
+    def test_upstream_outage_stops_and_resume_keeps_history(self):
+        client = Pull(self.work / "work")
+        base = "https://raw.githubusercontent.com/owner/repo/main/"
+        with (
+            mock.patch.object(client, "http", return_value=("GATEWAY_ERROR", b"")),
+            mock.patch("multi.fetch.time.sleep"),
+        ):
+            for i in range(7):
+                self.assertEqual(client.one(base + f"{i}.json"), "GATEWAY_ERROR")
+            with self.assertRaises(ConnectionError):
+                client.one(base + "7.json")
+            self.assertTrue(client.outage.is_set())
+        url = BASE + "error.json"
+        self.a.save(url, "GATEWAY_ERROR", observed=int(time.time()) - 240)
+        again = Pull(self.work / "work")
+        with mock.patch.object(again, "read", return_value=("OK", b(dict(sites=[SITE])))) as io:
+            self.assertEqual(again.one(url), "OK")
+            self.assertEqual(again.one(url), "CACHED")
+            io.assert_called_once()
+        self.assertEqual(self.a.record(url)["prior"][0]["status"], "GATEWAY_ERROR")
+
+    def test_search_minimal_retention_and_reuse(self):
+        site = native(SITE)
+        key = site["key"]
+        results = {key: dict(status="CATALOG")}
+        home = self.work / "search"
+        raw = b(dict(list=[dict(vod_name="中国示例", vod_id=123, vod_play_url="sensitive")]))
+        with mock.patch.object(Pull, "read", return_value=("OK", raw)) as get:
+            for _ in range(2):
+                sample({key: site}, results, home, network=True)
+            get.assert_called_once_with(search_url(site))
+        self.assertEqual(results[key]["search"]["status"], "MATCH")
+        self.assertNotIn(b"sensitive", next(home.glob("*.json")).read_bytes())
+        summary = self.build()
+        self.assertEqual(summary["quick_search_sites"], 1)
+        self.assertEqual(summary["search"], {"MATCH": 1})
+
+    def test_successful_second_refresh(self):
+        self.build()
+
+        def response(_client, url):
+            if url == self.root:
+                return "OK", b(dict(urls=[dict(url="second.json"), dict(url="another.json")]))
+            if url in (BASE + "second.json", BASE + "another.json"):
+                return "OK", b(dict(sites=[dict(SITE, name="Updated")]))
+            if url == API:
+                return "OK", b({"class": [dict(type_id=1, type_name="分类")]})
+            if url == search_url(SITE):
+                return "OK", b(dict(list=[dict(vod_id=1, vod_name="中国测试")]))
+            raise AssertionError("unexpected request")
+
+        with mock.patch.object(Pull, "read", response):
+            summary = update(self.out, self.dir / "second", [self.root], network=True)
+        self.assertEqual(summary["fresh_sites"], 2)
+        self.assertEqual(summary["native_candidates"], 1)
+        self.assertEqual(summary["original_lines"], 1)
+        self.assertEqual(summary["quick_search_sites"], 1)
+        self.assertEqual(summary["changes"]["NEW"], 1)
+        self.assertEqual(len((self.out / "ledger/history.jsonl").read_text().splitlines()), 2)
+        self.assertEqual(check(self.out), summary)

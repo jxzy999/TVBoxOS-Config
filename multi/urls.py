@@ -62,7 +62,8 @@ BAD_HOSTS = {
 }
 COMPONENT = r"[a-zA-Z0-9_.-]+"
 SENSITIVE_PATH = re.compile(
-    r"(?i)(?:^|/)(?:login|password|pwd|key|private|auth|credential|secret|token|user|sig|ticket|session|header|cookie|passwd|jwt|uid)[=:._-]|(?:^|/)(?:gh[pousr]_|github_pat_|AKIA)[a-zA-Z0-9_]{12,}|(?:[?&=@]|://)|(?:密码|密钥|私密|账号|个人令牌)"
+    r"(?i)(?:^|/)(?:1[3-9]\d{9}|[a-z0-9_+-]{28,})(?:/|\.\w+$|$)|(?:^|/)(?:user(?:name|id)?|account|ticket|auth|personal|sig|session)(?:\W|_|$)|"
+    r"(?:^|/)(?:login|password|pwd|key|private|auth|credential|secret|token|user|sig|ticket|session|header|cookie|passwd|jwt|uid)[=:._-]|(?:^|/)(?:gh[pousr]_|github_pat_|AKIA)[a-zA-Z0-9_]{12,}|(?:[?&=@;]|://)|(?:密码|密钥|私密|账号|个人令牌|加群|微信|手机号|群号|凭据)"
 )
 
 
@@ -134,6 +135,7 @@ def canon(raw, base="", *, readme=False):
             return ""
         if (
             BLOCKED.search(path)
+            or re.search(r"(?<!\d)1[3-9]\d{9}(?!\d)", host + path)
             or SENSITIVE_PATH.search(path)
             or BINARY.search(path)
             or "/." in path

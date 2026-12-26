@@ -1,0 +1,104 @@
+# 工作流样例。此文件不在 .github/workflows，不会执行。
+# 只有在默认分支启用后，GitHub 才会按下方计划检查。
+name: TVBox public repositories
+"on":
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 立即刷新，跳过三天的间隔判断
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: tvbox-multi-refresh
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'jxzy999/TVBoxOS-Config'
+    runs-on: ubuntu-latest
+    timeout-minutes: 280
+    outputs:
+      publish: ${{ steps.run.outputs.publish }}
+      base: ${{ steps.check.outputs.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tvbox-multi
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: check
+        name: Check the UTC calendar only
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+        run: |
+          set -euo pipefail
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if [[ "$FORCE" == true ]]; then
+            echo "mode=force" >> "$GITHUB_OUTPUT"
+          elif [[ "$(python3 -m multi.refresh --check-due --by-day)" == true ]]; then
+            echo "mode=due" >> "$GITHUB_OUTPUT"
+          else
+            echo "No upstream fetch is due." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - id: run
+        if: steps.check.outputs.mode != ''
+        name: Refresh public metadata with no write credentials
+        env:
+          MODE: ${{ steps.check.outputs.mode }}
+        run: |
+          set -euo pipefail
+          python3 -m unittest tests.test_multi
+          if [[ "$MODE" == force ]]; then
+            python3 -m multi.refresh --force
+          else
+            python3 -m multi.refresh --if-due --by-day
+          fi
+          python3 -m multi.verify feed >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$(git status --porcelain -- feed)" ]]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.run.outputs.publish == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-feed
+          path: feed/
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    if: needs.collect.outputs.publish == 'true'
+    needs: collect
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tvbox-multi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-feed
+          path: ${{ runner.temp }}/verified-feed
+      - name: Verify again and push only the feed to the independent branch
+        env:
+          BASE: ${{ needs.collect.outputs.base }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$BASE"
+          python3 -m multi.verify "$RUNNER_TEMP/verified-feed"
+          if [[ -d feed ]]; then mv feed "$RUNNER_TEMP/old-feed"; fi
+          mv "$RUNNER_TEMP/verified-feed" feed
+          git add -A -- feed
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '刷新公开多仓和目录核验记录'
+          git push origin HEAD:refs/heads/tvbox-multi

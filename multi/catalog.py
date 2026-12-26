@@ -103,8 +103,12 @@ def checks(sites, folder: Path, *, network=False, workers=10, timeout=8, hold=()
     for key, site in sites.items():
         row = tested.get(site["api"])
         results[key] = (
-            dict(row[str(site["type"])], at=row["at"])
+            dict(
+                row[str(site["type"])],
+                at=row["at"],
+                prior=[dict(at=h["at"], status=h["status"]) for h in row.get("prior", [])],
+            )
             if row
-            else dict(status="UNCHECKED", categories=0, items=0, at=0)
+            else dict(status="UNCHECKED", categories=0, items=0, at=0, prior=[])
         )
     return results

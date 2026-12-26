@@ -13,7 +13,9 @@ from discovery.public_urls import public_entry
 from .assemble import GROUPS, PAGE, ROOT, original_entry
 from .documents import label, x3_shape
 from .ledger import project, read_lines, source_id
-from .live import playlist
+from .live import playlist, ready, shortlist
+from .report import report
+from .search import published_site
 from .sites import native
 from .urls import canon
 
@@ -91,7 +93,12 @@ def check(folder: Path, *, summary=None):
                 c["at"] > 0 and c["categories"] + c["items"] > 0 and key not in wanted,
                 "invalid catalogue result",
             )
-            wanted[key] = s
+            if c["search"]["status"] == "MATCH":
+                require(
+                    c["search"]["at"] > 0 and c["search"]["matches"] > 0 and s["searchable"],
+                    "missing search evidence",
+                )
+            wanted[key] = published_site(s, c)
     duo = links(folder, "duo.json")
     require(duo and len(duo) == summary["native_groups"], "empty or inconsistent multi index")
     expected = {"duo.json", "live.json", "all.json", "storehouse.json"} | {n + ".json" for n in GROUPS}
@@ -182,10 +189,27 @@ def check(folder: Path, *, summary=None):
             "unsafe live entry",
         )
         unique.add(u)
+    receipts = {r["url"]: r for r in read_lines(ledger / "live.jsonl")}
+    require(
+        unique == receipts.keys() and sum(ready(r) for r in receipts.values()) == summary["live_text_ok"],
+        "missing list evidence",
+    )
+    short = shortlist(live["lives"], receipts)
+    require(
+        load(folder / "live-lite.json") == dict(lives=short) and len(short) == summary["live_shortlist"],
+        "wrong live subset",
+    )
+    expected.update(("live-lite.json", "ledger/live.jsonl", "README.md"))
+    require(
+        (folder / "README.md").read_text(encoding="utf8") == report(summary, ROOT), "report totals mismatch"
+    )
     expected.update(
         "ledger/" + f
         for f in (
             "native.csv",
+            "projects.csv",
+            "indexes.csv",
+            "probes.csv",
             "native.jsonl",
             "attempts.csv",
             "drive.csv",
