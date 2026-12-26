@@ -69,6 +69,8 @@ _COUNTS = (
     "bytes",
     "frames",
     "distinctFrames",
+    "light",
+    "movement",
     "width",
     "height",
     "positionMs",
