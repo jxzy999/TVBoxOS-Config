@@ -22,3 +22,5 @@ python3 -m unix_tvbox.watch config.json --site L01-S002 --cache "$private/http" 
 - 站点可按 `--site` 选择清单中的编号或唯一 key。可选 `--category`、`--search`、`--item`、`--line`、`--episode`，序号从 1 开始。直播需给出 `--channel` 的准确名称，可用分类消歧。
 - 已有缓存可重复加 `--cache`。联网时指定 `--online` 和一个新的私有缓存目录，仅用于有权测试的公开来源。配置地址也可传 HTTPS 链接，不自动加载第三方插件。额外媒体主机必须核对后用 `--allow-origin` 指定。清单跨域分片仍需已审的 CDN 映射。
 - 当前可处理原生 CMS、符合条件的 HBcms、普通直播目录、OTT 声明和本地的 HTML 通用规则草稿。没有对任意安卓插件的完整兼容性。此命令不会修改订阅、发布或更新验收状态。
+
+[43 项宿主诊断](host-comparison.json) 是正式逐条检查前的两组排错样本，分别记录时间和调用结果。第一组为基础 Linux 类型声明，第二组在类路径末尾加入 SDK 声明，并省略需复核的扩展。因此不是严格控制其他变量的性能实验。后续正式 756 项结果以 [Linux 插件核验表](../../../audit/Linux插件核验.csv) 为准。

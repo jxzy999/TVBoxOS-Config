@@ -1,0 +1,1251 @@
+[
+  {
+    "base": {
+      "at": "2026-12-26T13:21:05Z",
+      "component": "UNRESOLVED",
+      "error": "NullPointerException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "DALVIK"
+    },
+    "hash": "343f1ab1515e4b0c017bc70a683e9793ff8def0e960c979d820b36e730b06ea8",
+    "id": "L05-S001",
+    "sdk": {
+      "at": "2026-12-26T13:22:12Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ExceptionInInitializerError",
+      "package": "NullPointerException",
+      "packageComponent": "UNRESOLVED"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:05Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "NullPointerException"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "status": "DISABLED"
+      }
+    },
+    "hash": "694a3d505eb21ef8aed198278d217ed2f094d0d6667086f1eeaad8ab1255c5f0",
+    "id": "L05-S003",
+    "sdk": {
+      "at": "2026-12-26T13:22:12Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "NullPointerException"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "status": "DISABLED"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:05Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ClassNotFoundException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "DALVIK"
+    },
+    "hash": "f41d51bff150be4a495d3812f9ee2669089768a74fd0d04e2ba7717dda45d741",
+    "id": "L05-S004",
+    "sdk": {
+      "at": "2026-12-26T13:22:12Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ClassNotFoundException",
+      "package": "NullPointerException",
+      "packageComponent": "UNRESOLVED"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:05Z",
+      "entry": "OK",
+      "home": {
+        "component": "BYTECODE",
+        "ms": 38,
+        "status": "VerifyError"
+      },
+      "init": "OK",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API",
+      "recent": {
+        "component": "BYTECODE",
+        "ms": 0,
+        "status": "VerifyError"
+      },
+      "search": {
+        "component": "BYTECODE",
+        "ms": 0,
+        "status": "VerifyError"
+      }
+    },
+    "hash": "8f2a5123a1e41c1957b901de24c217de810ce0e24f26caff200a6677efff7460",
+    "id": "L05-S055",
+    "sdk": {
+      "at": "2026-12-26T13:22:12Z",
+      "entry": "OK",
+      "home": {
+        "component": "BYTECODE",
+        "ms": 92,
+        "status": "VerifyError"
+      },
+      "init": "OK",
+      "package": "GUEST_ERROR",
+      "packageComponent": "UNRESOLVED",
+      "recent": {
+        "component": "BYTECODE",
+        "ms": 0,
+        "status": "VerifyError"
+      },
+      "search": {
+        "component": "BYTECODE",
+        "ms": 1,
+        "status": "VerifyError"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:05Z",
+      "component": "NATIVE_LINK",
+      "error": "UnsatisfiedLinkError",
+      "package": "ClassNotFoundException",
+      "packageComponent": "DALVIK"
+    },
+    "hash": "a8c38f3dfa4f390b4ac2ce9f00fa75bd130292c70ed30e1d315820fdd04f3eec",
+    "id": "L07-S001",
+    "sdk": {
+      "at": "2026-12-26T13:22:12Z",
+      "component": "NATIVE_LINK",
+      "error": "UnsatisfiedLinkError",
+      "package": "UnsatisfiedLinkError",
+      "packageComponent": "NATIVE_LINK"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:05Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ClassNotFoundException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "DALVIK"
+    },
+    "hash": "e66be46b7cfd3d3d5d13fc382228fe3869993aa1af908c5874fa484287dad1e4",
+    "id": "L07-S049",
+    "sdk": {
+      "at": "2026-12-26T13:22:12Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ClassNotFoundException",
+      "package": "UnsatisfiedLinkError",
+      "packageComponent": "NATIVE_LINK"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:06Z",
+      "entry": "OK",
+      "home": {
+        "component": "ANDROID_API",
+        "ms": 0,
+        "status": "NoSuchMethodError"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "component": "ANDROID_API",
+        "ms": 0,
+        "status": "NoSuchMethodError"
+      },
+      "search": {
+        "count": 0,
+        "groups": 0,
+        "matched": 0,
+        "ms": 205,
+        "status": "EMPTY"
+      }
+    },
+    "hash": "9467d77e54e73e5fecd30a67298a4ec2f1e7419ae1d57a0c8e9d800fae383a62",
+    "id": "L08-S010",
+    "sdk": {
+      "at": "2026-12-26T13:22:13Z",
+      "entry": "OK",
+      "home": {
+        "component": "ANDROID_API",
+        "ms": 21,
+        "status": "NoSuchMethodError"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "component": "ANDROID_API",
+        "ms": 0,
+        "status": "NoSuchMethodError"
+      },
+      "search": {
+        "count": 0,
+        "groups": 0,
+        "matched": 0,
+        "ms": 80,
+        "status": "EMPTY"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:06Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 328,
+        "status": "JSONException"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 16,
+        "status": "JSONException"
+      }
+    },
+    "hash": "6ff1507eedb9a80607fa182c4cd5ce062e74e22ff42e49f6da58f9547cf8b41c",
+    "id": "L08-S016",
+    "sdk": {
+      "at": "2026-12-26T13:22:13Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 539,
+        "status": "JSONException"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 9,
+        "status": "JSONException"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:06Z",
+      "component": "ANDROID_API",
+      "error": "ClassNotFoundException",
+      "package": "OK"
+    },
+    "hash": "efaac5167923289e282cd442aed76d1c959999101d99ddebed4480fe26cc5188",
+    "id": "L08-S023",
+    "sdk": {
+      "at": "2026-12-26T13:22:13Z",
+      "component": "ANDROID_API",
+      "entry": "OK",
+      "error": "NoSuchMethodError",
+      "package": "OK"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:06Z",
+      "entry": "OK",
+      "extOmitted": true,
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 3,
+        "status": "NullPointerException"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "component": "UNRESOLVED",
+        "ms": 385,
+        "status": "NullPointerException"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 2,
+        "status": "NullPointerException"
+      }
+    },
+    "hash": "e95ec567a84d7ab88557c2c43218e0d3c0d24556bef541f8ba9e9190b45a69bf",
+    "id": "L08-S026",
+    "sdk": {
+      "at": "2026-12-26T13:22:13Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "NullPointerException"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "component": "UNRESOLVED",
+        "ms": 384,
+        "status": "NullPointerException"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 10,
+        "status": "NullPointerException"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "error": "TIMEOUT"
+    },
+    "hash": "0a56ac7c58573ac313e224f17a3056f1a276ca3c101ab7495356d241009b2a02",
+    "id": "L09-S006",
+    "sdk": {
+      "at": "2026-12-26T13:22:19Z",
+      "error": "TIMEOUT"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "UNRESOLVED",
+      "error": "GUEST_ERROR",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED"
+    },
+    "hash": "3f0c4187555e924ee791a601157a0f17f8ee6d58b39eb44b01579ec8349e0b57",
+    "id": "L09-S011",
+    "sdk": {
+      "at": "2026-12-26T13:22:13Z",
+      "component": "UNRESOLVED",
+      "error": "GUEST_ERROR",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "ANDROID_API",
+      "error": "ClassNotFoundException",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED"
+    },
+    "hash": "f84f365526e4a4dd25f38db59bb634bf7c656b8c9ae1f4f443ab7d2ea8fe66bf",
+    "id": "L09-S015",
+    "sdk": {
+      "at": "2026-12-26T13:22:16Z",
+      "entry": "OK",
+      "home": {
+        "count": 0,
+        "groups": 0,
+        "ms": 5,
+        "status": "EMPTY"
+      },
+      "init": "OK",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED",
+      "recent": {
+        "count": 0,
+        "groups": 0,
+        "ms": 795,
+        "status": "EMPTY"
+      },
+      "search": {
+        "count": 0,
+        "groups": 0,
+        "matched": 0,
+        "ms": 838,
+        "status": "EMPTY"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 2,
+        "status": "IllegalArgumentException"
+      },
+      "init": "OK",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "NullPointerException"
+      }
+    },
+    "hash": "1e569b4aa35c2611f398983159bc0e7ba0d9248d683f5e532baf65841a9b3efc",
+    "id": "L09-S016",
+    "sdk": {
+      "at": "2026-12-26T13:22:14Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 3,
+        "status": "IllegalArgumentException"
+      },
+      "init": "OK",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "NullPointerException"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 231,
+        "status": "JSONException"
+      },
+      "init": "OK",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "JSONException"
+      }
+    },
+    "hash": "3cb6cfaabca803df4f77cfdad8a4d4cc22cbcd39601991c84762a1aced713a05",
+    "id": "L09-S026",
+    "sdk": {
+      "at": "2026-12-26T13:22:14Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 373,
+        "status": "JSONException"
+      },
+      "init": "OK",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 1,
+        "status": "JSONException"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "entry": "OK",
+      "extOmitted": true,
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "NullPointerException"
+      },
+      "init": "OK",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED",
+      "recent": {
+        "component": "UNRESOLVED",
+        "ms": 293,
+        "status": "IllegalArgumentException"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "IllegalArgumentException"
+      }
+    },
+    "hash": "e08adff3215508231a7e739cbe144d8a61cbf3af8c0c66a9560e618d3b3ee166",
+    "id": "L09-S036",
+    "sdk": {
+      "at": "2026-12-26T13:22:15Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "NullPointerException"
+      },
+      "init": "OK",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED",
+      "recent": {
+        "component": "UNRESOLVED",
+        "ms": 269,
+        "status": "IllegalArgumentException"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "IllegalArgumentException"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ExceptionInInitializerError",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED"
+    },
+    "hash": "3b8fe5d41feeaab4a990bb183280d99241daeed59aeca4315979c01d5f071b73",
+    "id": "L09-S049",
+    "sdk": {
+      "at": "2026-12-26T13:22:15Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ExceptionInInitializerError",
+      "package": "NumberFormatException",
+      "packageComponent": "UNRESOLVED"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "UNRESOLVED",
+      "error": "NullPointerException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "DALVIK"
+    },
+    "hash": "c55d723db6da6dadbc69ed3145f153bf30d0c794dc024e34c82b0e98af4bf7c2",
+    "id": "L10-S001",
+    "sdk": {
+      "at": "2026-12-26T13:22:15Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ExceptionInInitializerError",
+      "package": "NullPointerException",
+      "packageComponent": "UNRESOLVED"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "PROVIDER_CLASS",
+      "entry": "OK",
+      "error": "ExceptionInInitializerError",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "ef8073b129a34fd04058acc4bb31f0bc22f7352af93e2436f674b8f36410fc5c",
+    "id": "L11-S001",
+    "sdk": {
+      "at": "2026-12-26T13:22:15Z",
+      "entry": "OK",
+      "home": {
+        "component": "NATIVE_LINK",
+        "ms": 28,
+        "status": "UnsatisfiedLinkError"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "component": "NATIVE_LINK",
+        "ms": 2,
+        "status": "UnsatisfiedLinkError"
+      },
+      "search": {
+        "component": "NATIVE_LINK",
+        "ms": 0,
+        "status": "UnsatisfiedLinkError"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 74,
+        "status": "NullPointerException"
+      },
+      "init": "OK",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 1,
+        "status": "NullPointerException"
+      }
+    },
+    "hash": "983722cda582e868ae46d1084f3ed107deabcd907b7ecbcde6b41e44de86aaf8",
+    "id": "L11-S002",
+    "sdk": {
+      "at": "2026-12-26T13:22:15Z",
+      "entry": "OK",
+      "home": {
+        "component": "NATIVE_LINK",
+        "ms": 69,
+        "status": "UnsatisfiedLinkError"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "NATIVE_LINK",
+        "ms": 1,
+        "status": "UnsatisfiedLinkError"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "ANDROID_API",
+      "error": "ClassNotFoundException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "e668815d2f85d8754ac9cfc4d249b2566295576680c6b0b35d077522cf75a8a6",
+    "id": "L11-S005",
+    "sdk": {
+      "at": "2026-12-26T13:22:16Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "GUEST_ERROR",
+      "package": "OK"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "IllegalArgumentException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "e11a6dd7d6c45c5fee49708b0b3f9618f0c953898227bf158dee1aa45950e770",
+    "id": "L11-S012",
+    "sdk": {
+      "at": "2026-12-26T13:22:16Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "IllegalArgumentException",
+      "package": "OK"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "IOException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "178256d4ac019d1053bab21341778d661c795f64a2369f2a8cfab441fc768d65",
+    "id": "L11-S015",
+    "sdk": {
+      "at": "2026-12-26T13:22:16Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "IOException",
+      "package": "OK"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "GUEST_ERROR",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "cadaaa04ab82d9f54a9e6079185643320103685282cf6a9a4782410402d8c944",
+    "id": "L11-S018",
+    "sdk": {
+      "at": "2026-12-26T13:22:16Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "GUEST_ERROR",
+      "package": "OK"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "entry": "OK",
+      "home": {
+        "component": "ANDROID_API",
+        "ms": 2,
+        "status": "ClassNotFoundException"
+      },
+      "init": "OK",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "status": "DISABLED"
+      }
+    },
+    "hash": "4b3f5a8123ab9d45cdbcac189d64b0275faa43f41b706d7ce9869c2f03906075",
+    "id": "L12-S001",
+    "sdk": {
+      "at": "2026-12-26T13:22:16Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 5,
+        "status": "NullPointerException"
+      },
+      "init": "OK",
+      "package": "NoSuchMethodError",
+      "packageComponent": "ANDROID_API",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "status": "DISABLED"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 84,
+        "status": "UnsupportedOperationException"
+      },
+      "init": "OK",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "UnsupportedOperationException"
+      }
+    },
+    "hash": "ae493b59da5f6f96f00cdfb3652edcfde89dbf6a8c5247b85ac9b5a700664ccc",
+    "id": "L12-S005",
+    "sdk": {
+      "at": "2026-12-26T13:22:16Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 101,
+        "status": "UnsupportedOperationException"
+      },
+      "init": "OK",
+      "package": "NoSuchMethodError",
+      "packageComponent": "ANDROID_API",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 1,
+        "status": "UnsupportedOperationException"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "entry": "OK",
+      "home": {
+        "component": "BYTECODE",
+        "ms": 38,
+        "status": "VerifyError"
+      },
+      "init": "OK",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API",
+      "recent": {
+        "component": "BYTECODE",
+        "ms": 3,
+        "status": "VerifyError"
+      },
+      "search": {
+        "component": "BYTECODE",
+        "ms": 3504,
+        "status": "VerifyError"
+      }
+    },
+    "hash": "da8a481f0ac80a8b787a0165dd26e318b6a7de435f7329a0457e7dae7602e173",
+    "id": "L12-S007",
+    "sdk": {
+      "at": "2026-12-26T13:22:20Z",
+      "entry": "OK",
+      "home": {
+        "component": "BYTECODE",
+        "ms": 69,
+        "status": "VerifyError"
+      },
+      "init": "OK",
+      "package": "NoSuchMethodError",
+      "packageComponent": "ANDROID_API",
+      "recent": {
+        "component": "BYTECODE",
+        "ms": 4,
+        "status": "VerifyError"
+      },
+      "search": {
+        "component": "BYTECODE",
+        "ms": 3509,
+        "status": "VerifyError"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "StackOverflowError",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "60110e22e6464edb7563e715334ae64402a670bbdebb8484b44f7c6b7981239f",
+    "id": "L12-S081",
+    "sdk": {
+      "at": "2026-12-26T13:22:16Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "StackOverflowError",
+      "package": "NoSuchMethodError",
+      "packageComponent": "ANDROID_API"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "DALVIK",
+      "entry": "OK",
+      "error": "ClassNotFoundException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "DALVIK"
+    },
+    "hash": "746ce76106eadd0e6c4fbd405a74e3f582d2da26f7913f56a8534cdb4420e860",
+    "id": "L13-S001",
+    "sdk": {
+      "at": "2026-12-26T13:22:17Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "NullPointerException"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "NullPointerException"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "NullPointerException"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "DALVIK",
+      "error": "ClassNotFoundException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "DALVIK"
+    },
+    "hash": "27f52ffe60f89b63cbf71c90b4dfaf9301e661f29c04a4a5db1e255926a372cf",
+    "id": "L14-S002",
+    "sdk": {
+      "at": "2026-12-26T13:22:17Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ExceptionInInitializerError",
+      "package": "NullPointerException",
+      "packageComponent": "UNRESOLVED"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "OTHER_DEPENDENCY",
+      "entry": "OK",
+      "error": "NoSuchFieldError",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "dd51f094b1b35e96ed22363c453bb7323723419bb0d645535fcc319403e25438",
+    "id": "L14-S013",
+    "sdk": {
+      "at": "2026-12-26T13:22:17Z",
+      "component": "OTHER_DEPENDENCY",
+      "entry": "OK",
+      "error": "NoSuchFieldError",
+      "package": "GUEST_ERROR",
+      "packageComponent": "UNRESOLVED"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "NullPointerException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "08d2193a9a16669e91a3ebc22beb139487aa6b0daa33aebc4cfa53a9f01b0d0d",
+    "id": "L14-S014",
+    "sdk": {
+      "at": "2026-12-26T13:22:19Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "NullPointerException",
+      "package": "GUEST_ERROR",
+      "packageComponent": "UNRESOLVED"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "ANDROID_API",
+      "entry": "OK",
+      "error": "ClassNotFoundException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "b73761d913ca4185e5d35c5c4e9bfa4e452f07443a13beabbf4280f4797f83a6",
+    "id": "L14-S015",
+    "sdk": {
+      "at": "2026-12-26T13:22:17Z",
+      "entry": "OK",
+      "home": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "init": "OK",
+      "package": "GUEST_ERROR",
+      "packageComponent": "UNRESOLVED",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "ms": 0,
+        "status": "EMPTY"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "UNRESOLVED",
+      "error": "GUEST_ERROR",
+      "extOmitted": true,
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "8b4afdcccedf894b1a039c586cf38ef9048a94fe17b7932bc65a33149cfa96cd",
+    "id": "L14-S021",
+    "sdk": {
+      "at": "2026-12-26T13:22:18Z",
+      "component": "UNRESOLVED",
+      "error": "GUEST_ERROR",
+      "package": "GUEST_ERROR",
+      "packageComponent": "UNRESOLVED"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "JSONException",
+      "package": "OK"
+    },
+    "hash": "1a7e7c4858cda4affec3b62e6beded7c1d0d694de25f14cfc0807025057ac1d9",
+    "id": "L15-S001",
+    "sdk": {
+      "at": "2026-12-26T13:22:18Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "JSONException",
+      "package": "OK"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "ANDROID_API",
+      "entry": "OK",
+      "error": "ClassNotFoundException",
+      "package": "OK"
+    },
+    "hash": "607e51e25532b038f28794342f833dad888e7ced777dd233b1471b455a7fd32a",
+    "id": "L15-S002",
+    "sdk": {
+      "at": "2026-12-26T13:22:18Z",
+      "entry": "OK",
+      "home": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "ms": 0,
+        "status": "EMPTY"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "ANDROID_API",
+      "error": "ClassNotFoundException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "58346eb14fea6aa43ef80628981b15d0f2b8694a37db20afa7965aa08cd9f22b",
+    "id": "L16-S001",
+    "sdk": {
+      "at": "2026-12-26T13:22:19Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 0,
+        "status": "NullPointerException"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "status": "DISABLED"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "NullPointerException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "72acb0a76fc6e1a1dae7fe9f9ca381f998669fe09011b23ac4bc576ec23d3ec1",
+    "id": "L16-S002",
+    "sdk": {
+      "at": "2026-12-26T13:22:19Z",
+      "component": "UNRESOLVED",
+      "entry": "OK",
+      "error": "JSONException",
+      "package": "OK"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "ANDROID_API",
+      "entry": "OK",
+      "error": "ClassNotFoundException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API"
+    },
+    "hash": "35ef22edfe38b6469cf2d92f08d3be508a3288945576f81dfe463100bc407e91",
+    "id": "L18-S011",
+    "sdk": {
+      "at": "2026-12-26T13:22:21Z",
+      "category": {
+        "count": 0,
+        "groups": 0,
+        "ms": 432,
+        "status": "EMPTY"
+      },
+      "entry": "OK",
+      "home": {
+        "count": 0,
+        "groups": 10,
+        "ms": 98,
+        "status": "CATEGORIES_ONLY"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "count": 0,
+        "groups": 0,
+        "ms": 167,
+        "status": "EMPTY"
+      },
+      "search": {
+        "count": 0,
+        "groups": 0,
+        "matched": 0,
+        "ms": 398,
+        "status": "EMPTY"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 172,
+        "status": "JSONException"
+      },
+      "init": "OK",
+      "package": "ClassNotFoundException",
+      "packageComponent": "ANDROID_API",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 2,
+        "status": "JSONException"
+      }
+    },
+    "hash": "68eee437177290895d79bbf416b93c517a16235fb4143e55a5b267ef1bbf4dce",
+    "id": "L18-S019",
+    "sdk": {
+      "at": "2026-12-26T13:22:20Z",
+      "entry": "OK",
+      "home": {
+        "component": "UNRESOLVED",
+        "ms": 272,
+        "status": "JSONException"
+      },
+      "init": "OK",
+      "package": "OK",
+      "recent": {
+        "ms": 0,
+        "status": "EMPTY"
+      },
+      "search": {
+        "component": "UNRESOLVED",
+        "ms": 2,
+        "status": "JSONException"
+      }
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "UNRESOLVED",
+      "error": "NullPointerException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "DALVIK"
+    },
+    "hash": "1e90a03ef60fdaba4bc6fc052d2f534384327991616a52f15bdca020968a3efd",
+    "id": "L19-S001",
+    "sdk": {
+      "at": "2026-12-26T13:22:20Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ExceptionInInitializerError",
+      "package": "NullPointerException",
+      "packageComponent": "UNRESOLVED"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "BYTECODE",
+      "error": "VerifyError",
+      "package": "VerifyError",
+      "packageComponent": "BYTECODE"
+    },
+    "hash": "9f846ef79e3bcd0acaca9e948852352353250a1ff4d82ec9cc8a939abfad6ce2",
+    "id": "L19-S004",
+    "sdk": {
+      "at": "2026-12-26T13:22:20Z",
+      "component": "BYTECODE",
+      "error": "VerifyError",
+      "package": "VerifyError",
+      "packageComponent": "BYTECODE"
+    }
+  },
+  {
+    "base": {
+      "at": "2026-12-26T13:21:12Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ClassNotFoundException",
+      "package": "ClassNotFoundException",
+      "packageComponent": "DALVIK"
+    },
+    "hash": "9ee3e1f965394dca871e9803d63a50ee59e2ac4fca082c70f3e6200f52d35bba",
+    "id": "L19-S034",
+    "sdk": {
+      "at": "2026-12-26T13:22:20Z",
+      "component": "PROVIDER_CLASS",
+      "error": "ClassNotFoundException",
+      "package": "NullPointerException",
+      "packageComponent": "UNRESOLVED"
+    }
+  }
+]

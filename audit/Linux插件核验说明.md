@@ -15,3 +15,14 @@ python3 -m unix_tvbox.logic "$snapshot" "$work"
 python3 -m unix_tvbox.linux_probe "$snapshot" "$work" "$private/jobs" --sdk "$sdk/platforms/android-33/android.jar" --workers 4
 python3 -m unix_tvbox.dex_archive "$private/jobs/probe-L05-S001-L05-S030.json" 004-linux-dex
 ```
+
+## 源文件核对
+
+[19 份插件包清单](插件包来源.csv) 以依赖 SHA-256 分组。756 条记录对应 524 个“包和入口类”组合。19 个包都包含 DEX，7 个包含共 16 个原生库，未见 Java、Kotlin、C 或 C++ 源文件，未发现常见的许可证文件。检查范围是快照内已取得的包。上游 [my_tvbox](https://github.com/ouomj/my_tvbox) 的说明描述多仓整合，不能据此断定第三方插件的授权方式。
+
+在 [FongMi/CatVodSpider](https://github.com/FongMi/CatVodSpider) 的历史中核对编译产物与已公布的版本校验记录，发现两条来源线索。
+
+- L19-S004 为本地文件目录。[Local.java](https://github.com/FongMi/CatVodSpider/blob/db4cf26356fa59d1331769f11cbbfb2a779227e6/app/src/main/java/com/github/catvod/spider/Local.java) 同一提交中提供的 JAR 与快照的 Git 文件对象完全一致。目录、子目录、选集、字幕与本地文件播放为其主要功能。
+- L05-S003 为应用市场。[Market.java](https://github.com/FongMi/CatVodSpider/blob/edd26315f453a4967a85048dbfd6aaf4537df5b5/app/src/main/java/com/github/catvod/spider/Market.java) 同一提交含历史发布的 [MD5 文件](https://github.com/FongMi/CatVodSpider/blob/edd26315f453a4967a85048dbfd6aaf4537df5b5/jar/custom_spider.jar.md5)，值与快照一致。另核对 [gao 分发包](https://github.com/gaotianliuyun/gao/blob/master/jar/custom_spider.jar) 在检查时的 Git 文件对象与快照一致。仓库中只有旧校验值的历史提交未做源码重编译验证。这一插件读取应用分类和软件信息。
+
+其余 17 份只标注未匹配，未据此推断闭源。公开可读、同名、编译包一致、可以再分发是四个不同问题。本工程不收录第三方源码或二进制。使用 `python3 -m unix_tvbox.package_origin "$snapshot" "$catvodRepo"` 可重新核对两项关联。历史版本校验值仅用于比对发布记录，不用于核准运行。
