@@ -1,0 +1,267 @@
+{
+  "batch": "086-jvm-hosts",
+  "entries": [
+    {
+      "at": "2026-12-26T13:54:51Z",
+      "attempts": [],
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "0a56ac7c58573ac313e224f17a3056f1a276ca3c101ab7495356d241009b2a02",
+      "id": "L09-S006",
+      "jvm": {
+        "error": "TIMEOUT"
+      },
+      "ms": 7853,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:54:43Z"
+    },
+    {
+      "at": "2026-12-26T13:54:51Z",
+      "attempts": [],
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "9a2f34f88dd63ea0b599e00170ca70d55be6ce4e8e9be6856b19d0e2080c61b9",
+      "id": "L09-S042",
+      "jvm": {
+        "error": "TIMEOUT"
+      },
+      "ms": 7835,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:54:43Z"
+    },
+    {
+      "at": "2026-12-26T13:54:45Z",
+      "attempts": [],
+      "dep": "e585201a11d1b31acaba9fc3030e69c17a63afeaae47813626d2f8dc37c14e0a",
+      "hash": "251446760ebac6af312bdb148602dfcf9077a81925c519e433ba2f9b3f992d5b",
+      "id": "L11-S004",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "NATIVE_LINK",
+          "ms": 64,
+          "status": "UnsatisfiedLinkError"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      },
+      "ms": 2536,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:54:43Z"
+    },
+    {
+      "at": "2026-12-26T13:54:45Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "42e5f8a38141b7a4bd7e18c4f0401cdf650042cab1771c2d15138822c4b58cc3",
+          "stage": "init",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "13688fad751fce0ab46aa90e0d7ab951fbd2f7f90b43aab678df9212987cc9cb",
+          "stage": "init",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "6a5baf12547c039cb7513d7738fabf3ca6708d36c6708b23a7411f4a6ada1838",
+          "stage": "init",
+          "via": "https"
+        }
+      ],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "f50e62b774e7c485ceafc36ca8709abd4381a89ff075a5acd2ea8f70f0cee05c",
+      "id": "L12-S056",
+      "jvm": {
+        "category": {
+          "count": 0,
+          "groups": 0,
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 4,
+          "ms": 2,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 66,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 1,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 2775,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:54:43Z"
+    },
+    {
+      "at": "2026-12-26T13:54:46Z",
+      "attempts": [],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72",
+      "id": "L12-S059",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ClassNotFoundException",
+        "package": "OK"
+      },
+      "ms": 379,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:54:45Z"
+    },
+    {
+      "at": "2026-12-26T13:54:46Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "19e7ee2eccacd59665a23963bf9ee3b467f06de5cc3ee08c51d65747798c3a72",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "19e7ee2eccacd59665a23963bf9ee3b467f06de5cc3ee08c51d65747798c3a72",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b",
+      "id": "L12-S097",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "BYTECODE",
+          "ms": 2,
+          "status": "VerifyError"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "BYTECODE",
+          "ms": 254,
+          "status": "VerifyError"
+        }
+      },
+      "ms": 530,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:54:45Z"
+    },
+    {
+      "at": "2026-12-26T13:54:46Z",
+      "attempts": [],
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "345d829825a63ac4b8dfb583d3beb33e79d6cf9b2e30656ca4c1eda01bcad49a",
+      "id": "L13-S013",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 270,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:54:46Z"
+    },
+    {
+      "at": "2026-12-26T13:54:46Z",
+      "attempts": [],
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c",
+      "id": "L13-S096",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 256,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:54:46Z"
+    },
+    {
+      "at": "2026-12-26T13:54:46Z",
+      "attempts": [],
+      "dep": "d6635a47e6323c5534095fe1dd44fa62a9bee0088a6c213222317cb0f256f103",
+      "hash": "eb0a074300da5d8d0a12401d30c7dcc10a2667258a3c2d30625dd4fa784812d8",
+      "id": "L14-S090",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "package": "GUEST_ERROR",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 193,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:54:46Z"
+    },
+    {
+      "at": "2026-12-26T13:54:46Z",
+      "attempts": [],
+      "dep": "3d530a7d545fffb38df667606b10b2314b9dc71cb3bd2aef0f39dc6c4121f346",
+      "hash": "9f846ef79e3bcd0acaca9e948852352353250a1ff4d82ec9cc8a939abfad6ce2",
+      "id": "L19-S004",
+      "jvm": {
+        "component": "BYTECODE",
+        "error": "VerifyError",
+        "package": "VerifyError",
+        "packageComponent": "BYTECODE"
+      },
+      "ms": 191,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:54:46Z"
+    }
+  ],
+  "version": 1
+}

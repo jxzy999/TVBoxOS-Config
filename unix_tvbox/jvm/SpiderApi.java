@@ -4,6 +4,6 @@ public class SpiderApi {
     public String getAddress(boolean local){return "http://127.0.0.1:9978/";}
     public String getPort(){return "9978";}
     public void log(String s){}
-    public String webParse(String url,String flag){throw new UnsupportedOperationException();}
+    public String webParse(String url,String flag){RequestLog.browser(url);throw new UnsupportedOperationException();}
     public int getScreenOrientation(){return 0;}
 }

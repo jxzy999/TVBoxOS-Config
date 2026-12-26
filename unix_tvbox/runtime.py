@@ -63,7 +63,44 @@ def clean(raw):
     return result
 
 
-def invoke(w, jdk, path, site, keyword, *, sdk=None):
+def attempts(events):
+    """Private, untrusted metadata. Not a list of origins approved for retrieval."""
+    filtered = []
+    if not isinstance(events, list):
+        return filtered
+    for event in events[:48]:
+        if type(event) is not dict:
+            continue
+        stage, via, host, count = (event.get(k) for k in ("stage", "via", "host", "count"))
+        if (
+            stage not in (*STAGES, "package", "entry", "init", "background")
+            or via not in ("http", "https", "dns", "browser", "client")
+            or type(count) is not int
+            or not 1 <= count <= 999
+            or not isinstance(host, str)
+            or len(host) > 150
+            or not re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]{0,22}[a-z0-9])?[.]){1,6}[a-z]{2,16}", host)
+            or host.endswith(
+                (
+                    ".local",
+                    ".internal",
+                    ".test",
+                    ".invalid",
+                    ".private",
+                    ".localhost",
+                    ".home",
+                    ".lan",
+                    ".onion",
+                )
+            )
+            or PRIVATE.search(host)
+        ):
+            continue
+        filtered.append(dict(stage=stage, via=via, host=host, count=count))
+    return filtered
+
+
+def invoke(w, jdk, path, site, keyword, *, sdk=None, observe=None):
     api = site.get("api", "")
     if not re.fullmatch("csp_[A-Za-z0-9_]{1,100}", api):
         return {"error": "UNSUPPORTED_NAME"}
@@ -73,6 +110,7 @@ def invoke(w, jdk, path, site, keyword, *, sdk=None):
     omit = len(ext) > 50000 or bool(PRIVATE.search(ext))
     payload = dict(
         api=api[4:],
+        observe=observe is not None,
         keyword=keyword,
         key=str(site.get("key", ""))[:160],
         ext="" if omit else ext,
@@ -93,6 +131,8 @@ def invoke(w, jdk, path, site, keyword, *, sdk=None):
             timeout=6,
         )
         row = clean(raw) if rc == 0 and raw else {"error": "GUEST_EXIT"}
+        if observe is not None and rc == 0 and raw:
+            observe.extend(attempts(json.loads(raw).get("attempts")))
         if omit:
             row["extOmitted"] = True
         return row

@@ -20,8 +20,19 @@ public class Spider {
     public String playerContent(String flag,String id,List<String> flags){return "";}
     public boolean isVideoFormat(String url){return false;}
     public boolean manualVideoCheck(){return false;}
-    public static okhttp3.Dns safeDns(){throw new UnsupportedOperationException();}
-    public static okhttp3.OkHttpClient client(){throw new UnsupportedOperationException();}
+    public static okhttp3.Dns safeDns() {
+        return host -> {
+            RequestLog.attempt(host, "dns");
+            throw new java.net.UnknownHostException("Offline guest");
+        };
+    }
+    public static okhttp3.OkHttpClient client() {
+        return new okhttp3.OkHttpClient.Builder().dns(safeDns()).addInterceptor(chain -> {
+            okhttp3.HttpUrl url = chain.request().url();
+            if (url.username().isEmpty() && url.password().isEmpty()) RequestLog.attempt(url.host(), "client");
+            throw new java.net.UnknownHostException("Offline guest");
+        }).build();
+    }
     public String liveContent(String url){return "";}
     public void cancelByTag(){}
     public Object[] proxyLocal(Map<String, String> params){return null;}

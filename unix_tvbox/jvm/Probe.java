@@ -50,6 +50,7 @@ public final class Probe {
     }
 
     static JSONObject stage(String name,Supplier<String> op) {
+        RequestLog.stage(name);
         long t=System.nanoTime();
         JSONObject m=new JSONObject();
         result.put(name,m);
@@ -109,13 +110,16 @@ public final class Probe {
 
     static void run(JSONObject input) throws Exception {
         keyword=input.getString("keyword");
+        if (input.optBoolean("observe")) RequestLog.start();
         android.app.Application app=new android.app.Application();
         try {
             Class.forName("com.github.catvod.spider.Init").getMethod("init",android.content.Context.class).invoke(null,app);
             result.put("package","OK");
         } catch(Throwable t){result.put("package",error(t)).put("packageComponent",component(t));}
+        RequestLog.stage("entry");
         Spider s=(Spider)Class.forName("com.github.catvod.spider."+input.getString("api")).getDeclaredConstructor().newInstance();
         result.put("entry","OK");
+        RequestLog.stage("init");
         s.siteKey=input.optString("key");
         s.initApi(new SpiderApi());
         s.init(app,input.optString("ext"));
@@ -149,6 +153,8 @@ public final class Probe {
         System.setErr(new PrintStream(OutputStream.nullOutputStream()));
         try {run(new JSONObject(new String(System.in.readAllBytes(),java.nio.charset.StandardCharsets.UTF_8)));}
         catch(Throwable e){result.put("error",error(e)).put("component",component(e));}
+        JSONArray attempts=RequestLog.entries();
+        if (attempts.length()>0) result.put("attempts", attempts);
         out.println(result);
         out.flush();
         System.exit(0);

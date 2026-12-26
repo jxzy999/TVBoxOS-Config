@@ -17,7 +17,7 @@ from audit_tools.stage import sha
 from . import history, http, logic, plugins, runtime, sandbox, universal
 
 
-def check_profile(work, sdk, keyword):
+def check_profile(work, sdk, keyword, observe=False):
     source = Path(__file__).parent
     files = [
         *sorted((source / "jvm").glob("*.java")),
@@ -30,6 +30,7 @@ def check_profile(work, sdk, keyword):
             files=[sha(p.read_bytes()) for p in files],
             sdk=sha(sdk.read_bytes()) if sdk else "",
             keyword=keyword,
+            observe=observe,
             translation=sha((work / "translated/index.json").read_bytes()),
         )
     )
@@ -42,10 +43,11 @@ def _data(s, restricted):
     return data
 
 
-def attempt(source, *, profile, work, jdk, sdk, path, keyword, restricted):
+def attempt(source, *, profile, work, jdk, sdk, path, keyword, restricted, observe=False):
     t = monotonic()
     start = http.timestamp()
-    jvm = runtime.invoke(work, jdk, path, _data(source, restricted), keyword, sdk=sdk)
+    events = [] if observe else None
+    jvm = runtime.invoke(work, jdk, path, _data(source, restricted), keyword, sdk=sdk, observe=events)
     if restricted and source.item.get("ext"):
         jvm["extOmitted"] = True
     return dict(
@@ -57,10 +59,11 @@ def attempt(source, *, profile, work, jdk, sdk, path, keyword, restricted):
         at=http.timestamp(),
         ms=int(1000 * (monotonic() - t)),
         jvm=jvm,
+        **({"attempts": events} if observe else {}),
     )
 
 
-def task(items, provenance, profile, paths, out, *, work, jdk, sdk, keyword, workers=3):
+def task(items, provenance, profile, paths, out, *, work, jdk, sdk, keyword, workers=3, observe=False):
     out.mkdir(exist_ok=True, mode=0o700, parents=True)
 
     def test(s):
@@ -78,6 +81,8 @@ def task(items, provenance, profile, paths, out, *, work, jdk, sdk, keyword, wor
                 or row["profile"] != profile
                 or row["dep"] != dep
                 or runtime.clean(json.dumps(row["jvm"])) != row["jvm"]
+                or (observe and runtime.attempts(row.get("attempts")) != row.get("attempts"))
+                or (not observe and "attempts" in row)
             ):
                 raise ValueError("Cached run identity changed")
             return row, True
@@ -90,6 +95,7 @@ def task(items, provenance, profile, paths, out, *, work, jdk, sdk, keyword, wor
             path=paths[dep],
             keyword=keyword,
             restricted=restricted,
+            observe=observe,
         )
         temp = dest.with_suffix(".tmp")
         temp.write_text(json.dumps(row, sort_keys=True) + "\n")
@@ -101,6 +107,12 @@ def task(items, provenance, profile, paths, out, *, work, jdk, sdk, keyword, wor
 
 
 def run(args):
+    if args.observe:
+        if args.out.resolve().is_relative_to(Path(__file__).resolve().parents[1]):
+            raise ValueError("Host observations belong outside the repository")
+        args.out.mkdir(parents=True, mode=0o700, exist_ok=True)
+        if args.out.stat().st_mode & 0o077:
+            raise ValueError("Set a private output directory with mode 0700")
     jdk = Path(os.environ["JAVA_HOME"]).resolve()
     items = logic.select(args.snapshot, args.ledger)
     plugins.prepare(args.work, jdk, False)
@@ -111,7 +123,7 @@ def run(args):
             raise ValueError("Not an unresolved DEX record")
         to_check = sorted(set(args.entry))
     provenance = {r["条目ID"]: r for r in history._read(args.ledger / "原站溯源.csv")[1]}
-    profile = check_profile(args.work, args.sdk, args.keyword)
+    profile = check_profile(args.work, args.sdk, args.keyword, args.observe)
     count = reused = 0
     records = []
     batch = []
@@ -128,6 +140,7 @@ def run(args):
         sdk=args.sdk,
         keyword=args.keyword,
         workers=args.workers,
+        observe=args.observe,
     ):
         records.append(row)
         count += 1
@@ -152,6 +165,11 @@ def main():
     cli.add_argument("--sdk", type=Path)
     cli.add_argument("--keyword", default="自然")
     cli.add_argument("--entry", action="append")
+    cli.add_argument(
+        "--observe",
+        action="store_true",
+        help="Save host-only HTTP attempts in the private output, still offline",
+    )
     cli.add_argument("--workers", type=int, choices=range(1, 5), default=3)
     run(cli.parse_args())
 

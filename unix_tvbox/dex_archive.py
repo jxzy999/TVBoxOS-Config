@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from . import backlog, history, logic, runtime
+from . import backlog, history, host_evidence, logic, runtime
 
 VIEW = "Linux插件核验.csv"
 LABELS = dict(home="首页", recent="推荐", category="分类", search="搜索", detail="详情", resolve="播放解析")
@@ -45,6 +45,8 @@ def observation(record):
         or not 0 <= data["ms"] <= 300000
     ):
         raise ValueError("Invalid completion time")
+    if "attempts" in record:
+        data["attempts"] = host_evidence.public(record["attempts"])
     return data
 
 
@@ -126,6 +128,7 @@ def _archive(ledger, batch, items):
     traces = backlog._index(history._read(ledger / logic.TABLE)[1], "条目ID")
     tracked = backlog._index(history._read(ledger / VIEW)[1], "条目ID")
     decisions = backlog._index(history._read(ledger / history.TABLE)[1], "id")
+    reported = backlog._index(history._read(ledger / host_evidence.PUBLIC)[1], "条目ID")
     events, changes = [], []
     for item in items:
         sid = item["id"]
@@ -145,6 +148,9 @@ def _archive(ledger, batch, items):
         result = " / ".join(
             [row["隔离结果"], row["中断错误"] or row["首页"], row["搜索"], row["详情"], row["播放解析"]]
         )
+        if "attempts" in item:
+            observed = reported[sid] = host_evidence.summary(item, batch)
+            result += " / 主机线索" + observed["主机线索数"]
         events.append(
             dict(
                 id=sid,
@@ -163,6 +169,12 @@ def _archive(ledger, batch, items):
     try:
         outcome = history._update(ledger, events, changes, partial=True)
         history._write(ledger / VIEW, row.keys(), [tracked[key] for key in sorted(tracked)])
+        if reported:
+            history._write(
+                ledger / host_evidence.PUBLIC,
+                next(iter(reported.values())).keys(),
+                [reported[k] for k in sorted(reported)],
+            )
         staging.replace(path)
         return dict(outcome, tracked=len(tracked))
     finally:

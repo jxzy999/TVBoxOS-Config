@@ -9533,3 +9533,13 @@ L13-S096,e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c,2026-1
 L13-S096,e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c,2026-12-26T13:52:03Z,Linux 联网,DNS_ERROR,适配/html.public/请求4,085-frame-and-lines
 L12-S059,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72,2026-12-26T13:52:52Z,Linux 联网,按站点导航修复首页，选集34条，前两集的内嵌播放器均返回404，末集页面域名解析失败,适配/web.embed,085-frame-and-lines
 L13-S096,e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c,2026-12-26T13:52:52Z,Linux 联网,按页面表单和导航恢复搜索及分类，搜索命中12条，首条搜索详情域名解析失败，电影分类可选两条播放线路，播放页未提供明文媒体地址,适配/html.public,085-frame-and-lines
+L11-S004,251446760ebac6af312bdb148602dfcf9077a81925c519e433ba2f9b3f992d5b,2026-12-26T13:54:45Z,Linux 隔离,到达首页 / UnsatisfiedLinkError / DISABLED / 未执行 / 未执行 / 主机线索0,插件逐项检查,086-jvm-hosts
+L12-S056,f50e62b774e7c485ceafc36ca8709abd4381a89ff075a5acd2ea8f70f0cee05c,2026-12-26T13:54:45Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行 / 主机线索3,插件逐项检查,086-jvm-hosts
+L12-S059,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72,2026-12-26T13:54:46Z,Linux 隔离,入口中断 / ClassNotFoundException / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,086-jvm-hosts
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T13:54:46Z,Linux 隔离,到达首页 / VerifyError / VerifyError / 未执行 / 未执行 / 主机线索1,插件逐项检查,086-jvm-hosts
+L13-S013,345d829825a63ac4b8dfb583d3beb33e79d6cf9b2e30656ca4c1eda01bcad49a,2026-12-26T13:54:46Z,Linux 隔离,到达首页 / NullPointerException / NullPointerException / 未执行 / 未执行 / 主机线索0,插件逐项检查,086-jvm-hosts
+L13-S096,e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c,2026-12-26T13:54:46Z,Linux 隔离,到达首页 / NullPointerException / NullPointerException / 未执行 / 未执行 / 主机线索0,插件逐项检查,086-jvm-hosts
+L14-S090,eb0a074300da5d8d0a12401d30c7dcc10a2667258a3c2d30625dd4fa784812d8,2026-12-26T13:54:46Z,Linux 隔离,入口中断 / GUEST_ERROR / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,086-jvm-hosts
+L19-S004,9f846ef79e3bcd0acaca9e948852352353250a1ff4d82ec9cc8a939abfad6ce2,2026-12-26T13:54:46Z,Linux 隔离,入口中断 / VerifyError / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,086-jvm-hosts
+L09-S006,0a56ac7c58573ac313e224f17a3056f1a276ca3c101ab7495356d241009b2a02,2026-12-26T13:54:51Z,Linux 隔离,入口中断 / TIMEOUT / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,086-jvm-hosts
+L09-S042,9a2f34f88dd63ea0b599e00170ca70d55be6ce4e8e9be6856b19d0e2080c61b9,2026-12-26T13:54:51Z,Linux 隔离,入口中断 / TIMEOUT / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,086-jvm-hosts
