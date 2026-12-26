@@ -9336,3 +9336,13 @@ L18-S021,bd5598a746dc9c6d1f366bf3da425a571c88d8fdef0b11b720605bcbda55d421,2026-1
 L18-S022,2299316ea8969b4efe8ee2e13bb7eedbad423d6b949180b9ae36d1c31b1ceaf4,2026-12-26T13:27:13Z,Linux 隔离,到达详情 / ROWS / EMPTY / EMPTY / 未执行,插件逐项检查,075-linux-dex
 L18-S016,a06595e2d50de094e36011c9ffa27c13cb4dd614b3bd902d7e1fc647410c0502,2026-12-26T13:27:14Z,Linux 隔离,到达首页 / EMPTY / EMPTY / 未执行 / 未执行,插件逐项检查,075-linux-dex
 L18-S023,3e97f6cb922c78773ff8ce5b66b1dcfd50becaf1c2bc3e819a7621832655ddbe,2026-12-26T13:27:17Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,075-linux-dex
+L18-S025,66c943011a0cc0a5e671857e653cfa2f66a216c72e08ca93cb3e85a06c10d099,2026-12-26T13:27:14Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / DISABLED / 未执行 / 未执行,插件逐项检查,076-linux-dex
+L18-S026,a08f9932ecd291bcbcb5c357eea8795ab4263fbea8badd94a4961122f0d12862,2026-12-26T13:27:14Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,076-linux-dex
+L18-S027,8a60903c821ded14e33f3243b431f0d674113a44f0933cc490ba3523006ae39b,2026-12-26T13:27:14Z,Linux 隔离,初始化中断 / JSONException / 未执行 / 未执行 / 未执行,插件逐项检查,076-linux-dex
+L18-S028,e9c1f8f5612ace4c6262c8bb40b34db0bf787ba0a2d1b0b5dbea38496cdb8088,2026-12-26T13:27:15Z,Linux 隔离,初始化中断 / JSONException / 未执行 / 未执行 / 未执行,插件逐项检查,076-linux-dex
+L18-S029,12a931e985a2a6739fb521611bea939e3e4699716b5c6fdb67a335f37cf57534,2026-12-26T13:27:15Z,Linux 隔离,初始化中断 / JSONException / 未执行 / 未执行 / 未执行,插件逐项检查,076-linux-dex
+L18-S030,29a0b606e56992754d25fbcb348ea89bdd9cc9df86864b991fd6ff913206c163,2026-12-26T13:27:15Z,Linux 隔离,初始化中断 / JSONException / 未执行 / 未执行 / 未执行,插件逐项检查,076-linux-dex
+L18-S031,0011c86f804ca7edd51421227a5717d1447e5b1c4fb6420239baec7a428fe1dc,2026-12-26T13:27:16Z,Linux 隔离,初始化中断 / JSONException / 未执行 / 未执行 / 未执行,插件逐项检查,076-linux-dex
+L18-S032,79fcc4f2cf197156ed8cc7eac13c5b500468ad8ba298867760ec725cd65d4106,2026-12-26T13:27:16Z,Linux 隔离,初始化中断 / JSONException / 未执行 / 未执行 / 未执行,插件逐项检查,076-linux-dex
+L18-S033,277159f413bcba439ad9bd8fa63fca541ca9a68d7a395885fd557b0bf0348262,2026-12-26T13:27:16Z,Linux 隔离,初始化中断 / JSONException / 未执行 / 未执行 / 未执行,插件逐项检查,076-linux-dex
+L18-S034,f6d3a29e5178dcdbc5d55e36a9e47303db78b9dfd93d14970c756ae8d10d1ed6,2026-12-26T13:27:16Z,Linux 隔离,到达首页 / EMPTY / DISABLED / 未执行 / 未执行,插件逐项检查,076-linux-dex
