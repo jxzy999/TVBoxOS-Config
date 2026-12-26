@@ -9543,3 +9543,13 @@ L14-S090,eb0a074300da5d8d0a12401d30c7dcc10a2667258a3c2d30625dd4fa784812d8,2026-1
 L19-S004,9f846ef79e3bcd0acaca9e948852352353250a1ff4d82ec9cc8a939abfad6ce2,2026-12-26T13:54:46Z,Linux 隔离,入口中断 / VerifyError / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,086-jvm-hosts
 L09-S006,0a56ac7c58573ac313e224f17a3056f1a276ca3c101ab7495356d241009b2a02,2026-12-26T13:54:51Z,Linux 隔离,入口中断 / TIMEOUT / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,086-jvm-hosts
 L09-S042,9a2f34f88dd63ea0b599e00170ca70d55be6ce4e8e9be6856b19d0e2080c61b9,2026-12-26T13:54:51Z,Linux 隔离,入口中断 / TIMEOUT / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,086-jvm-hosts
+L05-S001,343f1ab1515e4b0c017bc70a683e9793ff8def0e960c979d820b36e730b06ea8,2026-12-26T13:55:15Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,087-jvm-hosts
+L05-S003,694a3d505eb21ef8aed198278d217ed2f094d0d6667086f1eeaad8ab1255c5f0,2026-12-26T13:55:15Z,Linux 隔离,到达首页 / NullPointerException / DISABLED / 未执行 / 未执行 / 主机线索1,插件逐项检查,087-jvm-hosts
+L05-S004,f41d51bff150be4a495d3812f9ee2669089768a74fd0d04e2ba7717dda45d741,2026-12-26T13:55:15Z,Linux 隔离,入口中断 / ClassNotFoundException / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,087-jvm-hosts
+L05-S024,b0a48668af87db33443012f92d20a087e65f290d9c73d636abb80d57a788639d,2026-12-26T13:55:15Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,087-jvm-hosts
+L05-S025,e653d9975e294d52f37faada2f9d9487e0969d27086f3e8b8c6f05499b9b0f0c,2026-12-26T13:55:15Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,087-jvm-hosts
+L05-S026,578878955d4feb6249dc0223ba7bf3c384a208101b10d581571ca704aa25dab3,2026-12-26T13:55:16Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,087-jvm-hosts
+L05-S027,2648982366039986798f41e6e82df92cb440550dd653b840bab0c3f3965c1941,2026-12-26T13:55:16Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,087-jvm-hosts
+L05-S028,8b4ad32d76af6a4fcfb47af044cb5b027c7fa77d1083b1075668bca1b8a554c1,2026-12-26T13:55:16Z,Linux 隔离,入口中断 / ClassNotFoundException / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,087-jvm-hosts
+L05-S029,9235fc137541cbfef573fa43bf35122ab555f86c99d07b8ad6dbe7d14a8d689c,2026-12-26T13:55:16Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,087-jvm-hosts
+L05-S030,08d4b0c879fdab30725c104f1c45bf4b76230ba470066230630f726c4cb1cbb8,2026-12-26T13:55:17Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行 / 主机线索0,插件逐项检查,087-jvm-hosts
