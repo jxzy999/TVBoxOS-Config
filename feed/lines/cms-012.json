@@ -1,0 +1,187 @@
+{
+  "sites": [
+    {
+      "key": "cms_c28ba89bf1a3209442b0",
+      "name": "01 🏆非凡资源ff(简体)",
+      "type": 0,
+      "api": "http://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_0b2dcc6a0e01f0e0e989",
+      "name": "02 老色逼|资源",
+      "type": 1,
+      "api": "http://apilsbzy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_1a72b7467b758a0c7d64",
+      "name": "03 森林|资源",
+      "type": 1,
+      "api": "http://beiyong.slapibf.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_2a10426b0cf93452e448",
+      "name": "04 影视 非凡[直连]",
+      "type": 0,
+      "api": "http://ffzy.tv/api.php/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_84b83c085acd43e2070c",
+      "name": "05 爱坤|资源",
+      "type": 1,
+      "api": "http://jkunzyapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_87940a4f07f8e17c55df",
+      "name": "06 🐶天堂",
+      "type": 1,
+      "api": "http://dyttzyw.com/api.php/provide/vod/from/dyttm3u8/at/m3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_a5ae8cbf8551b5f30bc6",
+      "name": "07 杏吧2|资源",
+      "type": 1,
+      "api": "http://json.xgbbk8.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_b4a656afa869a59c9e94",
+      "name": "08 魔都动漫",
+      "type": 1,
+      "api": "http://caiji.moduapi.cc/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_f14514efd8f25a191ce1",
+      "name": "09 杏吧1|资源",
+      "type": 1,
+      "api": "http://json.xingba222.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_fdd8c5e8cbdbd9f5847b",
+      "name": "10 艾旦采集",
+      "type": 1,
+      "api": "http://lovedan.net/api.php/provide/vod/at/json",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_d9b9fd5da109fc49f011",
+      "name": "11 采集Ikun资源",
+      "type": 0,
+      "api": "https://ikunzyapi.com/api.php/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_cc075675d59a32e558fa",
+      "name": "12 U酷┃采集",
+      "type": 0,
+      "api": "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_db375410108c1d61427c",
+      "name": "13 金鹰",
+      "type": 1,
+      "api": "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_b080c8934f9d5fdd1769",
+      "name": "14 辣",
+      "type": 0,
+      "api": "https://apilj.com/api.php/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_4d93eec365cc672251a4",
+      "name": "15 九麻",
+      "type": 1,
+      "api": "https://91md.me/api.php/provide/vod/at/json",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_8da785a0b0bd067544cf",
+      "name": "16 🌊新浪",
+      "type": 1,
+      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_f07f14d04e115d97232b",
+      "name": "17 360影视",
+      "type": 1,
+      "api": "https://360zyzz.com/api.php/provide/vod/at/json",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_d2a85abd408acd1e99e8",
+      "name": "18 📺红牛资源",
+      "type": 1,
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/at/json/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_451ebbf10d8abee5a702",
+      "name": "19 鲨鱼",
+      "type": 1,
+      "api": "https://shayuapi.com/api.php/provide/vod/at/json/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_279432817065fe04e939",
+      "name": "20 仓库",
+      "type": 1,
+      "api": "https://hsckzy888.com/api.php/provide/vod/at/json/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    }
+  ],
+  "lives": [],
+  "parses": [],
+  "flags": []
+}

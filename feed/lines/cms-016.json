@@ -1,0 +1,187 @@
+{
+  "sites": [
+    {
+      "key": "cms_9d7b18bbd01b1c5f30d1",
+      "name": "01 非凡影视",
+      "type": 0,
+      "api": "https://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/at/xml/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_720f63c409e60b1ac74d",
+      "name": "02 OK线路",
+      "type": 1,
+      "api": "https://api.okzyw.net/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_7f19ac07e90655268e95",
+      "name": "03 樱花资源",
+      "type": 1,
+      "api": "https://api.apiyhzy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_6f1ca5edf4775c2b075f",
+      "name": "04 奥斯卡资源(切片)",
+      "type": 0,
+      "api": "https://aosikazy.com/api.php/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_16b4a8ed07609a12dd62",
+      "name": "05 最大资源",
+      "type": 1,
+      "api": "https://zuidazy.co/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_bf17cbef59173f8b7085",
+      "name": "06 奥斯卡资源",
+      "type": 1,
+      "api": "https://aosikazy1.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_0eea147fece5ccec8d7e",
+      "name": "07 茅台(安卓4源)",
+      "type": 1,
+      "api": "https://mtzy2.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_6698a579ebb65a0d081b",
+      "name": "08 茅台(安卓4源)",
+      "type": 1,
+      "api": "https://mtzy3.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_67622e85e8881a8a62d0",
+      "name": "09 茅台(安卓4源)",
+      "type": 1,
+      "api": "https://mtzy4.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_5813da744dea51f46d49",
+      "name": "10 最大资源(CMS)",
+      "type": 1,
+      "api": "https://www.zuidazy.co/api.php/provide/vod/from/zuidam3u8/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_317f4bb75fed8fc9e0c0",
+      "name": "11 索尼资源(CMS)",
+      "type": 1,
+      "api": "https://suonizy.com/api.php/provide/vod/from/snm3u8/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_9e60574fdb3ab84ad35a",
+      "name": "12 闪电资源(CMS)",
+      "type": 1,
+      "api": "https://www.sdzyapi.com/api.php/provide/vod/from/sdm3u8/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_1f100f02bc06967ab39d",
+      "name": "13 天涯影视",
+      "type": 1,
+      "api": "https://tyyszyapi.com/api.php/provide/vod/from/tym3u8/at/json/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_4493757fe2df0de930de",
+      "name": "14 ☀索尼资源2",
+      "type": 1,
+      "api": "https://suonizy.cc/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_8eb3948e93e7e76ccc82",
+      "name": "15 最大资源(🔥)",
+      "type": 1,
+      "api": "https://zuida.xyz/api.php/provide/vod/from/zuidam3u8",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_1f71c9e034cd8f2cb96e",
+      "name": "16 奥斯卡资源",
+      "type": 1,
+      "api": "https://aosikazy2.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_08f64314b7e12718acbc",
+      "name": "17 采集┃闪电影视",
+      "type": 1,
+      "api": "https://sdzyapi.com/api.php/provide/vod/at/json",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_3ed962dfb929de757fe5",
+      "name": "18 天涯资源3·com",
+      "type": 1,
+      "api": "https://tyyszy3.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_9d8ac7e26ee5d19c86ce",
+      "name": "19 🔞奥斯卡资源[免翻][🌈采集]",
+      "type": 1,
+      "api": "https://aosikazy3.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_3a30ccc5a1e41821ca3c",
+      "name": "20 ☀如意资源3",
+      "type": 1,
+      "api": "https://ryzy1.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    }
+  ],
+  "lives": [],
+  "parses": [],
+  "flags": []
+}

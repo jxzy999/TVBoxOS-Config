@@ -1,0 +1,80 @@
+{
+  "urls": [
+    {
+      "name": "01 · 20站 · 搜索命中20 · 火狐 / 鲨",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-001.json"
+    },
+    {
+      "name": "02 · 20站 · 搜索命中20 · 金鹰点播 / 精品",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-002.json"
+    },
+    {
+      "name": "03 · 20站 · 搜索命中20 · 杏吧 / 红牛资源",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-003.json"
+    },
+    {
+      "name": "04 · 20站 · 搜索命中20 · 全民影视 / 豪华资源1",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-004.json"
+    },
+    {
+      "name": "05 · 20站 · 搜索命中20 · 速播资源 / 吉吉资源追劇",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-005.json"
+    },
+    {
+      "name": "06 · 20站 · 搜索命中20 · 爱奇艺资源 / 悦妠资源",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-006.json"
+    },
+    {
+      "name": "07 · 20站 · 搜索命中20 · 黄色仓库 / 电影天堂3",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-007.json"
+    },
+    {
+      "name": "08 · 20站 · 搜索命中20 · BT资源 / 龙马",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-008.json"
+    },
+    {
+      "name": "09 · 20站 · 搜索命中20 · 7Na7 / 黄仓库1",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-009.json"
+    },
+    {
+      "name": "10 · 20站 · 搜索命中20 · 量子采集 / 豪华资源网采集接",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-010.json"
+    },
+    {
+      "name": "11 · 20站 · 搜索命中20 · 黄色仓库资源采集 / 越南影视",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-011.json"
+    },
+    {
+      "name": "12 · 20站 · 搜索命中20 · 非凡资源ff简体 / 老色逼资源",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-012.json"
+    },
+    {
+      "name": "13 · 20站 · 搜索命中20 · 豪华 / 光速影视",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-013.json"
+    },
+    {
+      "name": "14 · 20站 · 搜索命中20 · 金鹰资源 / 91麻豆",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-014.json"
+    },
+    {
+      "name": "15 · 20站 · 搜索命中9 · 如意资源 / 金鹰",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-015.json"
+    },
+    {
+      "name": "16 · 20站 · 搜索命中0 · 非凡影视 / OK线路",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-016.json"
+    },
+    {
+      "name": "17 · 20站 · 搜索命中0 · 无尽资源 / 无尽",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-017.json"
+    },
+    {
+      "name": "18 · 20站 · 搜索命中0 · 奶香 / 非凡",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-018.json"
+    },
+    {
+      "name": "19 · 18站 · 搜索命中0 · 无尽影视 / 非凡影视",
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/tvbox-multi/feed/lines/cms-019.json"
+    }
+  ]
+}

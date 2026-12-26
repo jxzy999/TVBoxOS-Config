@@ -1,0 +1,304 @@
+{
+  "lives": [
+    {
+      "type": 0,
+      "name": "0001 线路4",
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u"
+    },
+    {
+      "type": 0,
+      "name": "0002 小马",
+      "url": "https://szyyds.cn/tv/live/x.txt"
+    },
+    {
+      "type": 0,
+      "name": "0007 📡BL",
+      "url": "https://sub.ottiptv.cc/bililive.m3u"
+    },
+    {
+      "type": 0,
+      "name": "0015 YM",
+      "url": "https://live.zbds.top/tv/iptv4.txt"
+    },
+    {
+      "type": 0,
+      "name": "0020 LIVE",
+      "url": "https://live.iptv365.org/live.txt"
+    },
+    {
+      "type": 0,
+      "name": "0021 myernestlu/zby",
+      "url": "https://myernestlu.github.io/zby.txt"
+    },
+    {
+      "type": 0,
+      "name": "0022 裤佬",
+      "url": "https://iptv.445569.xyz/live.m3u"
+    },
+    {
+      "type": 0,
+      "name": "0023 成人直播",
+      "url": "https://raw.bgithub.xyz/wwb521/live/refs/heads/main/selive.txt"
+    },
+    {
+      "type": 0,
+      "name": "0024 挺好直播",
+      "url": "https://ztha.top/TVBox/tv/thtv.txt"
+    },
+    {
+      "type": 0,
+      "name": "0026 FMM",
+      "url": "https://m3u.ibert.me/txt/fmml_ipv6.txt"
+    },
+    {
+      "type": 0,
+      "name": "0031 YanG•综合",
+      "url": "https://fongmi.cachefly.net/YanG-1989/m3u/main/Gather.m3u"
+    },
+    {
+      "type": 0,
+      "name": "0035 👖裤佬松果赛事",
+      "url": "https://stymei.pages.dev/live.m3u"
+    },
+    {
+      "type": 0,
+      "name": "0043 BMCH",
+      "url": "https://play.iptv365.org/%E9%A6%99%E9%9B%85%E6%83%85/lives/BMCH.txt"
+    },
+    {
+      "type": 0,
+      "name": "0050 心魔直播",
+      "url": "https://www.9kds.com/tool/txt/files/yiwu369/ku9.txt"
+    },
+    {
+      "type": 0,
+      "name": "0060 ☁云霄GTA游戏直播",
+      "url": "https://stymei1.pages.dev/live.m3u"
+    },
+    {
+      "type": 0,
+      "name": "0063 🏞 湖南本地",
+      "url": "https://zoe.im/tvbox/shared/lives/Hunan.txt"
+    },
+    {
+      "type": 0,
+      "name": "0093 ZHLive",
+      "url": "https://objectstorage.ap-chuncheon-1.oraclecloud.com/n/axghnvpkxk5c/b/vircloud/o/ipv6.txt"
+    },
+    {
+      "type": 0,
+      "name": "0094 直播4",
+      "url": "https://live.hacks.tools/tv/iptv4.txt"
+    },
+    {
+      "type": 0,
+      "name": "0102 专线-红茶",
+      "url": "https://ysc.apei583.dpdns.org/zhibo/zbql2.txt"
+    },
+    {
+      "type": 0,
+      "name": "0119 🍿地方台直播",
+      "url": "https://sd.shandong.bbroot.com/xk/zb.txt"
+    },
+    {
+      "type": 0,
+      "name": "0128 🔞日本",
+      "url": "https://files.catbox.moe/2r4ru2.txt"
+    },
+    {
+      "type": 0,
+      "name": "0129 初秋语•综合",
+      "url": "https://qist.wyfc.qzz.io/list.txt"
+    },
+    {
+      "type": 0,
+      "name": "0192 央视卫视地方港澳台·自动更新",
+      "url": "https://zhouyu86-bh1.pages.dev/lives_tv.txt"
+    },
+    {
+      "type": 0,
+      "name": "0200 牛牛直播",
+      "url": "https://iptv-sources-64q.pages.dev/youhun.m3u"
+    },
+    {
+      "type": 0,
+      "name": "0223 🌐3w部",
+      "url": "https://my521jf.github.io/txt/3wb.txt"
+    },
+    {
+      "type": 0,
+      "name": "0238 STTV主源 ZB",
+      "url": "https://sttottv.ccwu.cc/ZB.TXT"
+    },
+    {
+      "type": 0,
+      "name": "0258 主用直播2",
+      "url": "https://zxas550.github.io/tvbox-auto-source/packs/live_ok.txt"
+    },
+    {
+      "type": 0,
+      "name": "0289 🔞18",
+      "url": "https://cyuan.netlify.app/tvbox/lives/18%2B/18%F0%9F%88%B2%EF%B8%8F.txt"
+    },
+    {
+      "type": 0,
+      "name": "0298 豆瓣直播（配置内置）",
+      "url": "https://tv.crossborderhelper.top/live.txt"
+    },
+    {
+      "type": 0,
+      "name": "0306 央视+卫视",
+      "url": "https://wangguo0.github.io/tvbox-sub/live.txt"
+    },
+    {
+      "type": 0,
+      "name": "0350 🎬 Juli 影視娛樂專線",
+      "url": "https://2229527.xyz/live/juli.txt"
+    },
+    {
+      "type": 0,
+      "name": "0378 IPV4若卡顿切IPV6",
+      "url": "https://xiaowu601.github.io/tvbox/%E9%A5%AD%E5%A4%AA%E7%A1%AC/lives/IPV4%E8%8B%A5%E5%8D%A1%E9%A1%BF%E5%88%87IPV6.txt"
+    },
+    {
+      "type": 0,
+      "name": "0525 我的去重直播源",
+      "url": "https://liuxinglangya.github.io/my-tvbox/live.txt"
+    },
+    {
+      "type": 0,
+      "name": "0561 iptv4",
+      "url": "https://tv.ywhb.top/iptv4.txt"
+    },
+    {
+      "type": 0,
+      "name": "0566 摸鱼AI直播",
+      "url": "https://lemtasev.github.io/tvboxlocalfile/tvboxqq/%E6%91%B8%E9%B1%BC%E5%84%BF/lives/%E6%91%B8%E9%B1%BCAI%E7%9B%B4%E6%92%AD.txt"
+    },
+    {
+      "type": 0,
+      "name": "0567 摸鱼AI直播",
+      "url": "https://lemtasev.netlify.app/tvboxqq/%E6%91%B8%E9%B1%BC%E5%84%BF/lives/%E6%91%B8%E9%B1%BCAI%E7%9B%B4%E6%92%AD.txt"
+    },
+    {
+      "type": 0,
+      "name": "0718 影视",
+      "url": "https://cdn.githubraw.com/yyfxz/yyrh/main/dduo/%E5%BD%B1%E8%A7%86.txt"
+    },
+    {
+      "type": 0,
+      "name": "0801 无界Updated Daily版",
+      "url": "https://www.xn--rgv465a.top/live/Daily.txt"
+    },
+    {
+      "type": 0,
+      "name": "0951 驸马影视•直播合集",
+      "url": "https://bitbucket.org/fmys/fmys/raw/main/lib/tvlive.txt"
+    },
+    {
+      "type": 0,
+      "name": "0958 直播",
+      "url": "https://tv.bearno1.dpdns.org/live.txt"
+    },
+    {
+      "type": 0,
+      "name": "1011 live",
+      "url": "https://xn--11x555b.top/lib/live.txt"
+    },
+    {
+      "type": 0,
+      "name": "1040 SAO0",
+      "url": "https://raw.liucn.cc/box/libs/tv/tvlive.txt"
+    },
+    {
+      "type": 0,
+      "name": "1579 移动itv",
+      "url": "https://dxdszb.pages.dev/itv.txt"
+    },
+    {
+      "type": 0,
+      "name": "1772 直播",
+      "url": "https://mcp2016.github.io/TVBox/lives.txt"
+    },
+    {
+      "type": 0,
+      "name": "1778 浙江移动 · IPTV",
+      "url": "https://navyl.github.io/tv-sub/live/zjyd.txt"
+    },
+    {
+      "type": 0,
+      "name": "1789 🍀生态2",
+      "url": "https://7259.cloudns.ch/iptv/source/list_yd.txt"
+    },
+    {
+      "type": 0,
+      "name": "1790 无水精选高可用电视与网络直播",
+      "url": "https://tvbox.wushui.fun/tvboxlive.txt"
+    },
+    {
+      "type": 0,
+      "name": "1795 📡gcl-3in1",
+      "url": "https://1xx.gcl.de5.net/simple.m3u"
+    },
+    {
+      "type": 0,
+      "name": "1944 聚合直播",
+      "url": "https://api.ponyo.fun/aggregated-live.m3u"
+    },
+    {
+      "type": 0,
+      "name": "1967 电视直播",
+      "url": "https://tv.cvkkj.top/tvlive/tvlive.txt"
+    },
+    {
+      "type": 0,
+      "name": "1976 live",
+      "url": "http://1.94.31.214/live/live9/dgtv.txt"
+    },
+    {
+      "type": 0,
+      "name": "1977 xtvantsc.xyz",
+      "url": "http://xtvantsc.xyz/4gtv.txt"
+    },
+    {
+      "type": 0,
+      "name": "1978 Supprise",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E9%A5%AD%E5%A4%AA%E7%A1%AC/lives/Supprise.txt"
+    },
+    {
+      "type": 0,
+      "name": "0003 音乐所",
+      "url": "https://szyyds.cn/tv/live/yy.txt"
+    },
+    {
+      "type": 0,
+      "name": "0004 范明明",
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u"
+    },
+    {
+      "type": 0,
+      "name": "0009 斗鱼",
+      "url": "https://sub.ottiptv.cc/douyuyqk.m3u"
+    },
+    {
+      "type": 0,
+      "name": "0025 MV",
+      "url": "https://ztha.top/TVBox/tv/MV.txt"
+    },
+    {
+      "type": 0,
+      "name": "0048 Tianmu",
+      "url": "https://play.iptv365.org/%E9%A6%99%E9%9B%85%E6%83%85/lives/Tianmu.txt"
+    },
+    {
+      "type": 0,
+      "name": "0059 范明明•电台",
+      "url": "https://fongmi.cachefly.net/fanmingming/live/main/radio/m3u/index.m3u"
+    },
+    {
+      "type": 0,
+      "name": "0079 YGLive",
+      "url": "https://m3u.ibert.me/txt/y_g.txt"
+    }
+  ]
+}

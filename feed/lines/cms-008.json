@@ -1,0 +1,187 @@
+{
+  "sites": [
+    {
+      "key": "cms_39078fc353ce93eb6d4b",
+      "name": "01 BT资源",
+      "type": 1,
+      "api": "http://bt4.cc/api.php/provide/vod/from/mdm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_1214085a3ef236b8595c",
+      "name": "02 龙马",
+      "type": 1,
+      "api": "http://jhysj.jiaheyy.top/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_1480fb3345e04800cfdb",
+      "name": "03 *辣椒资源",
+      "type": 1,
+      "api": "http://www.lajiaozy18.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_c40f993e2edd0964e395",
+      "name": "04 箐箐🍀麻豆",
+      "type": 1,
+      "api": "http://www.9191md.me/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_ea14a0727de3a4b78cd0",
+      "name": "05 量子",
+      "type": 1,
+      "api": "http://23.224.101.30/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_fca576132fa1f230cb66",
+      "name": "06 🐝天堂丨采集",
+      "type": 1,
+      "api": "http://dyttzyw.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_ba281d49b4379d16295b",
+      "name": "07 ❤暴风",
+      "type": 1,
+      "api": "http://bfzy.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_6c8d40e06e7fd8b487a6",
+      "name": "08 🔞91麻豆5",
+      "type": 1,
+      "api": "http://www.bt4.cc/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_841a0d873de5c6cc982a",
+      "name": "09 公共接口",
+      "type": 1,
+      "api": "http://www.dyttzy3.tv/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_c37c60c54e97486148c2",
+      "name": "10 🔞森林",
+      "type": 1,
+      "api": "http://senlinzy2.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_37674050de54b84af178",
+      "name": "11 ✨暴风短剧✨",
+      "type": 1,
+      "api": "http://app.bfzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_46d9425ac43406d3db59",
+      "name": "12 🔞番号資源",
+      "type": 1,
+      "api": "http://fhapiby.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_25e9f5375709ae35e437",
+      "name": "13 [採集]鲨鱼",
+      "type": 1,
+      "api": "http://shayuzy1.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_3365f214f04416e486f7",
+      "name": "14 黄色仓库[cj]",
+      "type": 1,
+      "api": "http://www.244444.xyz/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_4aa7e114499ba592d16f",
+      "name": "15 🧲｜夢想網頁版｜嚴禁外流",
+      "type": 0,
+      "api": "http://www.mixuetv.top/api.php/provide/vod/at/xml",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_6cbc0862754ba6e275ad",
+      "name": "16 ☀非凡资源2",
+      "type": 1,
+      "api": "http://ffzy2.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_7163db05f89d3fb2ff4f",
+      "name": "17 大奶子|资源",
+      "type": 1,
+      "api": "http://apidanaizi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_7873c1ad9f09d98936ae",
+      "name": "18 大地资源",
+      "type": 0,
+      "api": "http://ddkbo.com/api.php",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_af7d7f99cc190ffcc789",
+      "name": "19 【9kg】老色逼资源",
+      "type": 1,
+      "api": "http://apilsbzy1.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_bdae0b2f481f3ea08954",
+      "name": "20 黑料|资源",
+      "type": 1,
+      "api": "http://heiliaozyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    }
+  ],
+  "lives": [],
+  "parses": [],
+  "flags": []
+}

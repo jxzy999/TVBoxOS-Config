@@ -1,0 +1,324 @@
+{
+  "urls": [
+    {
+      "name": "0721 插件 · 少儿频道 · 30站",
+      "url": "https://raw.githubusercontent.com/DodgeZhang/tvboxqq/main/shaoer/api.json"
+    },
+    {
+      "name": "0722 插件 · 少儿频道 · 30站",
+      "url": "https://play.iptv365.org/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0723 插件 · 少儿频道 · 30站",
+      "url": "https://raw.githubusercontent.com/zqlxzf/zxck/main/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0724 插件 · 少儿频道[CDN] · 30站",
+      "url": "https://lemtasev.netlify.app/tvboxqq/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0725 插件 · 少儿频道[github] · 30站",
+      "url": "https://lemtasev.github.io/tvboxlocalfile/tvboxqq/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0726 插件 · 影视2025 · 30站",
+      "url": "https://raw.githubusercontent.com/vbskycn/tvbox/main/%E5%BD%B1%E8%A7%862025.txt"
+    },
+    {
+      "name": "0727 插件 · 🆖影视中天 · 30站",
+      "url": "https://raw.githubusercontent.com/ysztcn/ysztcn.github.io/master/tvbox/config.json"
+    },
+    {
+      "name": "0728 插件 · 👶[奇乐-本地] 少儿频道 · 30站",
+      "url": "https://raw.githubusercontent.com/lhxx889/mytvs-github/main/tvboxqq/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0729 插件 · 💧天微-本地【少儿频道】 · 30站",
+      "url": "https://raw.githubusercontent.com/lhxx889/mytvs-github/main/tvboxTW/%E6%9C%AC%E5%9C%B0%E3%80%90%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93%E3%80%91/api.json"
+    },
+    {
+      "name": "0730 插件 · 📺cl接口 · 30站",
+      "url": "https://zhouyu86-bh1.pages.dev/cl/aa.json"
+    },
+    {
+      "name": "0731 插件 · 🚀少儿频道 · 30站",
+      "url": "http://xhztv.top/dc/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0732 插件 · cnyuensui_黑料 · 29站",
+      "url": "https://raw.githubusercontent.com/cnyuensui/TVBOX-source/main/%E9%BB%91%E6%96%99.json"
+    },
+    {
+      "name": "0733 插件 · fishforks · 巧技 · 29站",
+      "url": "https://raw.githubusercontent.com/fishforks/ol/main/%E5%B7%A7%E6%8A%80.txt"
+    },
+    {
+      "name": "0734 插件 · guxiangbin-儿童教育 · 29站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E5%84%BF%E7%AB%A5%E6%95%99%E8%82%B2.txt"
+    },
+    {
+      "name": "0735 插件 · guxiangbin-教育专线 · 29站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E6%95%99%E8%82%B2%E4%B8%93%E7%BA%BF.txt"
+    },
+    {
+      "name": "0736 插件 · guxiangbin-🤶教育专线 · 29站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%F0%9F%A4%B6%E6%95%99%E8%82%B2%E4%B8%93%E7%BA%BF.txt"
+    },
+    {
+      "name": "0737 插件 · tongxunlu · 🌿儿童教育 · 29站",
+      "url": "https://raw.githubusercontent.com/tongxunlu/tvbox-list-2024-03-20/master/%F0%9F%8C%BF%E5%84%BF%E7%AB%A5%E6%95%99%E8%82%B2.txt"
+    },
+    {
+      "name": "0738 插件 · vincent802014 · api · 29站",
+      "url": "https://raw.githubusercontent.com/vincent802014/tvbox/main/api.json"
+    },
+    {
+      "name": "0739 插件 · wuheng18_1 · 29站",
+      "url": "https://raw.githubusercontent.com/wuheng18/zy20231124/master/x/1"
+    },
+    {
+      "name": "0740 插件 · zyscdx_8 · 29站",
+      "url": "https://raw.githubusercontent.com/zyscdx/tvbox/main/8.txt"
+    },
+    {
+      "name": "0741 插件 · 巧技 · 29站",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/%E5%B7%A7%E6%8A%80.txt"
+    },
+    {
+      "name": "0742 插件 · lileland · 22 · 28站",
+      "url": "https://raw.githubusercontent.com/lileland/TVBoxOS-Mobile/main/tvbox/22.json"
+    },
+    {
+      "name": "0743 插件 · liujei · MX · 28站",
+      "url": "https://raw.githubusercontent.com/LIUJEI/TVbox/main/MX.json"
+    },
+    {
+      "name": "0744 插件 · pandown · 28站",
+      "url": "https://raw.githubusercontent.com/BinHou/tvbox/main/pandown.txt"
+    },
+    {
+      "name": "0745 插件 · yan-sheng-li_1 · 28站",
+      "url": "https://raw.githubusercontent.com/yan-sheng-li/tvhub/main/ds/1.json"
+    },
+    {
+      "name": "0746 插件 · LDENG1973_config · 27站",
+      "url": "https://raw.githubusercontent.com/LDENG1973/my-tvbox/main/config_template.json"
+    },
+    {
+      "name": "0747 插件 · LDENG1973_config · 27站",
+      "url": "https://raw.githubusercontent.com/LDENG1973/my-tvbox/main/config.json"
+    },
+    {
+      "name": "0748 插件 · aaron9185 · api · 27站",
+      "url": "https://raw.githubusercontent.com/aaron9185/tvbox12/main/%E7%9F%AD%E5%89%A7%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0749 插件 · aojianhc-mj5 · 27站",
+      "url": "https://raw.githubusercontent.com/aojianhc/tvbox/main/mj5.json"
+    },
+    {
+      "name": "0750 插件 · lyqnihao_6666 · 27站",
+      "url": "https://raw.githubusercontent.com/lyqnihao/m3u8/master/FGBLH/FG/6666"
+    },
+    {
+      "name": "0751 插件 · qiuhlee_xxx · 27站",
+      "url": "https://raw.githubusercontent.com/qiuhlee/tvbox_interface/main/tvbox_xxx.json"
+    },
+    {
+      "name": "0752 插件 · samwong0524_tvbox · 27站",
+      "url": "https://raw.githubusercontent.com/samwong0524/tvbox/main/tvbox_final_verified.json"
+    },
+    {
+      "name": "0753 插件 · shiwei40 · test0220 · 27站",
+      "url": "https://raw.githubusercontent.com/shiwei40/TvBox/main/test0220.json"
+    },
+    {
+      "name": "0754 插件 · sky4726_18 · 27站",
+      "url": "https://raw.githubusercontent.com/sky4726/sk/master/18.json"
+    },
+    {
+      "name": "0755 插件 · stream2006-18cn · 27站",
+      "url": "https://raw.githubusercontent.com/stream2006/MediaSource/main/TVBox/18cn.json"
+    },
+    {
+      "name": "0756 插件 · tongxunlu · 🍎小苹果 · 27站",
+      "url": "https://raw.githubusercontent.com/tongxunlu/tvbox-list-2024-03-20/master/%F0%9F%8D%8E%E5%B0%8F%E8%8B%B9%E6%9E%9C.txt"
+    },
+    {
+      "name": "0757 插件 · 多多┃巧技线路 · 27站",
+      "url": "https://raw.githubusercontent.com/mcp2016/TVBox/main/backup/%E5%A4%9A%E5%A4%9A%E2%94%83%E5%B7%A7%E6%8A%80%E7%BA%BF%E8%B7%AF.json"
+    },
+    {
+      "name": "0758 插件 · 520ab_fl007 · 26站",
+      "url": "https://raw.githubusercontent.com/520ab/tvbox/main/fl007.json"
+    },
+    {
+      "name": "0759 插件 · ZhouQuanJing_fuli · 26站",
+      "url": "https://raw.githubusercontent.com/ZhouQuanJing/tvbox/main/fuli.json"
+    },
+    {
+      "name": "0760 插件 · canvay · data_ql · 26站",
+      "url": "https://raw.githubusercontent.com/canvay/tvbox/main/data_ql.json"
+    },
+    {
+      "name": "0761 插件 · cnyuensui_18 · 26站",
+      "url": "https://raw.githubusercontent.com/cnyuensui/TVBOX-source/main/18%2B.json"
+    },
+    {
+      "name": "0762 插件 · denxjun · vod-all~cc7dcf · 26站",
+      "url": "https://raw.githubusercontent.com/DenXjun/tvbox-config/main/raw/vod/vod-all~cc7dcf.json"
+    },
+    {
+      "name": "0763 插件 · pihaz · w · 26站",
+      "url": "https://raw.githubusercontent.com/pihaz/tvbox-config/main/w.txt"
+    },
+    {
+      "name": "0764 插件 · saulxxx_l8 · 26站",
+      "url": "https://raw.githubusercontent.com/saulxxx/future/main/l8.json"
+    },
+    {
+      "name": "0765 插件 · whl2zyy · 1 · 26站",
+      "url": "https://raw.githubusercontent.com/whl2zyy/1314/master/1.json"
+    },
+    {
+      "name": "0766 插件 · yxwl333_巧技 · 26站",
+      "url": "https://raw.githubusercontent.com/yxwl333/TVBOX/main/%E5%B7%A7%E6%8A%80.json"
+    },
+    {
+      "name": "0767 插件 · zxzx888 · config · 26站",
+      "url": "https://raw.githubusercontent.com/zxzx888/tvbox-config/main/config.json"
+    },
+    {
+      "name": "0768 插件 · ✨｜云星哔哩线路｜✨ · 26站",
+      "url": "https://raw.githubusercontent.com/yyfxz/yyrh/main/yxbl/yxbl.json"
+    },
+    {
+      "name": "0769 插件 · 天微·动漫 · 26站",
+      "url": "https://raw.githubusercontent.com/SL-learn/SL-Sources/main/apps/tvbox/TW_donghua/api.json"
+    },
+    {
+      "name": "0770 插件 · 📚少儿-学习频道专线 | 拾光-本地仓库📚 · 26站",
+      "url": "https://raw.githubusercontent.com/lhxx889/mytvs-github/main/sgdc/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/srpd.json"
+    },
+    {
+      "name": "0771 插件 · 📚少儿-学习频道专线📚 · 26站",
+      "url": "https://raw.githubusercontent.com/dsp-19/tvbox/main/sgdc/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/srpd.json"
+    },
+    {
+      "name": "0772 插件 · 📚少儿-学习频道专线📚 · 26站",
+      "url": "https://raw.githubusercontent.com/blackDawn-sun/tvbox/main/sgdc1129/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/srpd.json"
+    },
+    {
+      "name": "0773 插件 · 15号 · 25站",
+      "url": "https://raw.githubusercontent.com/rachf/tvbox/master/15%E5%8F%B7.txt"
+    },
+    {
+      "name": "0774 插件 · C·多多laohu·25站/1直播 · 25站",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/main/%E5%A4%9A%E5%A4%9A/tvbox/laohu/laohu.json"
+    },
+    {
+      "name": "0775 插件 · fswws_tvbox · 25站",
+      "url": "https://raw.githubusercontent.com/fswws/tvbox-source/main/tvbox.json"
+    },
+    {
+      "name": "0776 插件 · jackxpf · api · 25站",
+      "url": "https://raw.githubusercontent.com/JackXpf/tvboxtg/main/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0777 插件 · johnshuxian · tvbox · 25站",
+      "url": "https://raw.githubusercontent.com/johnshuxian/tvbox-source/main/tvbox.json"
+    },
+    {
+      "name": "0778 插件 · lauchir · X4少儿频道 · 25站",
+      "url": "https://raw.githubusercontent.com/lauchir/tvbox-api/main/tvbox/X4%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93.json"
+    },
+    {
+      "name": "0779 插件 · lubin776_X4少儿频道 · 25站",
+      "url": "https://raw.githubusercontent.com/lubin776/0/main/tvbox/X4%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93.json"
+    },
+    {
+      "name": "0780 插件 · nxhda · api · 25站",
+      "url": "https://raw.githubusercontent.com/nxhda/tvbox-backup/main/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0781 插件 · suxiaofei · 8 · 25站",
+      "url": "https://raw.githubusercontent.com/suxiaofei/tvbox_inner/main/8.json"
+    },
+    {
+      "name": "0782 插件 · tjyu010_0304 · 25站",
+      "url": "https://raw.githubusercontent.com/tjyu010/tvbox/main/0304.json"
+    },
+    {
+      "name": "0783 插件 · 公开来源 · 25站",
+      "url": "https://raw.githubusercontent.com/ls125781003/qqctg/main/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0784 插件 · 公开来源 · 25站",
+      "url": "https://raw.githubusercontent.com/ls125781003/tbapi1/main/SEPD/api.json"
+    },
+    {
+      "name": "0785 插件 · 公开来源 · 25站",
+      "url": "https://raw.githubusercontent.com/y03110619/tvbox/main/%E7%A6%8F%E5%88%A9.json"
+    },
+    {
+      "name": "0786 插件 · 公开来源 · 25站",
+      "url": "https://raw.githubusercontent.com/y03110619/y-tvbox/main/%E7%A6%8F%E5%88%A9.json"
+    },
+    {
+      "name": "0787 插件 · 公开来源 · 25站",
+      "url": "https://raw.githubusercontent.com/a97083435/tvbox-api/main/tvbox/X4%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93.json"
+    },
+    {
+      "name": "0788 插件 · 少儿频道 · 25站",
+      "url": "https://raw.githubusercontent.com/ls125781003/tvboxtg/main/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0789 插件 · 少儿频道 · 25站",
+      "url": "http://tvbox.373235404.xyz/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0790 插件 · 巧计线路 · 25站",
+      "url": "https://raw.githubusercontent.com/Tuboboy/TVBox/main/lib/%E5%B7%A7%E8%AE%A1.txt"
+    },
+    {
+      "name": "0791 插件 · 🚀少儿频道 2026-12-22 · 25站",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E5%B0%91%E5%84%BF%E9%A2%91%E9%81%93/api.json"
+    },
+    {
+      "name": "0792 插件 · Newtxin_fuli1 · 24站",
+      "url": "https://raw.githubusercontent.com/Newtxin/tvbox/main/fuli1.json"
+    },
+    {
+      "name": "0793 插件 · aojianhc_军佬 · 24站",
+      "url": "https://raw.githubusercontent.com/aojianhc/tvbox/main/junlao.json"
+    },
+    {
+      "name": "0794 插件 · dlgt7_jj · 24站",
+      "url": "https://raw.githubusercontent.com/dlgt7/TVbox-interface/main/jj.json"
+    },
+    {
+      "name": "0795 插件 · felixiao_18-01 · 24站",
+      "url": "https://raw.githubusercontent.com/felixiao/TVBoxSource/main/18/18-01.json"
+    },
+    {
+      "name": "0796 插件 · harrywang0117 · 俊宇 · 24站",
+      "url": "https://raw.githubusercontent.com/Harrywang0117/IPTV/main/tvbox/%E4%BF%8A%E5%AE%87.json"
+    },
+    {
+      "name": "0797 插件 · harrywang0117 · 俊宇线路 · 24站",
+      "url": "https://raw.githubusercontent.com/Harrywang0117/IPTV/main/tvbox/%E4%BF%8A%E5%AE%87%E7%BA%BF%E8%B7%AF.json"
+    },
+    {
+      "name": "0798 插件 · j u n d i e · 24站",
+      "url": "https://raw.githubusercontent.com/mnyuer/tvbox-manager/main/static/clean_cn/jundie.json"
+    },
+    {
+      "name": "0799 插件 · j u n d i e · 24站",
+      "url": "https://raw.githubusercontent.com/mnyuer/tvbox-manager/main/static/clean_ghproxy/jundie.json"
+    },
+    {
+      "name": "0800 插件 · lilililililililiyi · 24站",
+      "url": "https://raw.githubusercontent.com/lilililililililiyi/TVbox-interface/main/20220701.json"
+    }
+  ]
+}

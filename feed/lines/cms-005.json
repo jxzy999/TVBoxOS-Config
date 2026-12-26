@@ -1,0 +1,187 @@
+{
+  "sites": [
+    {
+      "key": "cms_ba4ae484b3587f99d10a",
+      "name": "01 速播资源",
+      "type": 1,
+      "api": "https://www.subozy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_097a6acbff5e8fdcd5b4",
+      "name": "02 吉吉资源｜追劇",
+      "type": 1,
+      "api": "https://caiji.jjzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_36d8a5a5326d1644b2ec",
+      "name": "03 🌸🔞魔都动漫",
+      "type": 0,
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_592b5eef7f54f7f883b1",
+      "name": "04 杏吧",
+      "type": 0,
+      "api": "https://sex8zy7.com/api.php/provide/vod/at/xml",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_61deff6e6509d78ef48f",
+      "name": "05 优质资源(🔥)",
+      "type": 0,
+      "api": "https://api.yzzy-api.com/inc/ldg_api_all.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_b8f943ecf06538b4b935",
+      "name": "06 非凡资源",
+      "type": 1,
+      "api": "https://www.ffzy.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_193a390b8bc06451fc72",
+      "name": "07 箐箐🍀杏吧",
+      "type": 0,
+      "api": "https://xingba111.com/api.php/provide/vod/at/xml",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_4dface93def5a9e16a3a",
+      "name": "08 红牛 · M3U8",
+      "type": 1,
+      "api": "https://www.hongniuzy3.com/api.php/provide/vod/from/hnm3u8",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_aeedcc47a6aed8c9ede4",
+      "name": "09 电影天堂",
+      "type": 0,
+      "api": "https://api.dyttcj.com/api.php/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_0b5b33d8bb9814d76ba8",
+      "name": "10 ikun采集",
+      "type": 1,
+      "api": "https://ikunzy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_9a35d190125b7bd0bc96",
+      "name": "11 iKun资源",
+      "type": 1,
+      "api": "https://ikunzy.cc/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_a5bd71ae74903db60874",
+      "name": "12 🚀速播资源【CMS】",
+      "type": 1,
+      "api": "https://subozy.com/api.php/provide/vod/at/json",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_d2c05300de88e17aa926",
+      "name": "13 魔都资源(CMS)",
+      "type": 1,
+      "api": "https://moduzy.com/api.php/provide/vod/from/modum3u8/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_f109f84623cb08f00d7e",
+      "name": "14 jszy666资源",
+      "type": 1,
+      "api": "https://www.jszy666.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_53e919bbfa540aff0dc5",
+      "name": "15 稀饭影视",
+      "type": 1,
+      "api": "https://www.xifanys.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_5fbdd4745d51fd13750a",
+      "name": "16 黑料资源",
+      "type": 1,
+      "api": "https://www.heiliaozyapi.com/api.php/provide/vod/at/json",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_6764488a9c3a71933754",
+      "name": "17 ☀西瓜资源7",
+      "type": 1,
+      "api": "https://xgzy7.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_85f449c57e161e7880a1",
+      "name": "18 🔞鲨鱼",
+      "type": 1,
+      "api": "https://shayuzy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_a9f2bd5aa3150926ad96",
+      "name": "19 森林资源",
+      "type": 1,
+      "api": "https://senlinzy9.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_bb73a5f3822a629c575b",
+      "name": "20 暴风秒播 [692ms]",
+      "type": 1,
+      "api": "https://bfzy1.tv/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    }
+  ],
+  "lives": [],
+  "parses": [],
+  "flags": []
+}

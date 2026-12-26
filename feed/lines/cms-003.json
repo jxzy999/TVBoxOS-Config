@@ -1,0 +1,187 @@
+{
+  "sites": [
+    {
+      "key": "cms_47145a7b50be9ecba3a5",
+      "name": "01 🔞杏吧",
+      "type": 1,
+      "api": "https://xingba222.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_b2ff5c3966bad5b9ea87",
+      "name": "02 红牛资源",
+      "type": 1,
+      "api": "https://hongniuzy2.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_caf8f5068ca011ad6fa5",
+      "name": "03 360资源",
+      "type": 1,
+      "api": "https://360zy5.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_1282ba6c724ae53d0ec1",
+      "name": "04 🥇百度",
+      "type": 1,
+      "api": "https://api.apibdzy.com/api.php/provide/vod/from/dbm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_3cc913666e61a63c0a3d",
+      "name": "05 17-量子",
+      "type": 1,
+      "api": "https://lzizy5.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_4870fede26d58d723d82",
+      "name": "06 暴风",
+      "type": 1,
+      "api": "https://bf.xoxowin86cisyap.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_513f0eb78bc93be82091",
+      "name": "07 🔞🐔坤",
+      "type": 1,
+      "api": "https://www.jkunzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_52a2512fab8e56d6c4b9",
+      "name": "08 ☀360资源9",
+      "type": 1,
+      "api": "https://360zy4.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_535955c8463ef0ac5f94",
+      "name": "09 ☀360资源8",
+      "type": 1,
+      "api": "https://360zy3.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_61071cde594797ec1b0a",
+      "name": "10 ㉘1080",
+      "type": 0,
+      "api": "https://api.1080zyku.com/inc/api.php",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_9865034acfd5cbf9ce78",
+      "name": "11 非凡资源",
+      "type": 1,
+      "api": "https://ffzy4.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_e483bef9ceb3cc931d3e",
+      "name": "12 迷你资源",
+      "type": 1,
+      "api": "https://qp.69mini.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_5af2cb8d26a3b46e16ea",
+      "name": "13 ☀360资源6",
+      "type": 1,
+      "api": "https://360zy1.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_8e232c48ee4f8d3c8d29",
+      "name": "14 6-非凡",
+      "type": 1,
+      "api": "https://ffzy3.tv/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_c1d4190d24d0bea9361a",
+      "name": "15 ☀360资源11",
+      "type": 1,
+      "api": "https://360zy6.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_c863e4af628878f4f88c",
+      "name": "16 ☀360资源7",
+      "type": 1,
+      "api": "https://360zy2.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_200cc95d37f8c7c0f775",
+      "name": "17 速播",
+      "type": 1,
+      "api": "https://suboziyuan.net/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_63a238817b33c283ad6e",
+      "name": "18 黄色仓库｜追劇",
+      "type": 1,
+      "api": "https://hsckzy.xyz/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_06d85943171e9b14530b",
+      "name": "19 金鹰资源·裸域tv",
+      "type": 1,
+      "api": "https://jinyingzy.tv/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_59cd78a9b4340fe03b71",
+      "name": "20 量子资源",
+      "type": 1,
+      "api": "https://www.lzzy.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    }
+  ],
+  "lives": [],
+  "parses": [],
+  "flags": []
+}

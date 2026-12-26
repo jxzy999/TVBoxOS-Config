@@ -1,0 +1,324 @@
+{
+  "urls": [
+    {
+      "name": "1521 插件 · 聚合03·xs.jar（59站） · 59站",
+      "url": "https://raw.githubusercontent.com/xiqiliuse/tvbox/main/tvbox/groups/group_03.json"
+    },
+    {
+      "name": "1522 插件 · 肥猫 · 59站",
+      "url": "https://raw.bgithub.xyz/pspoia/TVBox/refs/heads/main/%E8%82%A5%E7%8C%AB.json"
+    },
+    {
+      "name": "1523 插件 · 肥猫(临时) · 59站",
+      "url": "https://raw.githubusercontent.com/xiaobaidian/tvbox-multirepo/main/cleaned/c22.json"
+    },
+    {
+      "name": "1524 插件 · 6IGs2qylgB · 58站",
+      "url": "https://raw.githubusercontent.com/re-tramp/tvbox/main/6IGs2qylgB.txt"
+    },
+    {
+      "name": "1525 插件 · 6Q7JgcmpF7 · 58站",
+      "url": "https://raw.githubusercontent.com/re-tramp/tvbox/main/6Q7JgcmpF7.txt"
+    },
+    {
+      "name": "1526 插件 · A·多多xiangyaqing·58站/4直 · 58站",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/main/%E5%A4%9A%E5%A4%9A/tvbox/xiangyaqing/xiangyaqing.json"
+    },
+    {
+      "name": "1527 插件 · GuoJuna_1 · 58站",
+      "url": "https://raw.githubusercontent.com/GuoJuna/tvbox/master/1.json"
+    },
+    {
+      "name": "1528 插件 · Yoursmile77_XC · 58站",
+      "url": "https://raw.githubusercontent.com/Yoursmile77/TVBox/main/XC.json"
+    },
+    {
+      "name": "1529 插件 · asxs123_香雅情线路 · 58站",
+      "url": "https://raw.githubusercontent.com/asxs123/mytvboxlist/main/tvboxlist/%E9%A6%99%E9%9B%85%E6%83%85%E7%BA%BF%E8%B7%AF.json"
+    },
+    {
+      "name": "1530 插件 · candymuj1 · 58站",
+      "url": "https://raw.githubusercontent.com/CandyMuj/ResourceInterface/main/TVBox/candymuj1.json"
+    },
+    {
+      "name": "1531 插件 · cdn.jsdelivr.net · candymu · 58站",
+      "url": "https://cdn.jsdelivr.net/gh/CandyMuj/ResourceInterface/TVBox/candymuj1.json"
+    },
+    {
+      "name": "1532 插件 · cysk003_XC · 58站",
+      "url": "https://raw.githubusercontent.com/cysk003/Yoursmile7_TVBox/master/XC.json"
+    },
+    {
+      "name": "1533 插件 · fans163 · qist-9918 · 58站",
+      "url": "https://raw.githubusercontent.com/fans163/tvbox-config/main/sources/qist-9918.json"
+    },
+    {
+      "name": "1534 插件 · feelsyt_XC1 · 58站",
+      "url": "https://raw.githubusercontent.com/PandaTigerC/ee/main/XC1.json"
+    },
+    {
+      "name": "1535 插件 · gcore.jsdelivr.net · candy · 58站",
+      "url": "https://gcore.jsdelivr.net/gh/CandyMuj/ResourceInterface/TVBox/candymuj1.json"
+    },
+    {
+      "name": "1536 插件 · guxiangbin-影视车主 · 58站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E5%BD%B1%E8%A7%86%E8%BD%A6%E4%B8%BB.txt"
+    },
+    {
+      "name": "1537 插件 · guxiangbin-影视车线 · 58站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E5%BD%B1%E8%A7%86%E8%BD%A6%E7%BA%BF.txt"
+    },
+    {
+      "name": "1538 插件 · guxiangbin-车妹影视 · 58站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E8%BD%A6%E5%A6%B9%E5%BD%B1%E8%A7%86.txt"
+    },
+    {
+      "name": "1539 插件 · guxiangbin-运输车 · 58站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E8%BF%90%E8%BE%93%E8%BD%A6.txt"
+    },
+    {
+      "name": "1540 插件 · jamktt · tvbox · 58站",
+      "url": "https://raw.githubusercontent.com/jamktt/TVBox/main/tvbox"
+    },
+    {
+      "name": "1541 插件 · jison5030-wq · new0828-cdn · 58站",
+      "url": "https://raw.githubusercontent.com/jison5030-wq/ys/main/new0828-cdn.json"
+    },
+    {
+      "name": "1542 插件 · liang2194505 · tvbox · 58站",
+      "url": "https://jihulab.com/liang2194505/tvbox/-/raw/main/tvbox.json"
+    },
+    {
+      "name": "1543 插件 · lilyLL001_TVbox · 58站",
+      "url": "https://raw.githubusercontent.com/lilyLL001/TVLIVE/main/TVbox.json"
+    },
+    {
+      "name": "1544 插件 · soley911 · fan · 58站",
+      "url": "https://raw.githubusercontent.com/Soley911/tvbox18/main/fan.json"
+    },
+    {
+      "name": "1545 插件 · tanluohua · tvbox · 58站",
+      "url": "https://raw.githubusercontent.com/TanLuoHua/TVBox/main/tvbox"
+    },
+    {
+      "name": "1546 插件 · tv.520993.xyz · candymuj1 · 58站",
+      "url": "https://tv.520993.xyz/candymuj1.json"
+    },
+    {
+      "name": "1547 插件 · z-blog · t · 58站",
+      "url": "https://jihulab.com/z-blog/vip/-/raw/main/xm/t.json"
+    },
+    {
+      "name": "1548 插件 · 公开来源 · 58站",
+      "url": "https://raw.githubusercontent.com/qq493946425/tvbox-cfg-gao/master/0826.json"
+    },
+    {
+      "name": "1549 插件 · 公开来源 · 58站",
+      "url": "https://raw.githubusercontent.com/2946760477/TVBOX/main/0706.json"
+    },
+    {
+      "name": "1550 插件 · 公开来源 · 58站",
+      "url": "https://raw.githubusercontent.com/abc99571875/tvboxqq/master/bjm/bjm.json"
+    },
+    {
+      "name": "1551 插件 · 极简 · 58站",
+      "url": "https://raw.githubusercontent.com/fans163/6/main/sources/qist-9918.json"
+    },
+    {
+      "name": "1552 插件 · 香雅情 · 58站",
+      "url": "https://raw.githubusercontent.com/zqlxzf/zxck/main/%E9%A6%99%E9%9B%85%E6%83%85/api.json"
+    },
+    {
+      "name": "1553 插件 · 📚南风｜拾光-本地仓库📚 · 58站",
+      "url": "https://raw.githubusercontent.com/lhxx889/mytvs-github/main/sgdc/%E5%8D%97%E9%A3%8E/nanfeng.json"
+    },
+    {
+      "name": "1554 插件 · Quickly_haitangw · 57站",
+      "url": "https://raw.githubusercontent.com/QuicklyQuicklyBiuBiuBiu/iptv/main/haitangw.json"
+    },
+    {
+      "name": "1555 插件 · aojianhc_香雅情 · 57站",
+      "url": "https://raw.githubusercontent.com/aojianhc/tvbox/main/xiangyaqing.json"
+    },
+    {
+      "name": "1556 插件 · daodao1982_米 · 57站",
+      "url": "https://raw.githubusercontent.com/daodao1982/tvbox/master/%E7%B1%B3.txt"
+    },
+    {
+      "name": "1557 插件 · heydiudiu · api · 57站",
+      "url": "https://raw.githubusercontent.com/heydiudiu/tvbox/main/%E5%8D%97%E9%A3%8E/api.json"
+    },
+    {
+      "name": "1558 插件 · jamesht88_s18 · 57站",
+      "url": "https://raw.githubusercontent.com/jamesht88/zztv-releases/main/s18.json"
+    },
+    {
+      "name": "1559 插件 · mohudesu · fan · 57站",
+      "url": "https://raw.githubusercontent.com/mohudesu/tvbox18/main/fan.json"
+    },
+    {
+      "name": "1560 插件 · n1tmf · a · 57站",
+      "url": "https://raw.githubusercontent.com/N1tmf/fan/main/a.json"
+    },
+    {
+      "name": "1561 插件 · pistolli · a · 57站",
+      "url": "https://raw.githubusercontent.com/pistolli/fantvbox/main/a.json"
+    },
+    {
+      "name": "1562 插件 · sathew · fan · 57站",
+      "url": "https://raw.githubusercontent.com/sathew/tvbox18/main/fan.json"
+    },
+    {
+      "name": "1563 插件 · shangyunvip_syzy · 57站",
+      "url": "https://raw.githubusercontent.com/shangyunvip/dx/master/syzy.json"
+    },
+    {
+      "name": "1564 插件 · smarktoto · fan · 57站",
+      "url": "https://raw.githubusercontent.com/smarktoto/tvbox18/main/fan.json"
+    },
+    {
+      "name": "1565 插件 · zhouyu86 · 瓜子影视 · 57站",
+      "url": "https://raw.githubusercontent.com/ZHOUYU86/tvbox-sources/main/%E7%93%9C%E5%AD%90%E5%BD%B1%E8%A7%86"
+    },
+    {
+      "name": "1566 插件 · 盒子迷 · 57站",
+      "url": "https://raw.githubusercontent.com/wy281704862/tvbox/main/%E7%9B%92%E5%AD%90%E8%BF%B7.txt"
+    },
+    {
+      "name": "1567 插件 · HiMortaI_Rashomon · 56站",
+      "url": "https://raw.githubusercontent.com/HiMortaI/TvBox/main/Rashomon.json"
+    },
+    {
+      "name": "1568 插件 · TANG0105_0105 · 56站",
+      "url": "https://raw.githubusercontent.com/TANG0105/TVBox/main/0105.json"
+    },
+    {
+      "name": "1569 插件 · ellondoa · a · 56站",
+      "url": "https://raw.githubusercontent.com/ellondoa/fan/main/a.json"
+    },
+    {
+      "name": "1570 插件 · emaiqi · 0826 · 56站",
+      "url": "https://raw.githubusercontent.com/emaiqi/tvbox_2024/master/0826.json"
+    },
+    {
+      "name": "1571 插件 · fhqeeqzp_aa · 56站",
+      "url": "https://raw.githubusercontent.com/fhqeeqzp/tvbox/main/aa.json"
+    },
+    {
+      "name": "1572 插件 · guxiangbin-万达 · 56站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E4%B8%87%E8%BE%BE.txt"
+    },
+    {
+      "name": "1573 插件 · guxiangbin-神器 · 56站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E7%A5%9E%E5%99%A8.txt"
+    },
+    {
+      "name": "1574 插件 · guxiangbin-神器推送 · 56站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E7%A5%9E%E5%99%A8%E6%8E%A8%E9%80%81.txt"
+    },
+    {
+      "name": "1575 插件 · guxiangbin-饭太硬 · 56站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E9%A5%AD%E5%A4%AA%E7%A1%AC.txt"
+    },
+    {
+      "name": "1576 插件 · guxiangbin-饭硬如石 · 56站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E9%A5%AD%E7%A1%AC%E5%A6%82%E7%9F%B3.txt"
+    },
+    {
+      "name": "1577 插件 · guxiangbin-饭硬软吃 · 56站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E9%A5%AD%E7%A1%AC%E8%BD%AF%E5%90%83.txt"
+    },
+    {
+      "name": "1578 插件 · guxiangbin-🤙七七 · 56站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%F0%9F%A4%99%E4%B8%83%E4%B8%83.txt"
+    },
+    {
+      "name": "1579 插件 · hanbyy · t4 · 56站",
+      "url": "https://raw.githubusercontent.com/HanBYY/iceView/main/t4.json"
+    },
+    {
+      "name": "1580 插件 · jomejyjle · fan · 56站",
+      "url": "https://raw.githubusercontent.com/Jomejyjle/tvbox18/main/fan.json"
+    },
+    {
+      "name": "1581 插件 · kelvinzhu120 · fan · 56站",
+      "url": "https://raw.githubusercontent.com/kelvinzhu120/tvbox18tvbox-tv-/main/fan.json"
+    },
+    {
+      "name": "1582 插件 · kingk112 · fan · 56站",
+      "url": "https://raw.githubusercontent.com/Kingk112/tvbox18/main/fan.json"
+    },
+    {
+      "name": "1583 插件 · lauchir · X4菠菜园 · 56站",
+      "url": "https://raw.githubusercontent.com/lauchir/tvbox-api/main/tvbox/X4%E8%8F%A0%E8%8F%9C%E5%9B%AD.json"
+    },
+    {
+      "name": "1584 插件 · lihonest · 0826 · 56站",
+      "url": "https://raw.githubusercontent.com/lihonest/tvbox-cfg/master/0826.json"
+    },
+    {
+      "name": "1585 插件 · lubin776_X4菠菜园 · 56站",
+      "url": "https://raw.githubusercontent.com/lubin776/0/main/tvbox/X4%E8%8F%A0%E8%8F%9C%E5%9B%AD.json"
+    },
+    {
+      "name": "1586 插件 · qifushe · a · 56站",
+      "url": "https://raw.githubusercontent.com/qifushe/tvbox2/main/a.json"
+    },
+    {
+      "name": "1587 插件 · rubidzhu · XBPQ · 56站",
+      "url": "https://raw.githubusercontent.com/rubidzhu/boxxx/master/XBPQ.json"
+    },
+    {
+      "name": "1588 插件 · sy135531 · xo · 56站",
+      "url": "https://raw.githubusercontent.com/sy135531/fan/main/xo.json"
+    },
+    {
+      "name": "1589 插件 · tangent30 · fan · 56站",
+      "url": "https://raw.githubusercontent.com/tangent30/tvbox18/main/fan.json"
+    },
+    {
+      "name": "1590 插件 · tongxunlu · 🖤TT线路 · 56站",
+      "url": "https://raw.githubusercontent.com/tongxunlu/tvbox-list-2024-03-20/master/%F0%9F%96%A4TT%E7%BA%BF%E8%B7%AF.txt"
+    },
+    {
+      "name": "1591 插件 · wlh998656 · 0826 · 56站",
+      "url": "https://raw.githubusercontent.com/wlh998656/tvBox-/master/0826.json"
+    },
+    {
+      "name": "1592 插件 · xo2 · xo · 56站",
+      "url": "https://jihulab.com/xo2/fty/-/raw/main/xo.json"
+    },
+    {
+      "name": "1593 插件 · zhaozong2024 · 0826 · 56站",
+      "url": "https://raw.githubusercontent.com/zhaozong2024/ztvbox/master/0826.json"
+    },
+    {
+      "name": "1594 插件 · zhaozong2024 · fan · 56站",
+      "url": "https://raw.githubusercontent.com/zhaozong2024/tvbox18/main/fan.json"
+    },
+    {
+      "name": "1595 插件 · 公开来源 · 56站",
+      "url": "https://raw.githubusercontent.com/2993483330/tvbox1/main/zhiboyuan.json"
+    },
+    {
+      "name": "1596 插件 · 公开来源 · 56站",
+      "url": "https://raw.githubusercontent.com/a97083435/tvbox-api/main/tvbox/X4%E8%8F%A0%E8%8F%9C%E5%9B%AD.json"
+    },
+    {
+      "name": "1597 插件 · 公开来源 · 56站",
+      "url": "https://raw.githubusercontent.com/13174771/tvboxlist/main/aa.json"
+    },
+    {
+      "name": "1598 插件 · 千软汇线0 · 56站",
+      "url": "http://ficfac.com/tv/2024.json"
+    },
+    {
+      "name": "1599 插件 · 南风XC线路 · 56站",
+      "url": "https://raw.githubusercontent.com/Tuboboy/TVBox/main/lib/%E5%8D%97%E9%A3%8EXC.txt"
+    },
+    {
+      "name": "1600 插件 · 宝盒APP · 56站",
+      "url": "https://jihulab.com/mengzhu2/fmjk/-/raw/main/FMJK.json"
+    }
+  ]
+}

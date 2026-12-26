@@ -1,0 +1,324 @@
+{
+  "urls": [
+    {
+      "name": "0801 插件 · ichbinyytak_南风 · 101站",
+      "url": "https://raw.githubusercontent.com/ichbinyytak/tvbox-source/main/yy/nanfeng_fix.json"
+    },
+    {
+      "name": "0802 插件 · lubin776_南风 · 101站",
+      "url": "https://raw.githubusercontent.com/lubin776/0/main/tvbox/%E5%8D%97%E9%A3%8E.json"
+    },
+    {
+      "name": "0803 插件 · lubin776_南风2线 · 101站",
+      "url": "https://raw.githubusercontent.com/lubin776/0/main/tvbox/%E5%8D%97%E9%A3%8E2%E7%BA%BF.json"
+    },
+    {
+      "name": "0804 插件 · zhuyuting1 · thzx1 · 101站",
+      "url": "https://raw.githubusercontent.com/zhuyuting1/tvbox/main/thzx1.json"
+    },
+    {
+      "name": "0805 插件 · 公开来源 · 101站",
+      "url": "https://raw.githubusercontent.com/ls125781003/tbapi1/main/NF/api.json"
+    },
+    {
+      "name": "0806 插件 · 南风 · 101站",
+      "url": "https://raw.githubusercontent.com/JianghaoPi/my-tvbox-sources/main/output/nanfeng.json"
+    },
+    {
+      "name": "0807 插件 · 📺虎斑接口 · 101站",
+      "url": "https://zhouyu86-bh1.pages.dev/zhenxin/huban/hb.json"
+    },
+    {
+      "name": "0808 插件 · 5号 · 100站",
+      "url": "https://raw.githubusercontent.com/yywen2003/tvbox/master/5%E5%8F%B7.txt"
+    },
+    {
+      "name": "0809 插件 · 5号 · 100站",
+      "url": "https://raw.githubusercontent.com/rachf/tvbox/master/5%E5%8F%B7.txt"
+    },
+    {
+      "name": "0810 插件 · denfend · api · 100站",
+      "url": "https://raw.githubusercontent.com/Denfend/tvbox-backup/main/%E4%B9%9D%E6%9C%88/api.json"
+    },
+    {
+      "name": "0811 插件 · denfend · api · 100站",
+      "url": "https://raw.githubusercontent.com/Denfend/tvbox-backup/main/%E5%8D%97%E9%A3%8E/api.json"
+    },
+    {
+      "name": "0812 插件 · gitbochs_100sitesx · 100站",
+      "url": "https://raw.githubusercontent.com/gitbochs/tvbox_url/main/config_100sitesx.json"
+    },
+    {
+      "name": "0813 插件 · gitbochs_config_100sit · 100站",
+      "url": "https://raw.githubusercontent.com/gitbochs/tvbox_url/main/config_100sites.json"
+    },
+    {
+      "name": "0814 插件 · gqd69 · 0825 · 100站",
+      "url": "https://raw.githubusercontent.com/gqd69/tvbox-/master/0825.json"
+    },
+    {
+      "name": "0815 插件 · heart8619_lzy2 · 100站",
+      "url": "https://raw.githubusercontent.com/heart8619/lzy/main/lzy2.json"
+    },
+    {
+      "name": "0816 插件 · redarmy51 · 南风 · 100站",
+      "url": "https://raw.githubusercontent.com/redarmy51/tvbox-api-juhe/main/tvbox/%E5%8D%97%E9%A3%8E.json"
+    },
+    {
+      "name": "0817 插件 · redarmy51 · 南风2线 · 100站",
+      "url": "https://raw.githubusercontent.com/redarmy51/tvbox-api-juhe/main/tvbox/%E5%8D%97%E9%A3%8E2%E7%BA%BF.json"
+    },
+    {
+      "name": "0818 插件 · rubidzhu · 0825 · 100站",
+      "url": "https://raw.githubusercontent.com/rubidzhu/boxxx/master/0825.json"
+    },
+    {
+      "name": "0819 插件 · zxsjc_jsm · 100站",
+      "url": "https://raw.githubusercontent.com/zxsjc/tvbox/main/pg/jsm.json"
+    },
+    {
+      "name": "0820 插件 · 公开来源 · 100站",
+      "url": "https://raw.githubusercontent.com/ls125781003/qqctg/main/%E5%8D%97%E9%A3%8E/api.json"
+    },
+    {
+      "name": "0821 插件 · 南风接口 · 100站",
+      "url": "https://raw.githubusercontent.com/ls125781003/tvboxtg/main/%E5%8D%97%E9%A3%8E/api.json"
+    },
+    {
+      "name": "0822 插件 · 直播优先 · 100站",
+      "url": "https://raw.githubusercontent.com/JERRYMUYU/MUYU/main/ziyong.json"
+    },
+    {
+      "name": "0823 插件 · 🚀PG线路 · 100站",
+      "url": "https://raw.githubusercontent.com/woniuxs/PG/main/jsm.json"
+    },
+    {
+      "name": "0824 插件 · 🚀南风 2026-12-22 · 100站",
+      "url": "http://120.46.39.251/tvbox/tvboxqq/%E5%8D%97%E9%A3%8E/api.json"
+    },
+    {
+      "name": "0825 插件 · Jiu-C_jsm · 99站",
+      "url": "https://raw.githubusercontent.com/Jiu-C/TV-PG/master/jsm.json"
+    },
+    {
+      "name": "0826 插件 · PG · 99站",
+      "url": "https://raw.githubusercontent.com/wokaotianshi123/tvtg/main/PG/jsm.json"
+    },
+    {
+      "name": "0827 插件 · alantang1977 · jsm · 99站",
+      "url": "https://raw.githubusercontent.com/alantang1977/tvbox/main/json/jsm.json"
+    },
+    {
+      "name": "0828 插件 · chench17 · api · 99站",
+      "url": "https://raw.githubusercontent.com/chench17/mytvs-github/main/tvboxTW/%E6%9C%AC%E5%9C%B0%E3%80%90PG%E7%BA%BF%E8%B7%AF%E3%80%91/api.json"
+    },
+    {
+      "name": "0829 插件 · fikryxuuuu_zb · 99站",
+      "url": "https://raw.githubusercontent.com/fikryxuuuu/xx/main/zb.json"
+    },
+    {
+      "name": "0830 插件 · guxiangbin-夜猫子新 · 99站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E5%A4%9C%E7%8C%AB%E5%AD%90%E6%96%B0.txt"
+    },
+    {
+      "name": "0831 插件 · libinghui123_jsm · 99站",
+      "url": "https://raw.githubusercontent.com/libinghui123/tvbox/main/tvbox/pg/jsm.json"
+    },
+    {
+      "name": "0832 插件 · mangoocc · miao · 99站",
+      "url": "https://raw.githubusercontent.com/mangoocc/tvshow/main/miao.json"
+    },
+    {
+      "name": "0833 插件 · newtxin · 夜猫子 · 99站",
+      "url": "https://raw.githubusercontent.com/Newtxin/TVBoxSource/main/%E6%BA%90/%E5%A4%9C%E7%8C%AB%E5%AD%90.json"
+    },
+    {
+      "name": "0834 插件 · pg大佬 · 99站",
+      "url": "https://raw.githubusercontent.com/zzq12345/pg/main/jsm.json"
+    },
+    {
+      "name": "0835 插件 · wenwenwenwenwenwenwen · js · 99站",
+      "url": "https://raw.githubusercontent.com/wenwenwenwenwenwenwen/laomuji/main/jsm.json"
+    },
+    {
+      "name": "0836 插件 · xieyinli1996 · api · 99站",
+      "url": "https://raw.githubusercontent.com/xieyinli1996/mytvs-github/main/tvboxTW/%E6%9C%AC%E5%9C%B0%E3%80%90PG%E7%BA%BF%E8%B7%AF%E3%80%91/api.json"
+    },
+    {
+      "name": "0837 插件 · yvor-liu_天神IY · 99站",
+      "url": "https://raw.githubusercontent.com/yvor-liu/tvbox/main/%E5%A4%A9%E7%A5%9EIY.txt"
+    },
+    {
+      "name": "0838 插件 · ☃️PG · 99站",
+      "url": "https://raw.githubusercontent.com/aaaafeng123/PG/main/jsm.json"
+    },
+    {
+      "name": "0839 插件 · 公开来源 · 99站",
+      "url": "https://raw.githubusercontent.com/474706852/gao/master/0825.json"
+    },
+    {
+      "name": "0840 插件 · 本地【潇洒线路】 · 99站",
+      "url": "https://raw.githubusercontent.com/abc99571875/tvboxTW/master/%E6%9C%AC%E5%9C%B0%E3%80%90%E6%BD%87%E6%B4%92%E7%BA%BF%E8%B7%AF%E3%80%91/api.json"
+    },
+    {
+      "name": "0841 插件 · 线路3（夜猫子） · 99站",
+      "url": "https://cdn.githubraw.com/yunexuan/TVBoxSource/main/%E6%BA%90/%E5%A4%9C%E7%8C%AB%E5%AD%90.json"
+    },
+    {
+      "name": "0842 插件 · 线路3（夜猫子） · 99站",
+      "url": "https://raw.githubusercontent.com/enjoyzone/TVBoxSource/main/%E6%BA%90/%E5%A4%9C%E7%8C%AB%E5%AD%90.json"
+    },
+    {
+      "name": "0843 插件 · 线路3（夜猫子） · 99站",
+      "url": "https://raw.githubusercontent.com/felixiao/TVBoxSource/main/%E6%BA%90/%E5%A4%9C%E7%8C%AB%E5%AD%90.json"
+    },
+    {
+      "name": "0844 插件 · 🍎苹果国际城🍎 · 99站",
+      "url": "https://raw.githubusercontent.com/xiaogangzong/box-pg/main/jsm.json"
+    },
+    {
+      "name": "0845 插件 · 🏝｜夜猫子线路｜🏝 · 99站",
+      "url": "https://raw.githubusercontent.com/yyfxz/yyrh/main/ymz/ymz.json"
+    },
+    {
+      "name": "0846 插件 · 👄多多-③PG线路 · 99站",
+      "url": "https://raw.githubusercontent.com/lhxx889/mytvs-github/main/tvboxduoduo/PG/PG.json"
+    },
+    {
+      "name": "0847 插件 · 💧天微-本地【PG线路】 · 99站",
+      "url": "https://raw.githubusercontent.com/lhxx889/mytvs-github/main/tvboxTW/%E6%9C%AC%E5%9C%B0%E3%80%90PG%E7%BA%BF%E8%B7%AF%E3%80%91/api.json"
+    },
+    {
+      "name": "0848 插件 · PG · 98站",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/PG.txt"
+    },
+    {
+      "name": "0849 插件 · PG(影视仓线路) · 98站",
+      "url": "https://raw.githubusercontent.com/fishforks/ol/main/PG.txt"
+    },
+    {
+      "name": "0850 插件 · T00700_2 · 98站",
+      "url": "https://raw.githubusercontent.com/T00700/Yc-TVBOX/main/2.json"
+    },
+    {
+      "name": "0851 插件 · chanriver · dianshi_custom · 98站",
+      "url": "https://raw.githubusercontent.com/chanriver/mytvbox-source/main/dianshi_custom.json"
+    },
+    {
+      "name": "0852 插件 · cnnbgo_wh · 98站",
+      "url": "https://raw.githubusercontent.com/cnnbgo/tvbox/main/wh/wh.txt"
+    },
+    {
+      "name": "0853 插件 · guot55_宝盒没宝 · 98站",
+      "url": "https://raw.githubusercontent.com/guot55/yg/main/pg2/jsm.json"
+    },
+    {
+      "name": "0854 插件 · guxiangbin-wuheng18_21 · 98站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/wuheng18_212.txt"
+    },
+    {
+      "name": "0855 插件 · guxiangbin-🥁聚合源库 · 98站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%F0%9F%A5%81%E8%81%9A%E5%90%88%E6%BA%90%E5%BA%93.txt"
+    },
+    {
+      "name": "0856 插件 · lubin776_天神 · 98站",
+      "url": "https://raw.githubusercontent.com/lubin776/0/main/tvbox/%E5%A4%A9%E7%A5%9E.json"
+    },
+    {
+      "name": "0857 插件 · tongxunlu · 🥁聚合源库 · 98站",
+      "url": "https://raw.githubusercontent.com/tongxunlu/tvbox-list-2024-03-20/master/%F0%9F%A5%81%E8%81%9A%E5%90%88%E6%BA%90%E5%BA%93.txt"
+    },
+    {
+      "name": "0858 插件 · woshishiq1_WJYY · 98站",
+      "url": "https://raw.githubusercontent.com/woshishiq1/hipy-drpy2/main/wzxxcz/WJYY.json"
+    },
+    {
+      "name": "0859 插件 · wuheng18_线路212 · 98站",
+      "url": "https://raw.githubusercontent.com/wuheng18/zy/master/wh.txt"
+    },
+    {
+      "name": "0860 插件 · ysl970 · jsm · 98站",
+      "url": "https://raw.githubusercontent.com/ysl970/TVBOX/main/jsm.json"
+    },
+    {
+      "name": "0861 插件 · 分享者线 · 98站",
+      "url": "https://raw.githubusercontent.com/yyfxz/yyfx/main/yyfx.json"
+    },
+    {
+      "name": "0862 插件 · 聚合源库 · 98站",
+      "url": "https://raw.githubusercontent.com/yyfxz/fxz/main/yyfx.json"
+    },
+    {
+      "name": "0863 插件 · Basic-yao_王二小放牛娃 · 97站",
+      "url": "https://raw.githubusercontent.com/Basic-yao/TVBox/main/yao.json"
+    },
+    {
+      "name": "0864 插件 · chanriver_zlw-self · 97站",
+      "url": "https://raw.githubusercontent.com/chanriver/mytvbox-source/main/zlw-self.json"
+    },
+    {
+      "name": "0865 插件 · hhz522 · api · 97站",
+      "url": "https://raw.githubusercontent.com/hhz522/tvbox-two/main/%E5%A4%A9%E5%BE%AE/api.json"
+    },
+    {
+      "name": "0866 插件 · kimwang1978 · api · 97站",
+      "url": "https://raw.githubusercontent.com/kimwang1978/tvbox/main/%E5%A4%A9%E5%BE%AE/api.json"
+    },
+    {
+      "name": "0867 插件 · xyzkuro · XC · 97站",
+      "url": "https://raw.githubusercontent.com/xyzkuro/tvbox/main/XC.json"
+    },
+    {
+      "name": "0868 插件 · yakongxing · 0825 · 97站",
+      "url": "https://raw.githubusercontent.com/yakongxing/tvbox-json/master/0825.json"
+    },
+    {
+      "name": "0869 插件 · yupi1983 · jsm · 97站",
+      "url": "https://raw.githubusercontent.com/yupi1983/yg/main/jsm.json"
+    },
+    {
+      "name": "0870 插件 · 公开来源 · 97站",
+      "url": "https://raw.githubusercontent.com/1090724063/my-tvbox/main/tvbox-main.json"
+    },
+    {
+      "name": "0871 插件 · 天微 · 97站",
+      "url": "https://raw.githubusercontent.com/wy281704862/tvbox/main/%E5%A4%A9%E5%BE%AE.txt"
+    },
+    {
+      "name": "0872 插件 · 天微 · 97站",
+      "url": "https://play.iptv365.org/%E5%A4%A9%E5%BE%AE/api.json"
+    },
+    {
+      "name": "0873 插件 · Basic-yao_王二小放牛娃 · 96站",
+      "url": "https://raw.githubusercontent.com/Basic-yao/TVBox/main/yao.txt"
+    },
+    {
+      "name": "0874 插件 · asxs123_网盘线路 · 96站",
+      "url": "https://raw.githubusercontent.com/asxs123/mytvboxlist/main/tvboxlist/%E7%BD%91%E7%9B%98%E7%BA%BF%E8%B7%AF.json"
+    },
+    {
+      "name": "0875 插件 · muzi08168 · jsm · 96站",
+      "url": "https://raw.githubusercontent.com/muzi08168/ygTvbox/main/jsm.json"
+    },
+    {
+      "name": "0876 插件 · muzi08168 · jsm · 96站",
+      "url": "https://raw.githubusercontent.com/muzi08168/tfansTvbox/main/jsm.json"
+    },
+    {
+      "name": "0877 插件 · newtxin · 运输车 · 96站",
+      "url": "https://raw.githubusercontent.com/Newtxin/TVBoxSource/main/%E6%BA%90/%E8%BF%90%E8%BE%93%E8%BD%A6.json"
+    },
+    {
+      "name": "0878 插件 · 戏曲 · 96站",
+      "url": "https://raw.githubusercontent.com/apei583/ysc/main/xiqu.json"
+    },
+    {
+      "name": "0879 插件 · 线路4（运输车） · 96站",
+      "url": "https://raw.githubusercontent.com/felixiao/TVBoxSource/main/%E6%BA%90/%E8%BF%90%E8%BE%93%E8%BD%A6.json"
+    },
+    {
+      "name": "0880 插件 · 线路4（运输车） · 96站",
+      "url": "https://raw.githubusercontent.com/enjoyzone/TVBoxSource/main/%E6%BA%90/%E8%BF%90%E8%BE%93%E8%BD%A6.json"
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "urls": [
+    {
+      "name": "2001 插件 · chenshu953 · XC · 54站",
+      "url": "https://raw.githubusercontent.com/chenshu953/tvbox2/main/XC.json"
+    },
+    {
+      "name": "2002 插件 · daodao1982_fty · 54站",
+      "url": "https://raw.githubusercontent.com/daodao1982/tvbox/master/fty.json"
+    },
+    {
+      "name": "2003 插件 · duheyuan · 0826 · 54站",
+      "url": "https://jihulab.com/duheyuan/qisttvbox/-/raw/main/0826.json"
+    },
+    {
+      "name": "2004 插件 · dushan555_tvbox · 54站",
+      "url": "https://raw.githubusercontent.com/dushan555/PublicFile/main/20240607tvbox.txt"
+    },
+    {
+      "name": "2005 插件 · fswws · dom_9 · 54站",
+      "url": "https://raw.githubusercontent.com/fswws/tvbox-source/main/vod/dom_9.json"
+    },
+    {
+      "name": "2006 插件 · guxiangbin-南风 · 54站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E5%8D%97%E9%A3%8E.txt"
+    },
+    {
+      "name": "2007 插件 · guxiangbin-南风主力 · 54站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E5%8D%97%E9%A3%8E%E4%B8%BB%E5%8A%9B.txt"
+    },
+    {
+      "name": "2008 插件 · guxiangbin-南风萧萧 · 54站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E5%8D%97%E9%A3%8E%E8%90%A7%E8%90%A7.txt"
+    },
+    {
+      "name": "2009 插件 · guxiangbin-图图资源 · 54站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E5%9B%BE%E5%9B%BE%E8%B5%84%E6%BA%90.txt"
+    },
+    {
+      "name": "2010 插件 · guxiangbin-星河科技 · 54站",
+      "url": "https://raw.githubusercontent.com/guxiangbin/tvbox2/main/%E6%98%9F%E6%B2%B3%E7%A7%91%E6%8A%80.txt"
+    },
+    {
+      "name": "2011 插件 · harrywang0117 · 聚玩线路 · 54站",
+      "url": "https://raw.githubusercontent.com/Harrywang0117/IPTV/main/tvbox/%E8%81%9A%E7%8E%A9%E7%BA%BF%E8%B7%AF.json"
+    },
+    {
+      "name": "2012 插件 · heikuker · fan · 54站",
+      "url": "https://raw.githubusercontent.com/heikuker/tvbox18/main/fan.json"
+    },
+    {
+      "name": "2013 插件 · heydiudiu · api · 54站",
+      "url": "https://raw.githubusercontent.com/heydiudiu/tvbox/main/%E8%82%A5%E7%8C%AB/api.json"
+    },
+    {
+      "name": "2014 插件 · hotword-dx · 54站",
+      "url": "https://raw.githubusercontent.com/hotword/ziyong/main/dx.json"
+    },
+    {
+      "name": "2015 插件 · jiany0919_JK · 54站",
+      "url": "https://raw.githubusercontent.com/jiany0919/JK/main/JK.json"
+    },
+    {
+      "name": "2016 插件 · jingjing258 · 0826 · 54站",
+      "url": "https://jihulab.com/jingjing258/tvboxnew/-/raw/master/0826.json"
+    },
+    {
+      "name": "2017 插件 · jixiejishu_0826 · 54站",
+      "url": "https://raw.githubusercontent.com/jixiejishu/tvboxzb/master/0826.json"
+    },
+    {
+      "name": "2018 插件 · jovian-zhibai · xiaohezi · 54站",
+      "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/xiaohezi.json"
+    },
+    {
+      "name": "2019 插件 · kuoopllio · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/Kuoopllio/tvbox/master/0826.json"
+    },
+    {
+      "name": "2020 插件 · lewang0 · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/lewang0/tvbox/master/0826.json"
+    },
+    {
+      "name": "2021 插件 · lightconer · xiaohezi · 54站",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/xiaohezi.json"
+    },
+    {
+      "name": "2022 插件 · linjialiang · 0826 · 54站",
+      "url": "https://jihulab.com/linjialiang/tvbox/-/raw/master/0826.json"
+    },
+    {
+      "name": "2023 插件 · loosus · fan · 54站",
+      "url": "https://raw.githubusercontent.com/LOOSUS/tvbox18/main/fan.json"
+    },
+    {
+      "name": "2024 插件 · lxd-520_zy · 54站",
+      "url": "https://raw.githubusercontent.com/lxd-520/TvBox123/main/zy.txt"
+    },
+    {
+      "name": "2025 插件 · mick-mi · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/Mick-Mi/TvBox/master/0826.json"
+    },
+    {
+      "name": "2026 插件 · mingjieyemen · api · 54站",
+      "url": "https://raw.githubusercontent.com/mingjieyemen/tvbox123/main/%E9%A5%AD%E5%A4%AA%E7%A1%AC/api.json"
+    },
+    {
+      "name": "2027 插件 · mischief1 · xo · 54站",
+      "url": "https://raw.githubusercontent.com/mischief1/fan/main/xo.json"
+    },
+    {
+      "name": "2028 插件 · mr-yang007 · fan · 54站",
+      "url": "https://raw.githubusercontent.com/Mr-Yang007/tvbox18/main/fan.json"
+    },
+    {
+      "name": "2029 插件 · mumuerguotou · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/mumuerguotou/tvbox/master/0826.json"
+    },
+    {
+      "name": "2030 插件 · ne7359_0826 · 54站",
+      "url": "https://raw.githubusercontent.com/ne7359/tvurl/main/0826.json"
+    },
+    {
+      "name": "2031 插件 · oe77_小盒子 · 54站",
+      "url": "https://raw.githubusercontent.com/oe77/tvbox/main/%E5%B0%8F%E7%9B%92%E5%AD%90.txt"
+    },
+    {
+      "name": "2032 插件 · ok2917565_shou · 54站",
+      "url": "https://raw.githubusercontent.com/ok2917565/qczmlz/main/m3u/shou.json"
+    },
+    {
+      "name": "2033 插件 · qifushe · xo · 54站",
+      "url": "https://raw.githubusercontent.com/qifushe/tvbox2/main/xo.json"
+    },
+    {
+      "name": "2034 插件 · qist_0826 · 54站",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/master/0826.json"
+    },
+    {
+      "name": "2035 插件 · quicklyquicklybiubiubiu · · 54站",
+      "url": "https://raw.githubusercontent.com/QuicklyQuicklyBiuBiuBiu/tvbox18/main/fan.json"
+    },
+    {
+      "name": "2036 插件 · scottwj88 · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/scottwj88/tvbox-api/master/0826.json"
+    },
+    {
+      "name": "2037 插件 · sky6698 · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/sky6698/gao/master/0826.json"
+    },
+    {
+      "name": "2038 插件 · tlwj01 · xhztv · 54站",
+      "url": "https://raw.githubusercontent.com/tlwj01/tvbox-java-spider/main/config/xhztv.json"
+    },
+    {
+      "name": "2039 插件 · w0878512-glitch · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/w0878512-glitch/tvbox-config/main/0826.json"
+    },
+    {
+      "name": "2040 插件 · wang7663023 · fan · 54站",
+      "url": "https://jihulab.com/wang7663023/tvbox20/-/raw/main/fan.json"
+    },
+    {
+      "name": "2041 插件 · wj-ui · api · 54站",
+      "url": "https://raw.githubusercontent.com/wj-ui/my-TVBOX/main/tvboxqq/%E9%A6%99%E9%9B%85%E6%83%85/api.json"
+    },
+    {
+      "name": "2042 插件 · wliqi495-create · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/wliqi495-create/tvbox/master/0826.json"
+    },
+    {
+      "name": "2043 插件 · woniuxs-naiyou · 54站",
+      "url": "https://raw.githubusercontent.com/woniuxs/TVBOX/main/naiyou"
+    },
+    {
+      "name": "2044 插件 · writenbyhu · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/WritenByHu/tvbox/master/0826.json"
+    },
+    {
+      "name": "2045 插件 · xdelrend · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/XdelRend/tvbox/master/0826.json"
+    },
+    {
+      "name": "2046 插件 · xiaolei7172 · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/xiaolei7172/tvbox/master/0826.json"
+    },
+    {
+      "name": "2047 插件 · xiaowu601 · api · 54站",
+      "url": "https://raw.githubusercontent.com/xiaowu601/tvbox/main/%E5%8D%97%E9%A3%8E/api.json"
+    },
+    {
+      "name": "2048 插件 · xieyinli1996 · api · 54站",
+      "url": "https://raw.githubusercontent.com/xieyinli1996/mytvs-github/main/tvboxqq/%E9%A5%AD%E5%A4%AA%E7%A1%AC/api.json"
+    },
+    {
+      "name": "2049 插件 · yihaoaibot_yihao · 54站",
+      "url": "https://raw.githubusercontent.com/yihaoaibot/tvbox/main/yihao_final.json"
+    },
+    {
+      "name": "2050 插件 · yx-ct · fan · 54站",
+      "url": "https://raw.githubusercontent.com/YX-CT/tvbox18/main/fan.json"
+    },
+    {
+      "name": "2051 插件 · zhanhunzhan · fan · 54站",
+      "url": "https://raw.githubusercontent.com/zhanhunzhan/tvbox18/main/fan.json"
+    },
+    {
+      "name": "2052 插件 · zhao-yuqin · fan · 54站",
+      "url": "https://raw.githubusercontent.com/Zhao-yuqin/tvbox18/main/fan.json"
+    },
+    {
+      "name": "2053 插件 · zhonghenghui · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/zhonghenghui/tvbox-yuan/master/0826.json"
+    },
+    {
+      "name": "2054 插件 · zmivip · 0826 · 54站",
+      "url": "https://raw.githubusercontent.com/zmivip/Tvbox/master/0826.json"
+    },
+    {
+      "name": "2055 插件 · ⭐[精选主力] 3-饭太硬0826 · 54站",
+      "url": "https://qist.wyfc.qzz.io/0826.json"
+    },
+    {
+      "name": "2056 插件 · 公开来源 · 54站",
+      "url": "https://raw.githubusercontent.com/474706852/fan/main/a.json"
+    },
+    {
+      "name": "2057 插件 · 公开来源 · 54站",
+      "url": "https://raw.githubusercontent.com/474706852/tvbox18/main/fan.json"
+    },
+    {
+      "name": "2058 插件 · 公开来源 · 54站",
+      "url": "https://raw.githubusercontent.com/py63694430/gao/master/0826.json"
+    },
+    {
+      "name": "2059 插件 · 公开来源 · 54站",
+      "url": "https://raw.githubusercontent.com/lynn19840216/tvbox18/main/fan.json"
+    },
+    {
+      "name": "2060 插件 · 南风 · 54站",
+      "url": "https://raw.githubusercontent.com/lidonglongldl/TVBox/main/%E5%8D%97%E9%A3%8E/api.json"
+    },
+    {
+      "name": "2061 插件 · 南风 · 54站",
+      "url": "https://xiaowu601.github.io/tvbox/%E5%8D%97%E9%A3%8E/api.json"
+    },
+    {
+      "name": "2062 插件 · 小盒子 · 54站",
+      "url": "https://raw.githubusercontent.com/NavyL/tv-sub/main/output/xiaohezi.json"
+    },
+    {
+      "name": "2063 插件 · 小盒子 · 54站",
+      "url": "https://raw.githubusercontent.com/joelee7928/tvbox/main/%E5%B0%8F%E7%9B%92%E5%AD%90.txt"
+    },
+    {
+      "name": "2064 插件 · 小盒子单仓 · 54站",
+      "url": "https://raw.githubusercontent.com/kousei416/tvbox-ysc-config/main/output/xiaohezi.json"
+    },
+    {
+      "name": "2065 插件 · 小盒子单仓 · 54站",
+      "url": "https://raw.githubusercontent.com/58285474/tvbox/main/output/xiaohezi.json"
+    },
+    {
+      "name": "2066 插件 · 小盒子单仓 · 54站",
+      "url": "https://raw.githubusercontent.com/ReneT3/tvbox-ysc-config/main/output/xiaohezi.json"
+    },
+    {
+      "name": "2067 插件 · 小盒子单仓 · 54站",
+      "url": "https://raw.githubusercontent.com/junhong044/tvbox-ysc-config/main/output/xiaohezi.json"
+    },
+    {
+      "name": "2068 插件 · 小盒子单仓 · 54站",
+      "url": "https://raw.githubusercontent.com/Lpaipai/home-tv-subscription/main/public/vod/c057232ff562.json"
+    },
+    {
+      "name": "2069 插件 · 小盒子单仓 · 54站",
+      "url": "https://raw.githubusercontent.com/1333555777/workbuddy-ysc-config/main/output/xiaohezi.json"
+    },
+    {
+      "name": "2070 插件 · 小盒子单仓 · 54站",
+      "url": "https://raw.githubusercontent.com/freeformgrit/tvbox-config/main/output/xiaohezi.json"
+    },
+    {
+      "name": "2071 插件 · 小盒子单仓 · 54站",
+      "url": "https://raw.githubusercontent.com/Zhufei8889/yingshicang-config/main/output/xiaohezi.json"
+    },
+    {
+      "name": "2072 插件 · 小盒子单仓 · 54站",
+      "url": "https://raw.githubusercontent.com/wan7up/tvbox-source/main/output/xiaohezi.json"
+    },
+    {
+      "name": "2073 插件 · 小盒子（单仓） · 54站",
+      "url": "https://raw.githubusercontent.com/JianghaoPi/my-tvbox-sources/main/output/4k.json"
+    },
+    {
+      "name": "2074 插件 · 已知问题｜Qist 0826（JAR 校验不 · 54站",
+      "url": "https://lcy0330.github.io/tvbox-config/qist_0826.json"
+    },
+    {
+      "name": "2075 插件 · 盒子迷 · 54站",
+      "url": "https://raw.githubusercontent.com/bizhangjie/CatVodSpider/main/json/TVBOX%E7%9B%92%E5%AD%90.txt"
+    },
+    {
+      "name": "2076 插件 · 纽特帅_0404 · 54站",
+      "url": "https://raw.githubusercontent.com/Newtxin/tvbox/main/0404.json"
+    },
+    {
+      "name": "2077 插件 · 饭太硬 · 54站",
+      "url": "https://raw.githubusercontent.com/wokaotianshi123/tvtg/main/%E9%A5%AD%E5%A4%AA%E7%A1%AC/api.json"
+    },
+    {
+      "name": "2078 插件 · 香雅情 · 54站",
+      "url": "https://raw.githubusercontent.com/zhengqingxue/tvbox/main/%E9%A6%99%E9%9B%85%E6%83%85.txt"
+    },
+    {
+      "name": "2079 插件 · 🇺🇸聚玩盒子[1216更新]🇺🇸 · 54站",
+      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/main/DG/%E8%81%9A%E7%8E%A9%E7%9B%92%E5%AD%90/api.json"
+    },
+    {
+      "name": "2080 插件 · 🐌蜗牛备用①线路 · 54站",
+      "url": "https://tv.xn--11x555b.top/naiyou"
+    }
+  ]
+}

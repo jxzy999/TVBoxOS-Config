@@ -1,0 +1,169 @@
+{
+  "sites": [
+    {
+      "key": "cms_adb7c5d594e05b048ab9",
+      "name": "01 无尽影视",
+      "type": 1,
+      "api": "https://api.wujinapi.me/api.php/provide/vod/from/wjm3u8/at/json/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_60c971d264c845536ee9",
+      "name": "02 非凡影视",
+      "type": 1,
+      "api": "https://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/at/json/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_1a3bb95dbe1f9d4d5432",
+      "name": "03 索尼资源",
+      "type": 0,
+      "api": "https://suoniapi.com/api.php/provide/vod/from/snm3u8/at/xml/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_77c52257cae83ac0ea70",
+      "name": "04 快车影视",
+      "type": 1,
+      "api": "https://caiji.kuaichezy.org/api.php/provide/vod/from/kcm3u8/at/json/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_b639d97624c4ef9efe40",
+      "name": "05 奶香香资源(切片)",
+      "type": 0,
+      "api": "https://naixxzy.com/api.php/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_473b2da358aa28828521",
+      "name": "06 360点播",
+      "type": 1,
+      "api": "https://360zy.com/api.php/provide/vod?at=json",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_9221f6e743c7722f5666",
+      "name": "07 天涯",
+      "type": 1,
+      "api": "http://tyyszy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_f6bb88897cb7362d328e",
+      "name": "08 🎬非凡资源┃超清秒播",
+      "type": 1,
+      "api": "http://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/at/json/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_c7a8e304a4f1152945c4",
+      "name": "09 🟡最大┃三级",
+      "type": 1,
+      "api": "http://api.zuidapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_09824b9c03d5f4afd431",
+      "name": "10 闪电",
+      "type": 1,
+      "api": "http://sdzyapi.com/api.php/provide/vod/at/json",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_3ae91ba9eaa45c31525c",
+      "name": "11 🔞色猫",
+      "type": 1,
+      "api": "http://caiji.semaozy.net/inc/apijson_vod.php",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_93423eba5d0d5fbfaef8",
+      "name": "12 无尽资源网采集接口",
+      "type": 0,
+      "api": "https://api.wujinapi.me/api.php/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_fffd278b5cd00a59d197",
+      "name": "13 索尼|采集",
+      "type": 1,
+      "api": "https://suoniapi.com/api.php/provide/vod/at/json/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_1dece270681f089edd36",
+      "name": "14 非凡影视",
+      "type": 1,
+      "api": "http://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_51f2fafd44ddcd45948a",
+      "name": "15 ⚡ 快车秒播 [320ms]",
+      "type": 1,
+      "api": "http://caiji.kuaichezy.org/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_7b277aef6a0326c54bdf",
+      "name": "16 ♑闪电",
+      "type": 1,
+      "api": "https://sdzyapi.com/api.php/provide/vod/from/sdm3u8/",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_0de359679dc2f092c62c",
+      "name": "17 🦊非凡",
+      "type": 1,
+      "api": "http://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/at/m3u8/",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_4923d4db0bdbef591af5",
+      "name": "18 ♑快车",
+      "type": 1,
+      "api": "https://caiji.kuaichezy.org/api.php/provide/vod/from/kcm3u8/",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    }
+  ],
+  "lives": [],
+  "parses": [],
+  "flags": []
+}

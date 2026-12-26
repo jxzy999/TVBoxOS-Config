@@ -1,0 +1,187 @@
+{
+  "sites": [
+    {
+      "key": "cms_8e4d96cad666c695c591",
+      "name": "01 黄色仓库资源采集网采集接口",
+      "type": 0,
+      "api": "https://hsckzy.vip/api.php/provide/vod/at/xml",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_ccfb8204c56464a0e887",
+      "name": "02 越南影视",
+      "type": 0,
+      "api": "https://www.vnzyz.com/api.php/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_fd878272b733a70ef704",
+      "name": "03 红牛资源3",
+      "type": 0,
+      "api": "https://www.hongniuzy3.com/api.php/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_7043f7901407512f4d05",
+      "name": "04 魔法",
+      "type": 1,
+      "api": "http://madouse.la/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_24446e449adaadf2ced9",
+      "name": "05 影视资源站·直连",
+      "type": 1,
+      "api": "http://bf.xoxowin86cisyap.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_06cd42df1940c3dbc87f",
+      "name": "06 蝙蝠",
+      "type": 1,
+      "api": "http://api.11bat.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_226c3bb93cfb10e49e20",
+      "name": "07 天堂┃弹幕",
+      "type": 1,
+      "api": "http://dyttzy5.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_d3ce857e842eab319948",
+      "name": "08 💝分享迷你",
+      "type": 1,
+      "api": "http://qp.69mini.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_282724f8a0eb1c91b807",
+      "name": "09 辣椒资源2",
+      "type": 0,
+      "api": "http://www.lajiaozy18.com/api.php/provide/vod/at/xml",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "cms_8891acb0d2f2d816a079",
+      "name": "10 暴风秒播 [692ms]",
+      "type": 1,
+      "api": "http://bfzy1.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_2e65dfdec7a1df951156",
+      "name": "11 速播资源·com",
+      "type": 1,
+      "api": "http://subozy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_784cda804b6f26d7a4c1",
+      "name": "12 非凡资源",
+      "type": 0,
+      "api": "http://ffzy5.tv/api.php/provide/vod/from/ffm3u8/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_0d5e86a98715d0f04438",
+      "name": "13 🔞辣椒",
+      "type": 1,
+      "api": "http://lajiaozy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_bda9368d8063119f0603",
+      "name": "14 量子┃一伊影视",
+      "type": 1,
+      "api": "http://lzizy1.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_e31a8ce6541341f77a35",
+      "name": "15 电影天堂·tv镜像",
+      "type": 1,
+      "api": "http://dyttzy.tv/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_e7b2eb0910c83e1a2844",
+      "name": "16 电影天堂3·tv镜像",
+      "type": 1,
+      "api": "http://dyttzy3.tv/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_37e6cd694461e99ebd3e",
+      "name": "17 速播资源·com",
+      "type": 1,
+      "api": "http://www.subozy.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_64da32195f1abbccca54",
+      "name": "18 麻豆",
+      "type": 1,
+      "api": "http://chujia.cc/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_03d1aabab93b78edfd59",
+      "name": "19 量子┃秒播(本地)",
+      "type": 1,
+      "api": "http://23.224.101.30/api.php/provide/vod/from/lzm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_b59bd742cd811d10673d",
+      "name": "20 🔞乐播┃资源",
+      "type": 1,
+      "api": "http://lebozy5.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    }
+  ],
+  "lives": [],
+  "parses": [],
+  "flags": []
+}

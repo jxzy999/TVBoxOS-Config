@@ -1,0 +1,187 @@
+{
+  "sites": [
+    {
+      "key": "cms_9a52c91a90ed6c7bfa9f",
+      "name": "01 金鹰资源",
+      "type": 0,
+      "api": "https://jyzyapi.com/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_83d2c7cbd30a05600b36",
+      "name": "02 91麻豆",
+      "type": 0,
+      "api": "https://91md.me/api.php/provide/vod/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_b212fd0e640cd1e4e2c8",
+      "name": "03 🏆ikun",
+      "type": 0,
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/xml",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_dc469d4523431d37d1fb",
+      "name": "04 新浪云",
+      "type": 0,
+      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlyun/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_9ce73fba46697ebddcf0",
+      "name": "05 360资源",
+      "type": 1,
+      "api": "https://360zyzz.com/api.php/provide/vod/from/360m3u8/at/json/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_23be2c4499433bdbf8c6",
+      "name": "06 U酷影视",
+      "type": 1,
+      "api": "https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8/at/json/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_db091f364e008a8912b7",
+      "name": "07 🥇速播",
+      "type": 1,
+      "api": "https://subocj.com/api.php/provide/vod/from/subm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_64bd6dc0bbae6c482a22",
+      "name": "08 🦊火狐资源",
+      "type": 0,
+      "api": "https://hhzyapi.com/api.php/provide/vod/at/xml/from/hhm3u8",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_f7a5a26f94369863946f",
+      "name": "09 光速m3u8",
+      "type": 1,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/at/m3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_fc57f6520daeec5923e1",
+      "name": "10 测试2",
+      "type": 1,
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/m3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_3c4585d1110de90e5d52",
+      "name": "11 速播资源",
+      "type": 0,
+      "api": "https://subocaiji.com/api.php/provide/vod/from/subm3u8/at/xml",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_5bab98710802c25bee73",
+      "name": "12 如意资源",
+      "type": 0,
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/from/rym3u8/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_7d4e20716e1760c30763",
+      "name": "13 黄仓库",
+      "type": 0,
+      "api": "https://hsckzy888.com/api.php/provide/vod/from/hsckm3u8/at/xml",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_d642cb3dfce3f0ccac48",
+      "name": "14 辣椒",
+      "type": 1,
+      "api": "http://apilj.com/api.php/provide/vod/at/json/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_aef4d24f302ddfaef0ff",
+      "name": "15 金鹰",
+      "type": 1,
+      "api": "http://jinyingzy.com/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_f41bb3a934a8d71fc1a5",
+      "name": "16 成人24",
+      "type": 1,
+      "api": "http://shayuapi.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_f44a23f5993afddcaf22",
+      "name": "17 360资源",
+      "type": 1,
+      "api": "https://360zyzz.com/api.php/provide/vod?at=json",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_ee79c555d44c724504ca",
+      "name": "18 新浪资源",
+      "type": 0,
+      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8/at/xml/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_c4d27e95c72accd66cd1",
+      "name": "19 subozy",
+      "type": 1,
+      "api": "https://subocj.com/api.php/provide/vod/from/subm3u8/at/json",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "cms_2037fef8059550885e8a",
+      "name": "20 光速资源",
+      "type": 1,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod?at=json",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    }
+  ],
+  "lives": [],
+  "parses": [],
+  "flags": []
+}
