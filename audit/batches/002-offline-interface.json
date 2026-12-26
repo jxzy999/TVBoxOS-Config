@@ -1,0 +1,129 @@
+{
+  "batch": "002-offline-interface",
+  "entries": [
+    {
+      "adapter": "dex.offline",
+      "at": "2026-12-26T12:56:09.918000Z",
+      "attempts": [],
+      "hash": "a7c650ec2b7b4724c5d8accd7fe670d89f78df5f181ae5133ae621e1850c59b8",
+      "id": "L11-S025",
+      "mode": "Android 离线接口",
+      "planHash": "",
+      "reason": "离线接口返回单行详情但无选集，尚未出画",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "ms": 79933,
+          "status": "INTERFACE_ONLY"
+        },
+        "detail": {
+          "count": 1,
+          "status": "ROWS"
+        },
+        "entry": {
+          "status": "OK"
+        },
+        "episode": {
+          "status": "EMPTY"
+        },
+        "home": {
+          "count": 1,
+          "status": "ROWS"
+        },
+        "init": {
+          "status": "OK"
+        },
+        "recent": {
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 1,
+          "status": "ROWS"
+        }
+      }
+    },
+    {
+      "adapter": "dex.offline",
+      "at": "2026-12-26T12:56:09.920000Z",
+      "attempts": [],
+      "hash": "2a60c3746c65289101dbff2bd99eb6a3c3c0d2d7b3a70a5ef4ca3adef7346f9d",
+      "id": "L11-S026",
+      "mode": "Android 离线接口",
+      "planHash": "",
+      "reason": "离线接口返回单行详情但无选集，尚未出画",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "ms": 13449,
+          "status": "INTERFACE_ONLY"
+        },
+        "detail": {
+          "count": 1,
+          "status": "ROWS"
+        },
+        "entry": {
+          "status": "OK"
+        },
+        "episode": {
+          "status": "EMPTY"
+        },
+        "home": {
+          "count": 1,
+          "status": "ROWS"
+        },
+        "init": {
+          "status": "OK"
+        },
+        "recent": {
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 1,
+          "status": "ROWS"
+        }
+      }
+    },
+    {
+      "adapter": "dex.offline",
+      "at": "2026-12-26T12:56:09.922000Z",
+      "attempts": [],
+      "hash": "600f232128b8821840fb014be08423a38faf1b6bef880e51686c94323cc2e36b",
+      "id": "L11-S027",
+      "mode": "Android 离线接口",
+      "planHash": "",
+      "reason": "离线接口返回单行详情但无选集，尚未出画",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "ms": 13450,
+          "status": "INTERFACE_ONLY"
+        },
+        "detail": {
+          "count": 1,
+          "status": "ROWS"
+        },
+        "entry": {
+          "status": "OK"
+        },
+        "episode": {
+          "status": "EMPTY"
+        },
+        "home": {
+          "count": 1,
+          "status": "ROWS"
+        },
+        "init": {
+          "status": "OK"
+        },
+        "recent": {
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 1,
+          "status": "ROWS"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

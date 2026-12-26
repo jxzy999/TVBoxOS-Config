@@ -54,7 +54,7 @@ public class Check extends Activity {
 
     void record(JSONObject obj) throws Exception {
         try (OutputStream stream = openFileOutput("events", MODE_APPEND)) {
-            synchronized (obj) { stream.write((obj.toString()+"\n").getBytes("UTF-8")); }
+            synchronized (obj) { obj.put("atMs", System.currentTimeMillis()); stream.write((obj.toString()+"\n").getBytes("UTF-8")); }
         }
     }
 
@@ -150,18 +150,32 @@ public class Check extends Activity {
         try {
             JSONObject home=query(base,spider,result,"home","homeContent",new Class[]{boolean.class},true);
             JSONObject recent=query(base,spider,result,"recent","homeVideoContent",new Class[]{});
-            JSONObject search=query(base,spider,result,"search","searchContent",new Class[]{String.class,boolean.class},"自然",false);
+            JSONObject search=null;
+            if (!"0".equals(site.optString("searchable","1")) && !"false".equals(site.optString("searchable"))) {
+                search=query(base,spider,result,"search","searchContent",new Class[]{String.class,boolean.class},"自然",false);
+            } else field(result,"search","DISABLED");
             String category=first(home,"class","type_id");
             JSONObject page=null;
             if (!category.isEmpty()) {
                 page=query(base,spider,result,"category","categoryContent",
                         new Class[]{String.class,String.class,boolean.class,HashMap.class},category,"1",false,new HashMap<String,String>());
             }
-            for (JSONObject source:new JSONObject[]{home,recent,page,search}) {
+            for (JSONObject source:new JSONObject[]{page,search,recent,home}) {
                 String id=first(source,"list","vod_id");
                 if (id.isEmpty()) continue;
                 JSONObject detail=query(base,spider,result,"detail","detailContent",new Class[]{List.class},Collections.singletonList(id));
-                field(result,"hasEpisodes",!first(detail,"list","vod_play_url").isEmpty());
+                String playlist=first(detail,"list","vod_play_url");
+                field(result,"hasEpisodes",!playlist.isEmpty());
+                if(!playlist.isEmpty() && playlist.length()<=1024*1024) {
+                    String flag=first(detail,"list","vod_play_from").split("[$]{3}",2)[0];
+                    String part=playlist.split("[$]{3}|#",2)[0];
+                    String value=part.substring(part.indexOf('$')+1);
+                    if(!value.isEmpty() && value.length()<=4096) {
+                        // Never fetch the returned player URL. Only classify this sample.
+                        query(base,spider,result,"resolve","playerContent",
+                            new Class[]{String.class,String.class,List.class},flag,value,Collections.emptyList());
+                    }
+                }
                 break;
             }
         } finally {
@@ -180,9 +194,41 @@ public class Check extends Activity {
                             Class<?>[] types,Object... args) throws Exception {
         try {
             Object raw=base.getMethod(method,types).invoke(spider,args);
-            String status=data(raw);
+            String value=raw==null ? "" : raw.toString().trim();
+            if(value.length()>1024*1024) {
+                field(result,key,"TOO_LARGE");
+                return null;
+            }
+            String status=data(value);
+            if("resolve".equals(key) && !value.isEmpty() && !"INVALID".equals(status)) {
+                JSONObject obj=new JSONObject(value);
+                String url=obj.optString("url","").toLowerCase(Locale.ROOT);
+                if(url.isEmpty()) status="EMPTY";
+                else if(url.startsWith("proxy://") ||
+                        url.matches("https?://(?:localhost|127[.]0[.]0[.]1)(?::[0-9]+)?/proxy(?:[/?].*|$)"))
+                    status="LOCAL_PROXY";
+                else if(obj.optInt("parse",0)>0 || obj.optInt("jx",0)>0)status="NEEDS_PARSE";
+                else status="CANDIDATE";
+            }
             field(result,key,status);
-            if ("ROWS".equals(status)) return new JSONObject(raw.toString());
+            if ("ROWS".equals(status)) {
+                JSONObject doc=new JSONObject(value);
+                JSONArray groups=doc.optJSONArray("class"), list=doc.optJSONArray("list");
+                int ids=0, menus=0;
+                if(list!=null) for(int i=0;i<list.length();i++) {
+                    JSONObject row=list.optJSONObject(i);
+                    if(row!=null && !row.optString("vod_id","").isEmpty() &&
+                            !row.optString("vod_name","").isEmpty())ids++;
+                }
+                if(groups!=null) for(int i=0;i<groups.length();i++) {
+                    JSONObject row=groups.optJSONObject(i);
+                    if(row!=null && !row.optString("type_id","").isEmpty() &&
+                            !row.optString("type_name","").isEmpty())menus++;
+                }
+                field(result,key+"Count",ids);
+                field(result,key+"Groups",menus);
+                return doc;
+            }
         } catch (Throwable e) {
             field(result,key,reason(e));
         }
