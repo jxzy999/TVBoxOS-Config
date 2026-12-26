@@ -14,13 +14,18 @@ from discovery.drive import drive_class
 from .sandbox import isolated, reap_children
 
 STAGES = ("home", "recent", "search", "category", "detail", "resolve")
-STATUSES = {"OK", "EMPTY", "ROWS", "CATEGORIES_ONLY", "CANDIDATE", "DISABLED"}
+STATUSES = {"OK", "EMPTY", "ROWS", "CATEGORIES_ONLY", "CANDIDATE", "DISABLED", "TOO_LARGE"}
 ERRORS = set(
-    "GUEST_ERROR TIMEOUT UNSUPPORTED_NAME INVALID_GUEST_OUTPUT GUEST_EXIT NO_CONVERSION ClassNotFoundException NoClassDefFoundError NoSuchFieldError NoSuchMethodError ClassCastException OutOfMemoryError IllegalStateException NullPointerException ExceptionInInitializerError UnsupportedOperationException SecurityException JSONException IllegalAccessError IllegalArgumentException Exception IOException UnknownHostException VerifyError NoSuchMethodException UnsatisfiedLinkError FileNotFoundException StackOverflowError StringIndexOutOfBoundsException SocketException ArrayIndexOutOfBoundsException AbstractMethodError UnsupportedClassVersionError IncompatibleClassChangeError ReflectiveOperationException NumberFormatException ConnectException".split()
+    "GUEST_ERROR RuntimeException IllegalThreadStateException IndexOutOfBoundsException ArithmeticException FileNotFoundException NoSuchElementException UnsupportedEncodingException MalformedURLException TIMEOUT UNSUPPORTED_NAME INVALID_GUEST_OUTPUT GUEST_EXIT NO_CONVERSION ClassNotFoundException NoClassDefFoundError NoSuchFieldError NoSuchMethodError ClassCastException OutOfMemoryError IllegalStateException NullPointerException ExceptionInInitializerError UnsupportedOperationException SecurityException JSONException IllegalAccessError IllegalArgumentException Exception IOException UnknownHostException VerifyError NoSuchMethodException UnsatisfiedLinkError FileNotFoundException StackOverflowError StringIndexOutOfBoundsException SocketException ArrayIndexOutOfBoundsException AbstractMethodError UnsupportedClassVersionError IncompatibleClassChangeError ReflectiveOperationException NumberFormatException ConnectException".split()
 )
 PRIVATE = re.compile(
     r'cookie|token|password|credential|session|privatekey|bearer|authorization|(?:^|[?&"\s])(?:sign|key|auth|uid|pwd|secret)\s*[" ]*[:=]|://[^/\s]+@',
     re.I,
+)
+
+
+COMPONENTS = frozenset(
+    "SDK_DECLARATION_ONLY NATIVE_LINK BYTECODE OFFLINE DALVIK WEBVIEW ANDROID_API PROVIDER_CLASS HTML_API HTTP_API OTHER_DEPENDENCY UNRESOLVED".split()
 )
 
 
@@ -33,11 +38,21 @@ def clean(raw):
         return x if x in STATUSES | ERRORS else "GUEST_ERROR"
 
     result = {k: status(row[k]) for k in ("entry", "package", "init", "error") if k in row}
+    missing = row.get("missingApi")
+    if isinstance(missing, str) and re.fullmatch(
+        r"(?:android[.]|dalvik[.]system[.]|org[.]jsoup[.]|okhttp3[.])[A-Za-z0-9_.$]{1,112}", missing
+    ):
+        result["missingApi"] = missing
+    for key in ("component", "packageComponent"):
+        if row.get(key) in COMPONENTS:
+            result[key] = row[key]
     for k in STAGES:
         if k in row:
             value = row[k]
             result[k] = {"status": status(value["status"])}
-            for field in ("count", "groups", "ms", "proxy"):
+            if value.get("component") in COMPONENTS:
+                result[k]["component"] = value["component"]
+            for field in ("count", "groups", "ms", "proxy", "matched", "episodes", "browser", "direct"):
                 x = value.get(field)
                 if type(x) is int and 0 <= x <= 1000000:
                     result[k][field] = x
@@ -48,7 +63,7 @@ def clean(raw):
     return result
 
 
-def invoke(w, jdk, path, site, keyword):
+def invoke(w, jdk, path, site, keyword, *, sdk=None):
     api = site.get("api", "")
     if not re.fullmatch("csp_[A-Za-z0-9_]{1,100}", api):
         return {"error": "UNSUPPORTED_NAME"}
@@ -61,13 +76,19 @@ def invoke(w, jdk, path, site, keyword):
         keyword=keyword,
         key=str(site.get("key", ""))[:160],
         ext="" if omit else ext,
-        searchable=str(site.get("searchable", 1)) != "0",
+        searchable=site.get("searchable", 1) not in (False, 0, "0", "false"),
     )
     try:
+        mounts = [(w / "libs", "/libraries"), (w / "host", "/host"), (path, "/plugin.jar")]
+        cp = "/host:/libraries/*:/plugin.jar"
+        if sdk is not None:
+            # Android SDK declarations only, no ART process or system services.
+            mounts.append((sdk, "/sdk.jar"))
+            cp += ":/sdk.jar"
         rc, raw, _ = isolated(
             jdk,
-            [(w / "libs", "/libraries"), (w / "host", "/host"), (path, "/plugin.jar")],
-            ["-cp", "/host:/libraries/*:/plugin.jar", "Probe"],
+            mounts,
+            ["-cp", cp, "Probe"],
             json.dumps(payload, ensure_ascii=False).encode(),
             timeout=6,
         )
