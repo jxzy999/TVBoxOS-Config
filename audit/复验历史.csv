@@ -8736,3 +8736,13 @@ L09-S009,1c2dd578e54b1f12db77c29aca477d049e0d9cad8f7c9b97cc3f01ddb084a793,2026-1
 L09-S013,c8cb40fdd98cf75667c16d55f7ed865d5006d22e6f3348513327e5495f2a13c9,2026-12-26T13:24:32Z,Linux 隔离,入口中断 / GUEST_ERROR / 未执行 / 未执行 / 未执行,插件逐项检查,015-linux-dex
 L09-S014,388508bff7ab0644c09ee5189effc608060fbce1dd2ac96f4dddf0a793d18331,2026-12-26T13:24:33Z,Linux 隔离,到达首页 / EMPTY / JSONException / 未执行 / 未执行,插件逐项检查,015-linux-dex
 L09-S006,0a56ac7c58573ac313e224f17a3056f1a276ca3c101ab7495356d241009b2a02,2026-12-26T13:24:36Z,Linux 隔离,入口中断 / TIMEOUT / 未执行 / 未执行 / 未执行,插件逐项检查,015-linux-dex
+L09-S016,1e569b4aa35c2611f398983159bc0e7ba0d9248d683f5e532baf65841a9b3efc,2026-12-26T13:24:33Z,Linux 隔离,到达首页 / IllegalArgumentException / NullPointerException / 未执行 / 未执行,插件逐项检查,016-linux-dex
+L09-S017,da5db8858b6a8e53a116ba065e495a56563f9937e6ef51b5ad23aa81d07c4580,2026-12-26T13:24:33Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,016-linux-dex
+L09-S018,d89bf9e2016d6a179c5bc7b5d49de9f6f47c4d54069258a3cf51bc76b4a58b56,2026-12-26T13:24:33Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / GUEST_ERROR / 未执行 / 未执行,插件逐项检查,016-linux-dex
+L09-S015,f84f365526e4a4dd25f38db59bb634bf7c656b8c9ae1f4f443ab7d2ea8fe66bf,2026-12-26T13:24:34Z,Linux 隔离,到达首页 / EMPTY / EMPTY / 未执行 / 未执行,插件逐项检查,016-linux-dex
+L09-S019,23b9b8c60370185f0e361c2bbd52fd9de67766d59763ba3f72a39844203ff781,2026-12-26T13:24:34Z,Linux 隔离,到达首页 / EMPTY / EMPTY / 未执行 / 未执行,插件逐项检查,016-linux-dex
+L09-S020,0970dc4bf04a0fdac7c524e3845d285a94639bf0a075bec916ecbd25ef3e8349,2026-12-26T13:24:34Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,016-linux-dex
+L09-S021,e246efdf9fe953b8f148a1c52845486b38b02426e591a5cc39bdd0171303a079,2026-12-26T13:24:34Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,016-linux-dex
+L09-S022,5b26c0ed05760a2e52fe1cf7355451cbb73cde058ed8def0d16762ed14fdec12,2026-12-26T13:24:34Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,016-linux-dex
+L09-S023,ea8db32180e9dac43b208fb76f5eb29197c8e344d66f57a6e0fc0688615fd3c7,2026-12-26T13:24:35Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,016-linux-dex
+L09-S024,1ff66e739da00e817654608176c549300a47a61566f794634b90e5cae7f3778e,2026-12-26T13:24:37Z,Linux 隔离,到达首页 / EMPTY / EMPTY / 未执行 / 未执行,插件逐项检查,016-linux-dex
