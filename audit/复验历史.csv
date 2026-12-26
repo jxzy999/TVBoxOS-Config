@@ -9479,3 +9479,20 @@ L13-S102,ca7a10a5cdc486769be7070f3b13facd5f04cd84a39bd69f5e954591e84e7e13,2026-1
 L13-S103,201d63df7b298d0226d3a88a608cdbf9f6da164436fc0d6d527fe63be9b40e2e,2026-12-26T13:41:01Z,离线重放,缓存可读80条分类记录，搜索403，离线单独调用详情缺访问规则记录,适配/python.js,081-linux-scripts
 L13-S108,f24b8262f859cd5c5eda6f316ecd4f7d136b85e787a664673f1c04cd92feaba4,2026-12-26T13:41:02Z,离线重放,站点声明最小请求间隔超过客户端预算，保留分类定义,适配/python.js,081-linux-scripts
 L14-S092,ac64e5858a2c1061d8ada338bc89109a16b320c2c94b9c82d963e2378029cfe8,2026-12-26T13:41:02Z,Linux 联网,听书外置规则无法作为标准脚本解析，附加模块404,适配/python.js,081-linux-scripts
+L14-S021,8b4afdcccedf894b1a039c586cf38ef9048a94fe17b7932bc65a33149cfa96cd,2026-12-26T13:42:40Z,Linux 联网,GIT_BLOB_VERIFIED,适配/bili.public/请求1,082-public-menus
+L14-S094,c0034abcaa1a28c94efe32098d9ce05acabea8fc5d6071e89ad94f8f027570dc,2026-12-26T13:42:41Z,Linux 联网,GIT_BLOB_VERIFIED,适配/bili.public/请求1,082-public-menus
+L14-S095,9a8e234694185cf83db7681fe37854286cf4d796d8c2e68948b5dc26fb3e5dee,2026-12-26T13:42:41Z,Linux 联网,GIT_BLOB_VERIFIED,适配/bili.public/请求1,082-public-menus
+L14-S096,75ae21159a605b9e3af6c6873fcbb452d3e1a67ce281ec77175c545579c47403,2026-12-26T13:42:42Z,Linux 联网,GIT_BLOB_VERIFIED,适配/bili.public/请求1,082-public-menus
+L14-S097,434bd18fdc94c06ee905e34b9ac9549407f2b7ebb688c85df5938715d26db832,2026-12-26T13:42:42Z,Linux 联网,GIT_BLOB_VERIFIED,适配/bili.public/请求1,082-public-menus
+L14-S098,3af4b7dc431d09e7b53e431bf7dc122e509a00ee17fccf6fc3c957e90ac9a444,2026-12-26T13:42:43Z,Linux 联网,GIT_BLOB_VERIFIED,适配/bili.public/请求1,082-public-menus
+L14-S099,9f0477bcba544634f1a23f14007a57ffb867e72214ee2455e9bc9624511eac18,2026-12-26T13:42:46Z,Linux 联网,GIT_BLOB_VERIFIED,适配/bili.public/请求1,082-public-menus
+L14-S100,48b56ca968f992cae35fd1f52bd19ca0fc8a1e68e0f84b618db27a1ff06a99ea,2026-12-26T13:42:47Z,Linux 联网,GIT_BLOB_VERIFIED,适配/bili.public/请求1,082-public-menus
+L14-S021,8b4afdcccedf894b1a039c586cf38ef9048a94fe17b7932bc65a33149cfa96cd,2026-12-26T13:45:47Z,Linux 联网,按上游引用比对版本库，公开分类文件转换出44个栏目，复用站点访问限制记录，未取视频,适配/bili.public,082-public-menus
+L14-S093,27b544f10a74b9b8a17bee77b650afb54e8fe3a05bbd87970ff93c424cbc04ed,2026-12-26T13:45:47Z,离线重放,按上游引用比对版本库，公开分类文件转换出44个栏目，复用站点访问限制记录，未取视频,适配/bili.public,082-public-menus
+L14-S094,c0034abcaa1a28c94efe32098d9ce05acabea8fc5d6071e89ad94f8f027570dc,2026-12-26T13:45:47Z,Linux 联网,按上游引用比对版本库，公开分类文件转换出10个栏目，复用站点访问限制记录，未取视频,适配/bili.public,082-public-menus
+L14-S095,9a8e234694185cf83db7681fe37854286cf4d796d8c2e68948b5dc26fb3e5dee,2026-12-26T13:45:47Z,Linux 联网,按上游引用比对版本库，修复已核对的筛选对象缺口转换出27个栏目，复用站点访问限制记录，未取视频,适配/bili.public,082-public-menus
+L14-S096,75ae21159a605b9e3af6c6873fcbb452d3e1a67ce281ec77175c545579c47403,2026-12-26T13:45:47Z,Linux 联网,按上游引用比对版本库，公开分类文件转换出72个栏目，复用站点访问限制记录，未取视频,适配/bili.public,082-public-menus
+L14-S097,434bd18fdc94c06ee905e34b9ac9549407f2b7ebb688c85df5938715d26db832,2026-12-26T13:45:47Z,Linux 联网,按上游引用比对版本库，公开分类文件转换出16个栏目，复用站点访问限制记录，未取视频,适配/bili.public,082-public-menus
+L14-S098,3af4b7dc431d09e7b53e431bf7dc122e509a00ee17fccf6fc3c957e90ac9a444,2026-12-26T13:45:47Z,Linux 联网,按上游引用比对版本库，公开分类文件转换出20个栏目，缺少可核对的公开栏目请求，未取视频,适配/bili.public,082-public-menus
+L14-S099,9f0477bcba544634f1a23f14007a57ffb867e72214ee2455e9bc9624511eac18,2026-12-26T13:45:47Z,Linux 联网,按上游引用比对版本库，公开分类文件转换出16个栏目，缺少可核对的公开栏目请求，未取视频,适配/bili.public,082-public-menus
+L14-S100,48b56ca968f992cae35fd1f52bd19ca0fc8a1e68e0f84b618db27a1ff06a99ea,2026-12-26T13:45:47Z,Linux 联网,按上游引用比对版本库，公开分类文件转换出27个栏目，复用站点访问限制记录，未取视频,适配/bili.public,082-public-menus
