@@ -1,0 +1,923 @@
+{
+  "batch": "095-jvm-hosts",
+  "entries": [
+    {
+      "at": "2026-12-26T13:55:35Z",
+      "attempts": [],
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "5bc54ea00260c160aba24e28a67dc8c29fbafe19a49cc4ca5c634d1fe7e094dc",
+      "id": "L08-S012",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 253,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 2,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 28,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1081,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:34Z"
+    },
+    {
+      "at": "2026-12-26T13:55:36Z",
+      "attempts": [],
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "09a4065d471abc2094bda6d2e9258b8d0b9bc93a4c2de8360bfdef5fb2c07693",
+      "id": "L08-S013",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 222,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 3,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 8,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 850,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:35Z"
+    },
+    {
+      "at": "2026-12-26T13:55:36Z",
+      "attempts": [],
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "257be67b974a132209880f4a5d1c716f02ae0f3b2d380b51bcdc1dc580d300b0",
+      "id": "L08-S014",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 456,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 6,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 3,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1276,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:35Z"
+    },
+    {
+      "at": "2026-12-26T13:55:37Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 9,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "recent",
+          "via": "https"
+        },
+        {
+          "count": 9,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "recent",
+          "via": "dns"
+        },
+        {
+          "count": 2,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 2,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "search",
+          "via": "dns"
+        },
+        {
+          "count": 22,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "category",
+          "via": "https"
+        },
+        {
+          "count": 22,
+          "hostHash": "3f7cd8ba7f36eb19b226af933e4c20d054d1a59c63acdf8dfde7d1a18008634c",
+          "stage": "category",
+          "via": "dns"
+        }
+      ],
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "662a2b545bc5ea9a1a097dd53991ee9c6ee96f0a2a85ce441c0b6551d03a8d27",
+      "id": "L08-S015",
+      "jvm": {
+        "category": {
+          "count": 0,
+          "groups": 0,
+          "ms": 32,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 5,
+          "ms": 683,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 29,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 16,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1868,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:35Z"
+    },
+    {
+      "at": "2026-12-26T13:55:37Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "7db7bd67728ad1f98f23b105359a6f24de6b4464aa1349257d38773e9cdad395",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "7db7bd67728ad1f98f23b105359a6f24de6b4464aa1349257d38773e9cdad395",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 3,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 3,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "7db7bd67728ad1f98f23b105359a6f24de6b4464aa1349257d38773e9cdad395",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "7db7bd67728ad1f98f23b105359a6f24de6b4464aa1349257d38773e9cdad395",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "6ff1507eedb9a80607fa182c4cd5ce062e74e22ff42e49f6da58f9547cf8b41c",
+      "id": "L08-S016",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 591,
+          "status": "JSONException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 2,
+          "status": "JSONException"
+        }
+      },
+      "ms": 1439,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:35Z"
+    },
+    {
+      "at": "2026-12-26T13:55:41Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "dns"
+        }
+      ],
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "19fbc42e419940b119c98f984b122ab55c7c55ea8c45d11d130c63e2a2bf487e",
+      "id": "L08-S017",
+      "jvm": {
+        "category": {
+          "count": 0,
+          "groups": 0,
+          "ms": 25,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 12,
+          "ms": 261,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 6,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 3524,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 5111,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:36Z"
+    },
+    {
+      "at": "2026-12-26T13:55:37Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "24ba66c941fbd168f3d6a6e5967eb492ffcfebeb835ba81e574bf713b5447aeb",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "24ba66c941fbd168f3d6a6e5967eb492ffcfebeb835ba81e574bf713b5447aeb",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "24ba66c941fbd168f3d6a6e5967eb492ffcfebeb835ba81e574bf713b5447aeb",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "24ba66c941fbd168f3d6a6e5967eb492ffcfebeb835ba81e574bf713b5447aeb",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "9b74cf6d1a452d8be748a85830cecac3c125e328e6d612ed5529df98bb379404",
+      "id": "L08-S018",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 403,
+          "status": "JSONException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 11,
+          "status": "JSONException"
+        }
+      },
+      "ms": 1149,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:36Z"
+    },
+    {
+      "at": "2026-12-26T13:55:38Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "init",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "init",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "dca358a1b6721fd80d4e12144c68b7a0de495c28b151e8e08a7d164293f6873a",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "5a83a5067e025ad24091a0b59e6bb58e95c5e78042b09e903ab426fb58bd0c83",
+      "id": "L08-S019",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 230,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 9,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1356,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:37Z"
+    },
+    {
+      "at": "2026-12-26T13:55:40Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "4abb55f6cdfc22df7eb1059bebb631b9afb33875ff5d2a5dfc83bc4cb98ca70e",
+          "stage": "init",
+          "via": "http"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "4abb55f6cdfc22df7eb1059bebb631b9afb33875ff5d2a5dfc83bc4cb98ca70e",
+          "stage": "init",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "118363176d6d00dab38fcfd64901caeedb86e6215bf3eff30aecfab3cdc51574",
+          "stage": "init",
+          "via": "http"
+        },
+        {
+          "count": 1,
+          "hostHash": "118363176d6d00dab38fcfd64901caeedb86e6215bf3eff30aecfab3cdc51574",
+          "stage": "init",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "951b0137155cea58290ea927e014d61e92ce36f2163d47ea7afc38b9dfd15049",
+          "stage": "init",
+          "via": "http"
+        },
+        {
+          "count": 1,
+          "hostHash": "951b0137155cea58290ea927e014d61e92ce36f2163d47ea7afc38b9dfd15049",
+          "stage": "init",
+          "via": "dns"
+        },
+        {
+          "count": 4,
+          "hostHash": "3787c86467d8dd1340f9fa4da9b1d8ef16e540f641cef0398917c22cded41e58",
+          "stage": "home",
+          "via": "http"
+        },
+        {
+          "count": 4,
+          "hostHash": "3787c86467d8dd1340f9fa4da9b1d8ef16e540f641cef0398917c22cded41e58",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "3787c86467d8dd1340f9fa4da9b1d8ef16e540f641cef0398917c22cded41e58",
+          "stage": "search",
+          "via": "http"
+        },
+        {
+          "count": 1,
+          "hostHash": "3787c86467d8dd1340f9fa4da9b1d8ef16e540f641cef0398917c22cded41e58",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "1a6be71a683b005d4a26613b3038d4618bda6b3cb24563ba7c148d814c617c6f",
+      "id": "L08-S020",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 1973,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 2,
+          "status": "JSONException"
+        }
+      },
+      "ms": 2969,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:37Z"
+    },
+    {
+      "at": "2026-12-26T13:55:38Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 2,
+          "hostHash": "2676dec2e4dfc07d65512c33b7eac7b9d56bbf1ba571238f27e4b53778b8a6a7",
+          "stage": "init",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "fead0b7b0d87cd4000e3f13e58b3e81b5b293e2d05fa13a8dfebf6c2a6aa42ab",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "bc15678815a7c7f92730ade9025fa6c1bcda4edb99dc80f5704189a30e093a52",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "ce00f363347432c9fd3c485846186ad33822f709a8d8143e44e997b67ff1f93d",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 2,
+          "hostHash": "2676dec2e4dfc07d65512c33b7eac7b9d56bbf1ba571238f27e4b53778b8a6a7",
+          "stage": "init",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "0ad4abd51e9794a38da983ebd094773aac88fbeacfaba81787f02aa1b4667379",
+          "stage": "init",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "0ad4abd51e9794a38da983ebd094773aac88fbeacfaba81787f02aa1b4667379",
+          "stage": "init",
+          "via": "dns"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "https"
+        },
+        {
+          "count": 4,
+          "hostHash": "6019cf12fbf6d0cded09d04b11e18f884be5d7baf7ef33d256be2335955b135c",
+          "stage": "background",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "2676dec2e4dfc07d65512c33b7eac7b9d56bbf1ba571238f27e4b53778b8a6a7",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "2676dec2e4dfc07d65512c33b7eac7b9d56bbf1ba571238f27e4b53778b8a6a7",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "2676dec2e4dfc07d65512c33b7eac7b9d56bbf1ba571238f27e4b53778b8a6a7",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "2676dec2e4dfc07d65512c33b7eac7b9d56bbf1ba571238f27e4b53778b8a6a7",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "f06d9ecd17f2846622fe14e71f4a76e816fd41d6ba909e68471450791e186c09",
+      "id": "L08-S021",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 1,
+          "status": "JSONException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 3,
+          "status": "JSONException"
+        }
+      },
+      "ms": 941,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:37Z"
+    }
+  ],
+  "version": 1
+}
