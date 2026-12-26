@@ -152,3 +152,36 @@ class FlowTests(unittest.TestCase):
             pub.assert_not_called()
         with (self.root / "missing/核验表.csv").open(encoding="utf-8-sig") as file:
             self.assertEqual(len(list(csv.DictReader(file))), 3)
+
+    def test_targeted_one_id_keeps_unseen_decisions_and_never_publishes(self):
+        from . import history
+        ledger = self.root / "ledger"
+        a = sources.Source("L05-S100", "sites", self.site, "a"*64)
+        b = sources.Source("L05-S101", "sites", self.site, "b"*64)
+        third = sources.Source("L05-S102", "sites", self.site, "c"*64)
+        initial = [dict.fromkeys(history.DECISION, "") | dict(id=x.id, hash=x.digest,
+                   decision="待适配" if x is not third else "验收通过") for x in (a,b,third)]
+        history.update(ledger, [], initial)
+        row = success(self.rule)
+        row.update(hash=a.digest, id=a.id)
+        for k in ("wire", "android"):
+            row[k]["hash"] = a.digest
+        with patch.object(pipeline, "inputs", return_value=([a,b,third], [], {"sites":3})), \
+             patch.object(pipeline, "linux", return_value=row) as test, \
+             patch.object(promote, "promote_sites") as pub:
+            report = self.command("targeted", "--online", "--snapshot", str(self.root),
+                                  "--ledger", str(ledger), "--entry", a.id)
+            self.assertEqual(test.call_count, 1)
+            self.assertEqual(report["targeted"], 1)
+            self.assertEqual(report["freshLinuxAttempts"], [a.id])
+            self.assertEqual(report["freshAndroidPass"], [])  # historical sample, not a new replay
+            self.assertEqual(history._read(ledger / history.TABLE)[1][1:], initial[1:])
+            pub.assert_not_called()
+            before = (ledger / history.TABLE).read_bytes()
+            with self.assertRaisesRegex(ValueError, "尚未验收"):
+                self.command("old", "--online", "--snapshot", str(self.root), "--ledger", str(ledger), "--entry", third.id)
+            self.assertEqual((ledger / history.TABLE).read_bytes(), before)
+            with self.assertRaises(SystemExit):
+                self.command("unsafe", "--online", "--snapshot", str(self.root), "--ledger", str(ledger),
+                             "--entry", b.id, "--push")
+            pub.assert_not_called()

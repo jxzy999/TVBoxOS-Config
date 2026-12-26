@@ -136,3 +136,25 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(stats["added"], 5)
         self.assertEqual(history.import_history(self.folder, directory)["added"], 0)
         self.assertFalse((directory / history.TABLE).exists())
+
+    def test_partial_ten_rows_preserves_every_other_identity(self):
+        from . import pending
+        initial = [dict(DECISION, id=f"S{i:02d}", hash=f"{i:064x}",
+                        decision="待适配" if i < 11 else "验收通过") for i in range(12)]
+        history.update(self.folder, [], initial)
+        queued = [dict.fromkeys(pending.FIELDS, "") | dict(id=r["id"], hash=r["hash"], adapter="App")
+                  for r in initial[:11]]
+        history._write(self.folder / pending.QUEUE, pending.FIELDS, queued)
+        updated = [dict(r, decision="暂缓", reason="验证未通过", checkedAt="2026-12-26T00:00:00Z")
+                   for r in initial[:10]]
+        events = [dict(EVENT, id=r["id"], hash=r["hash"], batch="ten") for r in updated]
+        self.assertEqual(history.update(self.folder, events, updated, partial=True)["added"], 10)
+        self.assertEqual(self.read(self.table), updated + initial[10:])
+        self.assertEqual(self.read(self.folder / pending.QUEUE), queued[10:])
+        self.assertEqual(history.update(self.folder, events, updated, partial=True)["added"], 0)
+        before = {p.name: p.read_bytes() for p in self.folder.iterdir() if p.is_file()}
+        with self.assertRaisesRegex(ValueError, "指纹"):
+            history.update(self.folder, [], [dict(updated[0], hash="f"*64)], partial=True)
+        with self.assertRaisesRegex(ValueError, "批次外"):
+            history.update(self.folder, [dict(EVENT, id="outside", batch="outside")], updated, partial=True)
+        self.assertEqual({p.name: p.read_bytes() for p in self.folder.iterdir() if p.is_file()}, before)

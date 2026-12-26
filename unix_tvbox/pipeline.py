@@ -166,6 +166,20 @@ def process(a, client, state):
     sites, lines, kinds = inputs(a, client)
     if not sites:
         raise ValueError("No VOD sites in input")
+    if a.entry:
+        _, prior = history._read(a.ledger / history.TABLE)
+        by_id = {r["id"]: r for r in prior}
+        by_site = {s.id: s for s in sites}
+        if len(by_id) != len(prior) or len(by_site) != len(sites):
+            raise ValueError("重复条目编号")
+        for sid in a.entry:
+            old, item = by_id.get(sid), by_site.get(sid)
+            if not old or not item or old["hash"] != item.digest:
+                raise ValueError("定向复验的条目编号或指纹已变化")
+            if old["decision"] not in {"待适配", "暂缓"}:
+                raise ValueError("定向复验只接受尚未验收的条目")
+        wanted = set(a.entry)
+        sites = [s for s in sites if s.id in wanted]
     refs = {} if a.fixtures else reference()
     batch = timestamp()
     events = []
@@ -350,7 +364,7 @@ def process(a, client, state):
     _write(a.out / "candidate.json", {"sites": compiled})
     _write(a.out / "pending.json", queue)
     _write(a.out / "observations.json", list(evidence.values()))
-    history.update(a.ledger or state, events, decisions)
+    history.update(a.ledger or state, events, decisions, partial=bool(a.entry))
     history.update(a.out, events, decisions)
     summary = dict(
         at=batch,
@@ -360,6 +374,10 @@ def process(a, client, state):
         decisions=Counter(d["decision"] for d in decisions),
         rules=len(plans),
         tests=counts,
+        targeted=len(a.entry),
+        freshLinuxAttempts=sorted({e["id"] for e in events if e["mode"] == "Linux 联网" and e["stage"] == "通用配置"}),
+        freshAndroidAttempts=sorted({e["id"] for e in events if e["mode"] == "Android 模拟器"}),
+        freshAndroidPass=sorted({e["id"] for e in events if e["mode"] == "Android 模拟器" and e["result"] == "PASS"}),
         ready=len(compiled),
         published=False,
     )
@@ -392,6 +410,7 @@ def cli(argv=None):
     mode.add_argument("--reuse-only", action="store_true", help="Build from completed observations only")
     mode.add_argument("--fixtures", type=Path)
     p.add_argument("--emulator", help="Dedicated offline Android 6 emulator serial")
+    p.add_argument("--entry", action="append", default=[], help="Exact unresolved snapshot ID, up to 10, preview only")
     p.add_argument("--push", action="store_true")
     p.add_argument(
         "--retire-confirmed",
@@ -401,6 +420,9 @@ def cli(argv=None):
     p.add_argument("--workers", type=int, default=8, choices=range(1, 17))
     p.add_argument("--media-host", action="append", default=[])
     a = p.parse_args(argv)
+    if a.entry and (not a.snapshot or not a.ledger or a.push or a.fixtures
+                    or len(a.entry) > 10 or len(set(a.entry)) != len(a.entry)):
+        p.error("A targeted batch requires --snapshot and --ledger, 1..10 unique IDs, no publication")
     if a.retire_confirmed and (not a.push or not a.online):
         p.error("Guarded removal needs --online --push")
     if a.fixtures and (a.push or a.ledger) or not a.online and (a.reviewed or a.emulator):

@@ -111,7 +111,7 @@ def _apply(old, current):
     return merged
 
 
-def _update(folder, events, decisions):
+def _update(folder, events, decisions, *, partial=False):
     history = folder / HISTORY
     fields, archived = _read(history)
     if fields and fields != list(EVENT):
@@ -139,6 +139,11 @@ def _update(folder, events, decisions):
         if names and names != list(DECISION):
             raise ValueError("独立核验表列不匹配")
         prior_table = {(r["id"], r["hash"]): r for r in old}
+        if partial:
+            if len(old) != len({r["id"] for r in old}) or not set(current) <= set(prior_table):
+                raise ValueError("定向复验的条目编号或指纹已变化")
+            if not {(r["id"], r["hash"]) for r in appended} <= set(current):
+                raise ValueError("定向复验含批次外的历史")
         current = {key: _apply(prior_table.get(key, {}), value) for key, value in current.items()}
         columns, resources = _read(resource_path)
         if columns:
@@ -156,11 +161,29 @@ def _update(folder, events, decisions):
                     updated += 1
             if updated:
                 columns.extend(v for v in COLUMNS.values() if v not in columns)
-        table = list(current.values())
+        table = (
+            [current.get((r["id"], r["hash"]), r) for r in old] if partial else list(current.values())
+        )
+        # Reconcile the pending index in the same locked operation. Preserve
+        # every unchanged row and its actual previous observation timestamp.
+        pending_path = folder / "待适配.csv"
+        pending_fields, pending_rows = _read(pending_path) if partial else ([], [])
+        new_pending = None
+        if pending_fields:
+            expected = {(r["id"], r["hash"]) for r in old if r["decision"] == "待适配"}
+            actual = {(r["id"], r["hash"]) for r in pending_rows}
+            if len(actual) != len(pending_rows) or actual != expected:
+                raise ValueError("定向复验前待适配表身份不一致")
+            wanted = {(r["id"], r["hash"]) for r in table if r["decision"] == "待适配"}
+            if not wanted <= actual:
+                raise ValueError("新增待适配项须重新生成索引")
+            new_pending = [r for r in pending_rows if (r["id"], r["hash"]) in wanted]
         if table != old:
             _write(path, DECISION, table)
         if updated:
             _write(resource_path, columns, resources)
+        if new_pending is not None and new_pending != pending_rows:
+            _write(pending_path, pending_fields, new_pending)
     if appended:
         appended.sort(key=lambda r: (_date(r["at"]), r["batch"], r["id"], r["stage"]))
         _write(history, EVENT, archived + appended)
@@ -172,14 +195,16 @@ def _update(folder, events, decisions):
     }
 
 
-def update(folder: Path, events: list[dict], decisions: list[dict]):
-    """Lock one Unix audit directory. Only records matching both ID and hash are updated."""
+def update(folder: Path, events: list[dict], decisions: list[dict], *, partial=False):
+    """Lock one audit directory. For a targeted batch preserve every unseen decision."""
+    if partial and not decisions:
+        raise ValueError("定向复验必须有相应决策")
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
-        return _update(folder, events, decisions)
+        return _update(folder, events, decisions, partial=partial)
     finally:
         os.close(fd)
 
