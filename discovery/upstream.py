@@ -6,6 +6,7 @@ import time
 from collections import deque
 from urllib.parse import unquote, urljoin, urlsplit
 
+from .drive import drive_class
 from .network import _CODE, _address
 
 
@@ -142,6 +143,8 @@ class _Policy:
                     parser["ext"] = {"flag": _strings(ext["flag"])}
             return parser
 
+        if drive_class(item):
+            raise ValueError("网盘授权类，单独归档")
         live = kind == "lives"
         if live:
             api = _text(item.get("api") or item.get("url"), 4096)

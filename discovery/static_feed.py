@@ -4,6 +4,7 @@ import json
 import re
 from urllib.parse import urlsplit
 
+from .drive import drive_class
 from .merge import merge_config
 from .public_urls import public_entry, public_label, public_url
 from .server import index, line_path, vod
@@ -25,7 +26,7 @@ def _clean_line(record):
                                       record["entry"], record["url"]]):
         return None
     doc = record["config"]
-    clean = {kind: [item for item in doc[kind] if public_entry(item)]
+    clean = {kind: [item for item in doc[kind] if public_entry(item) and not drive_class(item)]
              for kind in ("sites", "lives", "parses")}
     if not clean["sites"] and not clean["lives"]:
         return None

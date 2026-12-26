@@ -1,0 +1,28 @@
+{
+  "allThree": 34,
+  "attempts": 129,
+  "checked": 43,
+  "drive": 158,
+  "groups": {
+    "object": 948,
+    "typeApi": 548,
+    "typeApiExt": 822,
+    "typeApiExtDependency": 902
+  },
+  "limit": 100,
+  "ok": 106,
+  "reasons": {
+    "疑似网盘聚合（待复核）": 64,
+    "网盘入口或盘搜标识": 81,
+    "网盘服务地址": 2,
+    "配置含网盘依赖（含混合线路）": 11
+  },
+  "samples": 193,
+  "selected": {
+    "channels": 47,
+    "self": 2,
+    "vod": 4
+  },
+  "sites": 957,
+  "twice": 55
+}

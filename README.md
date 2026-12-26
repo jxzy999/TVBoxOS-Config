@@ -1,5 +1,7 @@
 # TVBoxOS-Config
 
+[Unix 并行精筛与网盘分类](audit/Unix精筛.md)适用于日常筛选。用 `LIMIT=100 sh audit_tools/unix_run.sh --online "$HOME/x3-runs/$(date +%Y%m%d-%H%M%S)"` 在新目录生成候选表和预览。网盘授权类单独归档，不测速、不推荐、不合并。完整的历史隔离结果保留备查。
+
 自动发现视频，读取 [ouomj/my_tvbox](https://github.com/ouomj/my_tvbox) 公布的多仓入口，检查并合并点播站点、直播列表和解析器。支持 GitHub 静态订阅和局域网服务两种用法。
 
 ## 坚果 X3 多仓核验

@@ -8,6 +8,8 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
+from discovery.drive import drive_class
+
 COMPONENT = "org.x3.audit/com.github.tvbox.osc.api.Check"
 
 
@@ -36,6 +38,8 @@ def main():
     for line in (args.work / "probe/assets/items").read_text().splitlines():
         row = json.loads(line)
         if row["state"] == "DEX":
+            if drive_class(row["data"]):
+                raise ValueError("Re-stage the offline APK to skip drive entries before running batches")
             groups[row["dep"]].append(row["id"])
     path = args.work / args.output
 

@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from discovery.drive import drive_class
 from discovery.git_publish import publish
 from discovery.job import ROOT, _check_remote
 from discovery.public_urls import public_entry, public_url
@@ -67,26 +68,30 @@ def verified_body(w, meta, stem, directory):
     return meta["sha256"]
 
 
-def candidates(w):
-    configs = {
-        r["id"]: r
-        for r in map(json.loads, (w / "events.jsonl").read_text().splitlines())
-        if r["phase"] == "config"
-    }
+def candidates(w, *, require_android=True):
+    configs = (
+        {
+            r["id"]: r
+            for r in map(json.loads, (w / "events.jsonl").read_text().splitlines())
+            if r["phase"] == "config"
+        }
+        if require_android
+        else {}
+    )
     lines = _document((w / "upstream/duo.json").read_bytes())["urls"]
     live = {r["id"]: r for r in read(w / "livecheck/results.json")}
     for sid, section, x, key, pkg in inventory(w):
-        a = configs[sid]
-        if a["hash"] != key:
+        if pkg or drive_class(x):
+            continue
+        a = configs.get(sid, {})
+        if require_android and a.get("hash") != key:
             raise ValueError("配置或依赖已变化 " + sid)
-        if a.get("config") != "OK" or a.get("error") or pkg:
+        if require_android and (a.get("config") != "OK" or a.get("error")):
             continue
         if section == "sites" and x.get("type") in (0, 1):
             api = x["api"]
-            if (
-                sha(api.encode()) != catalog_probe.APPROVED.get(sid)
-                or not a.get("homeRows")
-                or not a.get("detailRows")
+            if sha(api.encode()) != catalog_probe.APPROVED.get(sid) or (
+                require_android and (not a.get("homeRows") or not a.get("detailRows"))
             ):
                 continue
             m = read(w / "metadata" / (sid + ".json"))

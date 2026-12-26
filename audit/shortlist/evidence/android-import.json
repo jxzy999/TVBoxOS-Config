@@ -1,0 +1,25 @@
+{
+  "version": "1.1.4",
+  "android": 23,
+  "offline": true,
+  "transport": "adb_reverse",
+  "cacheMatchedAfterRelativeURLResolution": true,
+  "requests": [
+    {
+      "at": "2026-12-26T04:19:39+00:00",
+      "path": "/config.json",
+      "fullSha256": "b8c5fcbd09b7208216eab48dfefbe5396f3666512324c61374c57cabd53f57d0",
+      "first": 0,
+      "last": 1056,
+      "size": 1057
+    },
+    {
+      "at": "2026-12-26T04:19:59+00:00",
+      "path": "/selected.m3u",
+      "fullSha256": "18aad565ae8b47e2b0015668ec669f3a69cd5098e0a3a4d9b4c148a4c20d1e07",
+      "first": 0,
+      "last": 5560,
+      "size": 5561
+    }
+  ]
+}

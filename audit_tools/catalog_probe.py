@@ -21,6 +21,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree
 
+from discovery.drive import drive_class
 from discovery.network import _address, _request
 from discovery.public_urls import public_url
 from discovery.upstream import _document
@@ -202,7 +203,8 @@ def check(args, sid, site, name):
     base = args.out / sid
     url, kind = site.get("api"), site.get("type")
     approved = (
-        kind in (0, 1, 4)
+        not drive_class(site)
+        and kind in (0, 1, 4)
         and site.get("name") == name
         and public_url(url)
         and digest(url.encode()) == APPROVED[sid]

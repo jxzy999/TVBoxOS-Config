@@ -6,6 +6,7 @@ import sys
 import re
 from pathlib import Path
 
+from discovery.drive import drive_class
 from discovery.upstream import _document
 
 
@@ -33,7 +34,7 @@ def stage(w):
     assets.mkdir(parents=True, exist_ok=True)
     with (assets / "items").open("w") as out:
         for sid, section, item, key, pkg in inventory(w):
-            state = pkg.get("state", "")
+            state = "DRIVE_SKIPPED" if drive_class(item) else pkg.get("state", "")
             row = dict(id=sid, section=section, hash=key, data=item, state=state)
             if state in ("DEX", "SCRIPT"):
                 digest = pkg["digest"]

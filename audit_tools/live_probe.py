@@ -14,6 +14,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urljoin
 
+from discovery.drive import drive_class
 from discovery.network import _address, _request
 from discovery.public_urls import public_url
 from discovery.upstream import _document
@@ -103,7 +104,9 @@ def check(sid, item, base, args):
         publicUrls=0,
     )
     raw = item.get("url") if isinstance(item, dict) else None
-    if isinstance(item, dict) and item.get("api"):
+    if isinstance(item, dict) and drive_class(item):
+        row["status"] = "SKIPPED_DRIVE"
+    elif isinstance(item, dict) and item.get("api"):
         row["status"] = "PLUGIN_REQUIRED"
     elif isinstance(raw, str) and raw.startswith(("https://", "http://", "./lives/")):
         url = urljoin(base, raw)

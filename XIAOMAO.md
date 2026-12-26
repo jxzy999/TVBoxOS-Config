@@ -1,5 +1,7 @@
 # 给小毛的任务说明
 
+[Unix 并行精筛与网盘分类](audit/Unix精筛.md)适用于日常筛选。用 `LIMIT=100 sh audit_tools/unix_run.sh --online "$HOME/x3-runs/$(date +%Y%m%d-%H%M%S)"` 在新目录生成候选表和预览。网盘授权类单独归档，不测速、不推荐、不合并。完整的历史隔离结果保留备查。
+
 ## X3 任务
 
 每次触发执行一轮[多仓核验](audit/README.md)，使用 Python 3.11+ 和新的私有目录。先更新目录与证据，再用 `python3 -m audit_tools.release "$W"` 生成本地预览。汇报站点、清单、实播通过和待复核数量。缺少隔离模拟器、审核记录或当轮日志时，保留[当前公开订阅](https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/config.json)，列出未完成步骤。
