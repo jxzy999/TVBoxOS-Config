@@ -1,0 +1,1210 @@
+[
+  {
+    "apiHash": "1d627a77e697536d74d05731a32bf68f28cfe1c6bb863c4edce00767f7820324",
+    "at": "2026-12-26T15:31:06+00:00",
+    "events": [
+      {
+        "at": "2026-12-26T05:52:27Z",
+        "bodyHash": "04ddad3f2e363608fb19feb173feef934ba91c8af84ab8ec6fc31079f1b2358e",
+        "status": "OK",
+        "target": "2ee406018b2996ae6f0d5770ee50d036bc910ac221259698e971eb963fd5ac98"
+      },
+      {
+        "at": "2026-12-26T15:20:30Z",
+        "bodyHash": "9d854b7a6a8c56a2edef02c5df44260c70150219396cca79af2f60e19a0262f5",
+        "status": "OK",
+        "target": "5e78271a95e731c5f5a9b60a313411b414c10dc2ad2007bec226f4ea7475f056"
+      },
+      {
+        "at": "2026-12-26T15:20:35Z",
+        "bodyHash": "074cf91b493ffcf7f441dc0ce437676382df7f5dcd33eff5775cbfd543f9e0bf",
+        "status": "OK",
+        "target": "0549d60a5ed047af62be8dec037a7b8786992a6a7c720d8ce8fa6421ab0d72ee"
+      },
+      {
+        "at": "2026-12-26T15:21:27Z",
+        "status": "HTTP_444",
+        "target": "68885eb72eafd57bd99356704f151326fb37627f0a47b24fb279723e2c3a4db9"
+      },
+      {
+        "at": "2026-12-26T15:21:33Z",
+        "status": "HTTP_444",
+        "target": "06b8d1cae8fb4e753ba90d5371fc8dd076968cef460f448846f12ec0dfbdb3ce"
+      },
+      {
+        "at": "2026-12-26T15:29:39Z",
+        "bodyHash": "59bd8e583f6ca7e7f74889db72d3882dca0deaae2fc858cbbec906dc9d2018a5",
+        "status": "OK",
+        "target": "1c9d37289d03fc61175734bdb53a6924e0d553157cfe74a063a120badce0cbfe"
+      },
+      {
+        "at": "2026-12-26T15:29:44Z",
+        "bodyHash": "49c83f3b945c726ef84040ba7f4dd286c5ae2cb92c0c77469f859cf61c76f68c",
+        "status": "OK",
+        "target": "8f94b0273bd5b95b989754796920c4db87864d689b295e5405ae46eebb07e5f3"
+      },
+      {
+        "at": "2026-12-26T15:29:50Z",
+        "bodyHash": "b86573523a1d72469bf6120fe38fb9b40554ce8481a1819540606bc789df40ac",
+        "status": "OK",
+        "target": "6e473b9fc13d2f6912017af45a594d8ee7ec9387805bfd8097e033f83322c338"
+      },
+      {
+        "at": "2026-12-26T15:31:12Z",
+        "status": "HTTP_444",
+        "target": "3c415c7a4f1c0099c7b974061955a290a1f78bdd4598449dcbc27d61357ce440"
+      },
+      {
+        "at": "2026-12-26T15:31:12Z",
+        "status": "HTTP_444",
+        "target": "d332bce622e6b24e7230d42d328730e23518068f7057e33e7519b5cd20574553"
+      }
+    ],
+    "hash": "063bfffa07305d5aea93d72a9e631b618671315b7ede43148f3296bd2ad7acec",
+    "id": "L05-S053",
+    "proxy": "存在直连",
+    "queries": [
+      {
+        "keywordHash": "4f12408398369b19b2617b36f1eca59f1e4cb6faca15412c1d1ac8570a331890",
+        "search": {
+          "count": 20,
+          "matched": 20,
+          "status": "OK"
+        },
+        "titles": [
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "HTTP_444"
+                },
+                "mediaHash": "68885eb72eafd57bd99356704f151326fb37627f0a47b24fb279723e2c3a4db9",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 6,
+            "resolve": "OK"
+          },
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "HTTP_444"
+                },
+                "mediaHash": "06b8d1cae8fb4e753ba90d5371fc8dd076968cef460f448846f12ec0dfbdb3ce",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 6,
+            "resolve": "OK"
+          }
+        ]
+      },
+      {
+        "keywordHash": "eeef861b87676f3f2f6f17768e74a90dd58f1dab90449b1d8abe751f2fb55911",
+        "search": {
+          "count": 20,
+          "matched": 20,
+          "status": "OK"
+        },
+        "titles": [
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "HTTP_444"
+                },
+                "mediaHash": "3c415c7a4f1c0099c7b974061955a290a1f78bdd4598449dcbc27d61357ce440",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 14,
+            "resolve": "OK"
+          },
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "HTTP_444"
+                },
+                "mediaHash": "d332bce622e6b24e7230d42d328730e23518068f7057e33e7519b5cd20574553",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 6,
+            "resolve": "OK"
+          }
+        ]
+      }
+    ],
+    "status": "CHECKED",
+    "summary": {
+      "代理": "存在直连",
+      "去重清单": 4,
+      "命中查询": 2,
+      "多段解码": 0,
+      "多段解码且出画": 0,
+      "搜索状态": "OK / OK",
+      "明文清单": 0,
+      "最近请求UTC": "2026-12-26T15:31:12Z",
+      "查询次数": 2,
+      "清单结果": "HTTP_444×4",
+      "结论": "搜索有命中",
+      "解析直链": 4,
+      "详情匹配": 4,
+      "选中影片": 4
+    }
+  },
+  {
+    "apiHash": "471be5031f678b34b7eca52e53cd80b5665f497c33cde36427fef3413893a834",
+    "at": "2026-12-26T15:31:10+00:00",
+    "events": [
+      {
+        "at": "2026-12-26T05:52:35Z",
+        "bodyHash": "4780d6a7ab924099d703495fc302fd534a4e82ecb3831b1f60741d815483d0b3",
+        "status": "OK",
+        "target": "6f0b875a16517989e6dc8616af464bb64d16a38eceeca1f96339a6737535098e"
+      },
+      {
+        "at": "2026-12-26T05:52:37Z",
+        "bodyHash": "4c6ff24c793d5078a03a78d03dfead1e5b6ca5db651b62486e4c7e234e254ff7",
+        "status": "OK",
+        "target": "c613867cfda33ad6906db952789ace2640cd8f20b7b8917dc77f1fc3375b86c5"
+      },
+      {
+        "at": "2026-12-26T15:20:32Z",
+        "bodyHash": "973aba0d4673628335bebc3515d1875874e88505cd4cf31b8b83b2fed7d1fe9f",
+        "status": "OK",
+        "target": "c37a4edd26f671be78351ba40447f5318812c5dcb0f3f99f95981ed1e3cb0633"
+      },
+      {
+        "at": "2026-12-26T05:53:10Z",
+        "bodyHash": "6168ebd3774954ab21128e42f4d2ea8a2b5c9830abc0dae0ebf16aa2f24d4ea7",
+        "status": "OK",
+        "target": "6d65430c1286987e97e5469a10100d33ba5080bff1f811a976341f777bc7b3f5"
+      },
+      {
+        "at": "2026-12-26T05:53:12Z",
+        "bodyHash": "439cc52c344fd54f8589bcd203ce9897fdb7c38ca6d8aa61504c8c03abfb6f69",
+        "status": "OK",
+        "target": "3118c1f7761234cb9f488b2f090c007fdcb4e2ca8eb1ef8d1cb3e083a26214ad"
+      },
+      {
+        "at": "2026-12-26T15:21:34Z",
+        "status": "TIMEOUT",
+        "target": "eda4caf924b3a83b668b0eb8b36270212c037eb0bc463996ae26650c730a1a29"
+      },
+      {
+        "at": "2026-12-26T15:29:39Z",
+        "bodyHash": "2d96a76319b12ebf43b135919f786f65ffc1b649c7e84d8ad1ec7936f2ae4c42",
+        "status": "OK",
+        "target": "da027d5d03eab27d60658f93ea0f4938dc191c251eb8409aa8d7e80701a7f2c6"
+      },
+      {
+        "at": "2026-12-26T15:29:47Z",
+        "bodyHash": "a02c93df6d2fcb853f5ce643319728fd47ded3c965fd3798bd41f02ed831e130",
+        "status": "OK",
+        "target": "e9a2a69923daa1aba6128f9919490953ee62313652ca40e4dce7431ce31e445d"
+      },
+      {
+        "at": "2026-12-26T15:29:49Z",
+        "bodyHash": "1204b8e373446dcd1167615ab5c92f6dc3d8c7b0be804eee77495dba55504e88",
+        "status": "OK",
+        "target": "f849659002faccc2b3a15e21fecdaeab18d264bba60c330ac85dfe9c2bde6d4a"
+      },
+      {
+        "at": "2026-12-26T15:31:17Z",
+        "bodyHash": "3fdb05c25f535b50042ec8affb441fa274d4d346e5c70367e396d6ce98bbe9bc",
+        "status": "OK",
+        "target": "cf41d861ef897ee2e5042ea5c692db599bf55df8e4ed99674c2bfa9c288c3761"
+      },
+      {
+        "at": "2026-12-26T15:31:28Z",
+        "bodyHash": "ecf135f5c0b00c675f5627f68fc283a95c82766a00f83340e3d932ceed0d8a11",
+        "status": "OK",
+        "target": "d653fdeb96b88e10745d0fe603148c5f3a442279e4f6dfb0e27e4c6982f41a80"
+      },
+      {
+        "at": "2026-12-26T15:31:38Z",
+        "bodyHash": "efacf9ea553f70ceb1c9ae4ad117bcee160c943644cfe48b763a360de6268228",
+        "status": "OK",
+        "target": "76e2752fca4788eacbb9ec562548284781a2d6ff4322c117f27256a77843221c"
+      },
+      {
+        "at": "2026-12-26T15:31:46Z",
+        "bodyHash": "836283140ab5237eefe087a0c00a82cebb506c7e7deac2186bdafa4c6210d564",
+        "status": "OK",
+        "target": "2ae3ae5ee1a2d744e2d752cd5bd9c9739b352e75ae4b9b7953ed343c4bcd488a"
+      },
+      {
+        "at": "2026-12-26T15:37:25Z",
+        "bodyHash": "ed6bf2e8f0ca6da1e3b448b4143b6a3c8bf61cc9dcbbd377c8cdc3d1e13c7266",
+        "status": "OK",
+        "target": "eda4caf924b3a83b668b0eb8b36270212c037eb0bc463996ae26650c730a1a29"
+      },
+      {
+        "at": "2026-12-26T15:37:40Z",
+        "bodyHash": "876b0df21efa8a5d4728e9fe66cb1f31640201d95ec291883dfd979cf603c8bb",
+        "status": "OK",
+        "target": "5d1b5abb585816a042fb57ec260dcad9e841f74c500608b153d0d72b155fec41"
+      }
+    ],
+    "hash": "14f96717054398c87133c01781758718e626906313c9a5aaa0906786ce2fb5ab",
+    "id": "L13-S089",
+    "proxy": "存在直连",
+    "queries": [
+      {
+        "keywordHash": "4f12408398369b19b2617b36f1eca59f1e4cb6faca15412c1d1ac8570a331890",
+        "search": {
+          "count": 16,
+          "matched": 16,
+          "status": "OK"
+        },
+        "titles": [
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "ENCRYPTED"
+                },
+                "mediaHash": "6d65430c1286987e97e5469a10100d33ba5080bff1f811a976341f777bc7b3f5",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 3,
+            "resolve": "OK"
+          },
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "ENCRYPTED"
+                },
+                "mediaHash": "eda4caf924b3a83b668b0eb8b36270212c037eb0bc463996ae26650c730a1a29",
+                "moving": 0,
+                "points": [],
+                "previous": "TIMEOUT"
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 1,
+            "resolve": "OK"
+          }
+        ]
+      },
+      {
+        "keywordHash": "eeef861b87676f3f2f6f17768e74a90dd58f1dab90449b1d8abe751f2fb55911",
+        "search": {
+          "count": 20,
+          "matched": 20,
+          "status": "OK"
+        },
+        "titles": [
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "ENCRYPTED"
+                },
+                "mediaHash": "cf41d861ef897ee2e5042ea5c692db599bf55df8e4ed99674c2bfa9c288c3761",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 3,
+            "resolve": "OK"
+          },
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "ENCRYPTED"
+                },
+                "mediaHash": "76e2752fca4788eacbb9ec562548284781a2d6ff4322c117f27256a77843221c",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 1,
+            "resolve": "OK"
+          }
+        ]
+      }
+    ],
+    "status": "CHECKED",
+    "summary": {
+      "代理": "存在直连",
+      "去重清单": 4,
+      "命中查询": 2,
+      "多段解码": 0,
+      "多段解码且出画": 0,
+      "搜索状态": "OK / OK",
+      "明文清单": 0,
+      "最近请求UTC": "2026-12-26T15:37:40Z",
+      "查询次数": 2,
+      "清单结果": "ENCRYPTED×4",
+      "结论": "搜索有命中",
+      "解析直链": 4,
+      "详情匹配": 4,
+      "选中影片": 4
+    }
+  },
+  {
+    "apiHash": "4b444a59887fe542f5716f53ce9c8a6e98f59cdf7a93ba253f56725297f0abac",
+    "at": "2026-12-26T15:31:12+00:00",
+    "events": [
+      {
+        "at": "2026-12-26T05:52:33Z",
+        "bodyHash": "92ec5ffd757fa697c51c1f490a47917cfcd9f1d65edc59f82296732c0df07265",
+        "status": "OK",
+        "target": "f331eb3a9275bd54e2bec48571b35518c7a1218e7cef8f834ce1a9e577cffde2"
+      },
+      {
+        "at": "2026-12-26T15:20:24Z",
+        "bodyHash": "efd568dcd5f878698029dfdee216e460c237577638f7a1bd527e5dbf09c40cdf",
+        "status": "OK",
+        "target": "71ee829bfa8ad102a44322d6175b760fa5022994a54c744c6f35ed33140b6a99"
+      },
+      {
+        "at": "2026-12-26T15:20:25Z",
+        "bodyHash": "4d05f0a63da70d0c21a3aa333e02f0e800614fc288b18f272531ab7e110eda84",
+        "status": "OK",
+        "target": "14e1cb79d1ede41857c2e77c32043d2c9ab6a28ed24643f0def1ee89343e1d5e"
+      },
+      {
+        "at": "2026-12-26T15:21:22Z",
+        "status": "HTTP_403",
+        "target": "0e8bbe63621c2693d73ea11da123bb543b53127b0be6bcfac1a2ab7a89ef8fd7"
+      },
+      {
+        "at": "2026-12-26T15:21:22Z",
+        "status": "HTTP_403",
+        "target": "1f7c77a28c278fb8d6efbb3270760a60fb7e8dc7393fbd5c18b3acc5f2a16664"
+      },
+      {
+        "at": "2026-12-26T15:29:28Z",
+        "bodyHash": "fb1301e719b018e1064af01c04e2874a02f955a2bcdd7588ff166624dcfc6545",
+        "status": "OK",
+        "target": "bc29c51a578be0434ea9b3c4eae1364647d77519f1e1ce66407d99a274f17af7"
+      },
+      {
+        "at": "2026-12-26T15:29:34Z",
+        "bodyHash": "80c01a3193a66e24b10b1aa46efb072586fa67ade2cae389289b2f7ad4c0f381",
+        "status": "OK",
+        "target": "446e6473a07509fb6528553bf83003602ab1c62c02e0fbce5988781d8632e404"
+      },
+      {
+        "at": "2026-12-26T15:29:40Z",
+        "bodyHash": "cfe6e44fcd8bb8207753c6a635fab0cb6d5435ffccda941a08f104b2344f6b0c",
+        "status": "OK",
+        "target": "704a73ed24ef0f1cd84b1e6ce1a0db34e3a33337f8c928c259e0292140940365"
+      },
+      {
+        "at": "2026-12-26T15:30:58Z",
+        "status": "HTTP_403",
+        "target": "5e9f57592b0a95e761e406eac6e759bcb37e8441d2bc3ac3fb4172bd62e7e406"
+      },
+      {
+        "at": "2026-12-26T15:31:06Z",
+        "status": "HTTP_403",
+        "target": "be487e81b162d0aa613e747704cd2f5ddfab444a9c149a0b66d91ca8f51c7dfd"
+      }
+    ],
+    "hash": "e80b0fe144b9926ed717954565e61f6a35971e5184ea7ffcf467227d02653fce",
+    "id": "L13-S092",
+    "proxy": "存在直连",
+    "queries": [
+      {
+        "keywordHash": "4f12408398369b19b2617b36f1eca59f1e4cb6faca15412c1d1ac8570a331890",
+        "search": {
+          "count": 5,
+          "matched": 5,
+          "status": "OK"
+        },
+        "titles": [
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "HTTP_403"
+                },
+                "mediaHash": "0e8bbe63621c2693d73ea11da123bb543b53127b0be6bcfac1a2ab7a89ef8fd7",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 12,
+            "resolve": "OK"
+          },
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "HTTP_403"
+                },
+                "mediaHash": "1f7c77a28c278fb8d6efbb3270760a60fb7e8dc7393fbd5c18b3acc5f2a16664",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 12,
+            "resolve": "OK"
+          }
+        ]
+      },
+      {
+        "keywordHash": "eeef861b87676f3f2f6f17768e74a90dd58f1dab90449b1d8abe751f2fb55911",
+        "search": {
+          "count": 20,
+          "matched": 20,
+          "status": "OK"
+        },
+        "titles": [
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "HTTP_403"
+                },
+                "mediaHash": "5e9f57592b0a95e761e406eac6e759bcb37e8441d2bc3ac3fb4172bd62e7e406",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 8,
+            "resolve": "OK"
+          },
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "HTTP_403"
+                },
+                "mediaHash": "be487e81b162d0aa613e747704cd2f5ddfab444a9c149a0b66d91ca8f51c7dfd",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 12,
+            "resolve": "OK"
+          }
+        ]
+      }
+    ],
+    "status": "CHECKED",
+    "summary": {
+      "代理": "存在直连",
+      "去重清单": 4,
+      "命中查询": 2,
+      "多段解码": 0,
+      "多段解码且出画": 0,
+      "搜索状态": "OK / OK",
+      "明文清单": 0,
+      "最近请求UTC": "2026-12-26T15:31:06Z",
+      "查询次数": 2,
+      "清单结果": "HTTP_403×4",
+      "结论": "搜索有命中",
+      "解析直链": 4,
+      "详情匹配": 4,
+      "选中影片": 4
+    }
+  },
+  {
+    "apiHash": "b301db37a2f747106f19aa0f29c987990c03616d3b448bc5843c997987207d6e",
+    "at": "2026-12-26T15:31:12+00:00",
+    "catalogReplay": {
+      "at": "2026-12-26T15:27:00+00:00",
+      "stages": {
+        "category": "OK",
+        "detail": "OK",
+        "home": "OK",
+        "resolve": "OK",
+        "search": "OK"
+      }
+    },
+    "events": [
+      {
+        "at": "2026-12-26T15:26:52Z",
+        "bodyHash": "4f62fe3d08a23944d7c422c3ffbf11851739b0fdceafafb7c39933dadfeb4755",
+        "status": "OK",
+        "target": "09b50eac134235c33afd863e52521aed6f5086944165a942f2fe92e2562cd919"
+      },
+      {
+        "at": "2026-12-26T15:29:02Z",
+        "bodyHash": "acf238d1404f1d7daddec994268544a44005405a5458acd1214d1fc0ddcbde1a",
+        "status": "OK",
+        "target": "c98c2d221bcee4e28e544c5a358c5e44ebe55643307114a977b6623346b96a19"
+      },
+      {
+        "at": "2026-12-26T15:29:09Z",
+        "bodyHash": "b6b3ae4d79d2a9295b4ecdb9b511e290e9db4661e4f2768a8d02bf538e862897",
+        "status": "OK",
+        "target": "9ce6acc3c6fa6d94294603e5d06375f2ac587d92a5a2a07121f7f750b6ad034a"
+      },
+      {
+        "at": "2026-12-26T15:31:19Z",
+        "bodyHash": "8dcb4487f749170253b047ccb7bccf0c27840bbec81dc084d77687efcdd9b105",
+        "status": "OK",
+        "target": "857824df51d5c901486f7d9036865b3992a47cb0c1f9c638b4d87188d2e65619"
+      },
+      {
+        "at": "2026-12-26T15:31:27Z",
+        "bodyHash": "d7e66138a6c161789361e96d2e17853a7ee4892dee3424213fa839a51cc2cefa",
+        "status": "OK",
+        "target": "ad1d5ac8b74198f2d1f600b677bd384281be946380c14b7374514cb85b888c54"
+      },
+      {
+        "at": "2026-12-26T15:31:29Z",
+        "bodyHash": "4bb70ce194a1a63091c88251f06a2568ba4a28a07fd1335ca3c178f1fa47e124",
+        "status": "OK",
+        "target": "c3ab5080d084928a5b0d89a6577a3dae2951aab339cfd6ba0a1ae5738d01fc74"
+      },
+      {
+        "at": "2026-12-26T15:31:37Z",
+        "bodyHash": "9d02d5ebda2d52c14e59b8c46ae660c364f63c4c826facecc2a192c18db203f7",
+        "status": "OK",
+        "target": "cdd6b8eaa12a485f30fb678c6d656e9e4778baa6aaa99c2d2627d4633049cb2c"
+      },
+      {
+        "at": "2026-12-26T15:31:45Z",
+        "bodyHash": "ba74da1ff80cea0c5bc265fe8540b0dac0b541a72e1e2f65a9c8c759c2404fc7",
+        "status": "OK",
+        "target": "050338e75c4744f2b22fbde020f4afeb044f80bb9f223c3512dc0b66f4a7c666"
+      },
+      {
+        "at": "2026-12-26T15:31:53Z",
+        "bodyHash": "8dcb4487f749170253b047ccb7bccf0c27840bbec81dc084d77687efcdd9b105",
+        "status": "OK",
+        "target": "2f51b1d268d62104b361c6b11b5e79ba3655534bb8bc72dbee17605a0a1436df"
+      },
+      {
+        "at": "2026-12-26T15:32:01Z",
+        "bodyHash": "22f4ae7df4ee2f7ce9a19d44d63d2fcd63682b8baffa9712e7e26a45756380b6",
+        "status": "OK",
+        "target": "732c070cad5aa703f725edaad256e49e72c89ac6e70efdd94e583b7a1ec08b2f"
+      },
+      {
+        "at": "2026-12-26T15:32:08Z",
+        "bodyHash": "e39e762f4ad0b9288a21803e68c32d18202df14824d4e8b4da6d50eb4418a7b2",
+        "status": "OK",
+        "target": "26a5e77419bed92327003a8fb512fa11a82af056b4786851cd1b7bc856f7fb71"
+      },
+      {
+        "at": "2026-12-26T15:32:16Z",
+        "bodyHash": "f583b4537008d7c48a0c9e6d04fd71de35693662ece38f81234dc6704428e441",
+        "status": "OK",
+        "target": "410d3968a3e19ddc975a04ceb583883eaa84335ab01ce698926f9cc7d7680424"
+      },
+      {
+        "at": "2026-12-26T15:32:24Z",
+        "bodyHash": "37d6a8c316d314cf72ff3007cb8f11c8939e3368529a47a913dce3e6e87125b7",
+        "status": "OK",
+        "target": "e55d9b9867aa83491f50f4ba7be26f35d417df6407ed7d4236485f2dd8c8481c"
+      },
+      {
+        "at": "2026-12-26T15:29:48Z",
+        "bodyHash": "288223428a296faba8892301821be2a5e6bb78e0e5335cb8e7a9f47335467c60",
+        "status": "OK",
+        "target": "500189741a9dfe41b658b9560208357862d26a1402c8f197fceb2735b31e5a51"
+      },
+      {
+        "at": "2026-12-26T15:29:55Z",
+        "bodyHash": "adad994652981c40ae087268c7ae2cb05e948c8c267dbd027a3205b6cb39fda9",
+        "status": "OK",
+        "target": "7fa93d4009a7dfb8ac5e7d941ea391cdcccab38e206a478844c220d389b1f9cb"
+      },
+      {
+        "at": "2026-12-26T15:30:03Z",
+        "bodyHash": "3b73109bdbb1341f60415492bc7a898e3c538e8d5b43fb72efa149b3c4d4769c",
+        "status": "OK",
+        "target": "bae26e5748a3ca71a03b1686a34b46245b7b77da2d6a2a3179b4840f50c18c33"
+      },
+      {
+        "at": "2026-12-26T15:32:33Z",
+        "status": "HTTP_403",
+        "target": "ee505f11916ed175f0c08644bc6e475c930e343caf8b6314320f594511d55d46"
+      },
+      {
+        "at": "2026-12-26T15:32:40Z",
+        "bodyHash": "8dcb4487f749170253b047ccb7bccf0c27840bbec81dc084d77687efcdd9b105",
+        "status": "OK",
+        "target": "9274f456a2bc0ba454782f9b4e0ad6d5363ec0d245421114acea08e8902f5459"
+      },
+      {
+        "at": "2026-12-26T15:32:47Z",
+        "bodyHash": "a07b3c2976b28fa5f20c3123341c7799264dfb8cb7e0e457763ea71563016a36",
+        "status": "OK",
+        "target": "d7668c4cb35837016eb76b0988a3b411b2fb6922174fdcf72bf6618c952e8b80"
+      },
+      {
+        "at": "2026-12-26T15:32:48Z",
+        "status": "DNS_ERROR",
+        "target": "e5f3fc56a5b1c06735010a470357eb321f7394998e04ad45989e015ec2d46d37"
+      },
+      {
+        "at": "2026-12-26T15:32:56Z",
+        "bodyHash": "a9210b71e5ea2d4c947a10f73c3679997086052244a03a2ddbdeb169b8023e53",
+        "status": "OK",
+        "target": "847e97ca3b372ea0d6bd3bc5c4ce8c4f180d0e03dfc43b34c6ead762d5d3284b"
+      },
+      {
+        "at": "2026-12-26T15:33:11Z",
+        "status": "TIMEOUT",
+        "target": "4f3d965a1a99432a0e36760a1c79756bfd31282e1991f68e0353b4dd00aa2560"
+      },
+      {
+        "at": "2026-12-26T15:35:21Z",
+        "bodyHash": "b57273cce97568dddb3da4b74b9ff7e571b044c0f2e3c642dd035ea3bbb3e239",
+        "status": "OK",
+        "target": "e5f3fc56a5b1c06735010a470357eb321f7394998e04ad45989e015ec2d46d37"
+      },
+      {
+        "at": "2026-12-26T15:35:30Z",
+        "bodyHash": "a4da10494b75ca364a518b4adca429fc6d848a6f9d7833ea38f91fb6e962cdb8",
+        "status": "OK",
+        "target": "4f3d965a1a99432a0e36760a1c79756bfd31282e1991f68e0353b4dd00aa2560"
+      }
+    ],
+    "hash": "c0e97b60cad33361ea7a016f436dc636700d3463137f577608cc75108f20ce24",
+    "id": "L13-S110",
+    "proxy": "存在直连",
+    "queries": [
+      {
+        "keywordHash": "4f12408398369b19b2617b36f1eca59f1e4cb6faca15412c1d1ac8570a331890",
+        "search": {
+          "count": 20,
+          "matched": 20,
+          "status": "OK"
+        },
+        "titles": [
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "count": 1295,
+                  "kind": "HLS",
+                  "status": "OK",
+                  "variants": 1
+                },
+                "mediaHash": "857824df51d5c901486f7d9036865b3992a47cb0c1f9c638b4d87188d2e65619",
+                "moving": 3,
+                "points": [
+                  {
+                    "bytes": 1359428,
+                    "decodeFps": 116.05,
+                    "display": {
+                      "dropped": 0,
+                      "firstFrameMs": 43,
+                      "frames": 39,
+                      "height": 720,
+                      "light": 37,
+                      "movement": 18,
+                      "positionMs": 2000,
+                      "rendered": 48,
+                      "status": "RENDERED",
+                      "width": 1280
+                    },
+                    "displayAt": "2026-12-26T15:33:53Z",
+                    "distinctFrames": 60,
+                    "elapsedMs": 517,
+                    "firstPtsUs": 0,
+                    "fps": 29.97,
+                    "frames": 60,
+                    "height": 1080,
+                    "index": 0,
+                    "lastPtsUs": 1968633,
+                    "ptsAdvanced": true,
+                    "ptsFps": 29.97,
+                    "segments": 1,
+                    "status": "OK",
+                    "width": 1920
+                  },
+                  {
+                    "bytes": 579040,
+                    "decodeFps": 144.23,
+                    "distinctFrames": 60,
+                    "elapsedMs": 416,
+                    "firstPtsUs": 0,
+                    "fps": 29.97,
+                    "frames": 60,
+                    "height": 1080,
+                    "index": 647,
+                    "lastPtsUs": 1968633,
+                    "ptsAdvanced": true,
+                    "ptsFps": 29.97,
+                    "segments": 1,
+                    "status": "OK",
+                    "width": 1920
+                  },
+                  {
+                    "bytes": 549900,
+                    "decodeFps": 105.63,
+                    "distinctFrames": 60,
+                    "elapsedMs": 568,
+                    "firstPtsUs": 0,
+                    "fps": 29.97,
+                    "frames": 60,
+                    "height": 1080,
+                    "index": 1165,
+                    "lastPtsUs": 1968633,
+                    "ptsAdvanced": true,
+                    "ptsFps": 29.97,
+                    "segments": 1,
+                    "status": "OK",
+                    "width": 1920
+                  }
+                ],
+                "rendered": true
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 2,
+            "resolve": "OK"
+          },
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "count": 629,
+                  "kind": "HLS",
+                  "status": "OK",
+                  "variants": 1
+                },
+                "mediaHash": "2f51b1d268d62104b361c6b11b5e79ba3655534bb8bc72dbee17605a0a1436df",
+                "moving": 3,
+                "points": [
+                  {
+                    "bytes": 260380,
+                    "decodeFps": 130.79,
+                    "display": {
+                      "dropped": 0,
+                      "firstFrameMs": 27,
+                      "frames": 45,
+                      "height": 720,
+                      "light": 19,
+                      "movement": 12,
+                      "positionMs": 2000,
+                      "rendered": 48,
+                      "status": "RENDERED",
+                      "width": 1280
+                    },
+                    "displayAt": "2026-12-26T15:33:57Z",
+                    "distinctFrames": 24,
+                    "elapsedMs": 367,
+                    "firstPtsUs": 0,
+                    "fps": 23.976,
+                    "frames": 48,
+                    "height": 1080,
+                    "index": 0,
+                    "lastPtsUs": 1960289,
+                    "ptsAdvanced": true,
+                    "ptsFps": 23.976,
+                    "segments": 1,
+                    "status": "OK",
+                    "width": 1920
+                  },
+                  {
+                    "bytes": 754444,
+                    "decodeFps": 103.0,
+                    "distinctFrames": 48,
+                    "elapsedMs": 466,
+                    "firstPtsUs": 0,
+                    "fps": 23.976,
+                    "frames": 48,
+                    "height": 1080,
+                    "index": 314,
+                    "lastPtsUs": 1960289,
+                    "ptsAdvanced": true,
+                    "ptsFps": 23.976,
+                    "segments": 1,
+                    "status": "OK",
+                    "width": 1920
+                  },
+                  {
+                    "bytes": 840736,
+                    "decodeFps": 131.51,
+                    "distinctFrames": 48,
+                    "elapsedMs": 365,
+                    "firstPtsUs": 0,
+                    "fps": 23.976,
+                    "frames": 48,
+                    "height": 1080,
+                    "index": 566,
+                    "lastPtsUs": 1960289,
+                    "ptsAdvanced": true,
+                    "ptsFps": 23.976,
+                    "segments": 1,
+                    "status": "OK",
+                    "width": 1920
+                  }
+                ],
+                "rendered": true
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 6,
+            "resolve": "OK"
+          }
+        ]
+      },
+      {
+        "keywordHash": "eeef861b87676f3f2f6f17768e74a90dd58f1dab90449b1d8abe751f2fb55911",
+        "search": {
+          "count": 20,
+          "matched": 20,
+          "status": "OK"
+        },
+        "titles": [
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "HTTP_403"
+                },
+                "mediaHash": "ee505f11916ed175f0c08644bc6e475c930e343caf8b6314320f594511d55d46",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 14,
+            "resolve": "OK"
+          },
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "count": 607,
+                  "kind": "HLS",
+                  "status": "OK",
+                  "variants": 1
+                },
+                "mediaHash": "9274f456a2bc0ba454782f9b4e0ad6d5363ec0d245421114acea08e8902f5459",
+                "moving": 3,
+                "points": [
+                  {
+                    "at": "2026-12-26T15:35:22+00:00",
+                    "bytes": 805016,
+                    "decodeFps": 96.71,
+                    "distinctFrames": 49,
+                    "elapsedMs": 517,
+                    "firstPtsUs": 0,
+                    "fps": 25.0,
+                    "frames": 50,
+                    "height": 1080,
+                    "index": 0,
+                    "lastPtsUs": 1960000,
+                    "previous": "DNS_ERROR",
+                    "ptsAdvanced": true,
+                    "ptsFps": 25.0,
+                    "segments": 1,
+                    "status": "OK",
+                    "target": "e5f3fc56a5b1c06735010a470357eb321f7394998e04ad45989e015ec2d46d37",
+                    "width": 1920
+                  },
+                  {
+                    "bytes": 194204,
+                    "decodeFps": 111.8,
+                    "display": {
+                      "dropped": 0,
+                      "firstFrameMs": 30,
+                      "frames": 33,
+                      "height": 720,
+                      "light": 33,
+                      "movement": 31,
+                      "positionMs": 1458,
+                      "rendered": 35,
+                      "status": "RENDERED",
+                      "width": 1280
+                    },
+                    "displayAt": "2026-12-26T15:34:01Z",
+                    "distinctFrames": 36,
+                    "elapsedMs": 322,
+                    "firstPtsUs": 0,
+                    "fps": 25.0,
+                    "frames": 36,
+                    "height": 1080,
+                    "index": 303,
+                    "lastPtsUs": 1400000,
+                    "ptsAdvanced": true,
+                    "ptsFps": 25.0,
+                    "segments": 1,
+                    "status": "OK",
+                    "width": 1920
+                  },
+                  {
+                    "at": "2026-12-26T15:35:30+00:00",
+                    "bytes": 1241928,
+                    "decodeFps": 96.71,
+                    "distinctFrames": 50,
+                    "elapsedMs": 517,
+                    "firstPtsUs": 0,
+                    "fps": 25.0,
+                    "frames": 50,
+                    "height": 1080,
+                    "index": 546,
+                    "lastPtsUs": 1960000,
+                    "previous": "TIMEOUT",
+                    "ptsAdvanced": true,
+                    "ptsFps": 25.0,
+                    "segments": 1,
+                    "status": "OK",
+                    "target": "4f3d965a1a99432a0e36760a1c79756bfd31282e1991f68e0353b4dd00aa2560",
+                    "width": 1920
+                  }
+                ],
+                "rendered": true
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 16,
+            "resolve": "OK"
+          }
+        ]
+      }
+    ],
+    "status": "CHECKED",
+    "summary": {
+      "代理": "存在直连",
+      "去重清单": 4,
+      "命中查询": 2,
+      "多段解码": 3,
+      "多段解码且出画": 3,
+      "搜索状态": "OK / OK",
+      "明文清单": 3,
+      "最近请求UTC": "2026-12-26T15:35:30Z",
+      "查询次数": 2,
+      "清单结果": "HTTP_403×1 / OK×3",
+      "结论": "搜索实播候选",
+      "解析直链": 4,
+      "详情匹配": 4,
+      "选中影片": 4
+    }
+  },
+  {
+    "apiHash": "d86021d825b4a77d7721a554edc0341c0e19d851bbd9fc1f51cae8357d4f53d9",
+    "at": "2026-12-26T15:31:13+00:00",
+    "events": [
+      {
+        "at": "2026-12-26T05:52:32Z",
+        "bodyHash": "cb59921c1444cdc409d259cd94185092df9d1636f82bcf7f794666ebd1ed1bb8",
+        "status": "OK",
+        "target": "22ead6377803dcccf43b6be8ca1e1b51115622af9a7279733ef7a229d97afd5a"
+      },
+      {
+        "at": "2026-12-26T15:20:31Z",
+        "bodyHash": "6dec41cd769b35098aa2a1499d70e306b2dadbd8810ee1f71b26a4a640b9de40",
+        "status": "OK",
+        "target": "9c1026b767ac581e6f16221faff379cad99db49e0cba257812c5220a8ce5a23a"
+      },
+      {
+        "at": "2026-12-26T15:20:31Z",
+        "bodyHash": "fe4b3191df76f41f45527ebf57b5d218a2a9da9fca5a459a0f5120e0335d7bb7",
+        "status": "OK",
+        "target": "96a51d759da714bdca3804029a364fe6a75e067a39a065e62a2272087a9947b8"
+      },
+      {
+        "at": "2026-12-26T15:21:32Z",
+        "status": "DNS_ERROR",
+        "target": "45c882cb2dd7d71910b497c0686d311fd32b6ace141505b78877d4a1f009dad6"
+      },
+      {
+        "at": "2026-12-26T15:21:38Z",
+        "status": "DNS_ERROR",
+        "target": "9328e55d4d3991e2ebcf5576faf4fad4005e040a2f0bae1c4721dca5b81558f5"
+      },
+      {
+        "at": "2026-12-26T15:29:46Z",
+        "bodyHash": "a5a5075917aa6e95a9f3d28aab258e8f1e0b8f55c9a7180a9d91a0ee45ec006f",
+        "status": "OK",
+        "target": "ce8301a32136f5c104a4fe97eb670445beeb000ce5a3c0d3fc7e6ba0d7599457"
+      },
+      {
+        "at": "2026-12-26T15:29:51Z",
+        "bodyHash": "daa815c224c63fd0ab81e0622b3242358bccb7ed14a7b2ba4efcb1f35555b5f0",
+        "status": "OK",
+        "target": "b4c47542337e0f5dc0f660f0180e1f1594d8e0173986c962cb28dd0a0904f374"
+      },
+      {
+        "at": "2026-12-26T15:29:57Z",
+        "bodyHash": "cfee35b2d4dd5221bd440293a90ac3fadd6daf99fa10231a9b26e1acd545dfbb",
+        "status": "OK",
+        "target": "69b204a53b077cbd64c9cbd54cd56b112d011c1c19d717b19b583bac751976b6"
+      },
+      {
+        "at": "2026-12-26T15:31:15Z",
+        "bodyHash": "fb9c0542eb9450efcecc5095dd892df074d1a21149d74068a1899105a23bf78f",
+        "status": "OK",
+        "target": "9d2ebb1e5c72efc83b58434d31c424350c39cb71c37212c61c2ad9960e968a31"
+      },
+      {
+        "at": "2026-12-26T15:31:22Z",
+        "bodyHash": "f2f9a358b8bc813f4f2b2d203e3d837865ef8df7e72f3f6387b9ff66248b1700",
+        "status": "OK",
+        "target": "fc72ae1a89bf3bb08fab882785be4ec5bf6a3bb9d29e9cefd556bfd5c6b51ed5"
+      },
+      {
+        "at": "2026-12-26T15:31:28Z",
+        "bodyHash": "468db572d86d96d936b052316bce31d01276920670110c18e2b1d5196ad2921d",
+        "status": "OK",
+        "target": "0b1398fc4e85caf9f9e2ec49c22c465a4964b726eccbe172b937537b4e43b46d"
+      },
+      {
+        "at": "2026-12-26T15:31:35Z",
+        "bodyHash": "812746cbd3d45aeabdaa82de2633a1fd651cf948935685466048e85a6e588a84",
+        "status": "OK",
+        "target": "55dbb8ff4124550a8641744c4a2d82638a6af287d21d0ed3044140a4bfcf1104"
+      },
+      {
+        "at": "2026-12-26T15:37:29Z",
+        "status": "DNS_ERROR",
+        "target": "45c882cb2dd7d71910b497c0686d311fd32b6ace141505b78877d4a1f009dad6"
+      },
+      {
+        "at": "2026-12-26T15:37:23Z",
+        "status": "DNS_ERROR",
+        "target": "9328e55d4d3991e2ebcf5576faf4fad4005e040a2f0bae1c4721dca5b81558f5"
+      }
+    ],
+    "hash": "6221a4fba0cee0445b3e67d83ab9838058f0f0e729812f237f586e0f445ad9fe",
+    "id": "L13-S111",
+    "proxy": "存在直连",
+    "queries": [
+      {
+        "keywordHash": "4f12408398369b19b2617b36f1eca59f1e4cb6faca15412c1d1ac8570a331890",
+        "search": {
+          "count": 10,
+          "matched": 10,
+          "status": "OK"
+        },
+        "titles": [
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "DNS_ERROR"
+                },
+                "mediaHash": "45c882cb2dd7d71910b497c0686d311fd32b6ace141505b78877d4a1f009dad6",
+                "moving": 0,
+                "points": [],
+                "previous": "DNS_ERROR"
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 1,
+            "resolve": "OK"
+          },
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "DNS_ERROR"
+                },
+                "mediaHash": "9328e55d4d3991e2ebcf5576faf4fad4005e040a2f0bae1c4721dca5b81558f5",
+                "moving": 0,
+                "points": [],
+                "previous": "DNS_ERROR"
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 1,
+            "resolve": "OK"
+          }
+        ]
+      },
+      {
+        "keywordHash": "eeef861b87676f3f2f6f17768e74a90dd58f1dab90449b1d8abe751f2fb55911",
+        "search": {
+          "count": 20,
+          "matched": 20,
+          "status": "OK"
+        },
+        "titles": [
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "ENCRYPTED"
+                },
+                "mediaHash": "9d2ebb1e5c72efc83b58434d31c424350c39cb71c37212c61c2ad9960e968a31",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 1,
+            "resolve": "OK"
+          },
+          {
+            "attempts": [
+              {
+                "manifest": {
+                  "status": "ENCRYPTED"
+                },
+                "mediaHash": "0b1398fc4e85caf9f9e2ec49c22c465a4964b726eccbe172b937537b4e43b46d",
+                "moving": 0,
+                "points": []
+              }
+            ],
+            "detail": "OK",
+            "direct": 1,
+            "episodes": 1,
+            "resolve": "OK"
+          }
+        ]
+      }
+    ],
+    "status": "CHECKED",
+    "summary": {
+      "代理": "存在直连",
+      "去重清单": 4,
+      "命中查询": 2,
+      "多段解码": 0,
+      "多段解码且出画": 0,
+      "搜索状态": "OK / OK",
+      "明文清单": 0,
+      "最近请求UTC": "2026-12-26T15:37:29Z",
+      "查询次数": 2,
+      "清单结果": "DNS_ERROR×2 / ENCRYPTED×2",
+      "结论": "搜索有命中",
+      "解析直链": 4,
+      "详情匹配": 4,
+      "选中影片": 4
+    }
+  }
+]
