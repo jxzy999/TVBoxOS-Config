@@ -1,0 +1,172 @@
+{
+  "batch": "085-frame-and-lines",
+  "entries": [
+    {
+      "adapter": "web.embed",
+      "at": "2026-12-26T13:52:52Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:46:41Z",
+          "status": "OK",
+          "target": "5c875d191930afeeca7b50425e470b04c0472f3bfe768082bd5758964371458e"
+        },
+        {
+          "at": "2026-12-26T13:46:47Z",
+          "status": "HTTP_404",
+          "target": "68b5663eabf457531be240137139ddfc5270aedb22c0d131cc07af6f10b51ae7"
+        },
+        {
+          "at": "2026-12-26T13:47:17Z",
+          "status": "HTTP_404",
+          "target": "3a93bfa2542c463f6fa1060f67db3767902e35b86ff7420b8ff535b80aa93abc"
+        },
+        {
+          "at": "2026-12-26T13:47:25Z",
+          "status": "OK",
+          "target": "cb91f5dc8c49e185cd533e297a8540d7273647f9cd7eca17f75aab5f9a3d99cf"
+        },
+        {
+          "at": "2026-12-26T13:47:30Z",
+          "status": "HTTP_404",
+          "target": "b2afd85e0b3ee8d2e5f8cb879aa9d87ba1ddd517cfbbdcc89de8f65adb192f06"
+        },
+        {
+          "at": "2026-12-26T13:47:36Z",
+          "status": "DNS_ERROR",
+          "target": "356e4eee5cc57192a6519d89d4d02ff5c3bc5e663c632db710642257f40f71d0"
+        },
+        {
+          "at": "2026-12-26T13:48:15Z",
+          "status": "OK",
+          "target": "7cbce284a7c2de31dc9c2d0607667ca8d627b378d7903bb556b2d32c24ec4a40"
+        }
+      ],
+      "hash": "69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72",
+      "id": "L12-S059",
+      "mode": "Linux 联网",
+      "planHash": "4937ebf9f02f96e22db043589bd8e6898b512cd7d718b5bc574ce4c653b398f9",
+      "reason": "按站点导航修复首页，选集34条，前两集的内嵌播放器均返回404，末集页面域名解析失败",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 143,
+          "ms": 20,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 34,
+          "ms": 3,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 0,
+          "ms": 5,
+          "status": "OK"
+        },
+        "home": {
+          "count": 71,
+          "ms": 7,
+          "status": "OK"
+        },
+        "manifest": {
+          "status": "SKIPPED"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "profile": {
+          "errors": 3,
+          "status": "FRAME_SAMPLE",
+          "tests": 3
+        },
+        "resolve": {
+          "count": 1,
+          "direct": 0,
+          "status": "HTTP_404"
+        },
+        "search": {
+          "status": "NO_TEMPLATE"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T13:52:52Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:49:57Z",
+          "status": "OK",
+          "target": "5e20692e349d09f219c9cd94d2bbadd3d0dae366b48e6d1d2518a92d01adabbb"
+        },
+        {
+          "at": "2026-12-26T13:49:59Z",
+          "status": "OK",
+          "target": "e0b290dfa64f201530d93771125ec855dca078c9b212b5930366737d500925a5"
+        },
+        {
+          "at": "2026-12-26T13:50:07Z",
+          "status": "OK",
+          "target": "909f7f19e9ca7e446f28cdba42182b9e6f8d6975fe8e7e8fa0150109113ff08e"
+        },
+        {
+          "at": "2026-12-26T13:52:03Z",
+          "status": "DNS_ERROR",
+          "target": "df8f0acee3975372b4ca82b6305095bc9e6a1ddd5c01c48b901361fb652bed99"
+        }
+      ],
+      "hash": "e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c",
+      "id": "L13-S096",
+      "mode": "Linux 联网",
+      "planHash": "db386cfa4adb8e840f566be5af906afe99fe7a094260869095c77b240b995caa",
+      "reason": "按页面表单和导航恢复搜索及分类，搜索命中12条，首条搜索详情域名解析失败，电影分类可选两条播放线路，播放页未提供明文媒体地址",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 54,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 2,
+          "groups": 2,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 2,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 4,
+          "count": 36,
+          "status": "OK"
+        },
+        "manifest": {
+          "status": "OPAQUE_PLAYER"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "profile": {
+          "status": "SEARCH_DETAIL_DNS_ERROR"
+        },
+        "resolve": {
+          "direct": 0,
+          "status": "BROWSER_REQUIRED"
+        },
+        "search": {
+          "count": 12,
+          "matched": 12,
+          "status": "OK"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

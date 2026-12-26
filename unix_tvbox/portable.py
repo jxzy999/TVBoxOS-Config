@@ -18,6 +18,18 @@ FAMILY = "html.public"
 # Audited shapes, keyed by public origin fingerprint. No site code in the config.
 # These profiles are inferred from observed markup, not from similar site names.
 _PRESETS = {
+    "6250cdbcbda54d9d192db24b9aeb775e800c9b499c9708567f4969f370c412b3": dict(
+        category=[
+            ("电影", "/vodtype/dianying.html"),
+            ("剧集", "/vodtype/dianshiju.html"),
+            ("综艺", "/vodtype/zongyi.html"),
+            ("动漫", "/vodtype/dongman.html"),
+        ],
+        item="/voddetail/{id}.html",
+        detail="/vodplay/{id}-{line}-{episode}.html",
+        search="/vodsearch/-------------.html?wd={word}",
+        play="webview",
+    ),
     "d2113cb2c3a7de311af3ddfadaa7e40a1ef23d75605d519996870b9e8b9bc1be": dict(
         category=[("电影", "/vod/show/id/1")],
         item="/detail/{id}",
@@ -143,7 +155,7 @@ def spider(rule, client):
     return s
 
 
-def probe(rule, client, keyword="自然", index=0):
+def probe(rule, client, keyword="自然", index=0, *, listing_source=None):
     """Report catalogue, detail, selected episode, and browser handoff separately."""
     s = spider(rule, client)
     stages = {}
@@ -185,17 +197,27 @@ def probe(rule, client, keyword="自然", index=0):
                     stages["search"]["status"] = "NO_MATCH"
         else:
             stages["search"] = {"status": "DISABLED"}
-        rows = listing or category or search
+        rows = (
+            (listing or category or search)
+            if listing_source is None
+            else {"home": listing, "category": category, "search": search}[listing_source]
+        )
         if 0 <= index < len(rows):
             detail = call("detail", s.detailContent, [rows[index]["vod_id"]]).get("list", [])
             if detail:
                 row = detail[0]
-                episodes = list(filter(None, row["vod_play_url"].split("#")))
+                flags = row["vod_play_from"].split("$$$")
+                lines = row["vod_play_url"].split("$$$")
+                if len(flags) != len(lines):
+                    raise ValueError("Invalid playback lines")
+                episodes = [(flag, ep) for flag, line in zip(flags, lines) for ep in line.split("#") if ep]
                 stages["detail"]["episodes"] = len(episodes)
+                if len(flags) > 1:
+                    stages["detail"]["groups"] = len(flags)
                 stages["episode"] = dict(status="OK" if episodes else "EMPTY", count=len(episodes))
                 if episodes:
                     answer = call(
-                        "resolve", s.playerContent, row["vod_play_from"], episodes[0].partition("$")[2], []
+                        "resolve", s.playerContent, episodes[0][0], episodes[0][1].partition("$")[2], []
                     )
                     if answer:
                         direct = answer["parse"] == 0

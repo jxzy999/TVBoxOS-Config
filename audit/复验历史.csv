@@ -9520,3 +9520,16 @@ L17-S073,7312fa2adf3b70524f3882a7124387099f7d95676f44c196ac88037e10dea210,2026-1
 L17-S074,9a55ca47fdddc21be59977680949776fa5508ef7e1c7c3e4a015eac1bcfdfcc3,2026-12-26T13:45:56Z,Linux 联网,限长解包后的分类文件转换出18个栏目，缺少可核对的公开栏目请求，未取视频,适配/bili.public,084-public-menus
 L17-S075,dbde2defda4db2c34207360f4e61b380796eb91e08584ce5d2a1fbddb3722dc1,2026-12-26T13:45:56Z,Linux 联网,限长解包后的分类文件转换出21个栏目，缺少可核对的公开栏目请求，未取视频,适配/bili.public,084-public-menus
 L17-S076,0d1b01390e1053b567d3c7a0d8995a0e678a018d71fabd57cdd05cad4a0b6e7c,2026-12-26T13:45:56Z,Linux 联网,限长解包后的分类文件转换出25个栏目，复用站点访问限制记录，未取视频,适配/bili.public,084-public-menus
+L12-S059,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72,2026-12-26T13:46:41Z,Linux 联网,OK,适配/web.embed/请求1,085-frame-and-lines
+L12-S059,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72,2026-12-26T13:46:47Z,Linux 联网,HTTP_404,适配/web.embed/请求2,085-frame-and-lines
+L12-S059,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72,2026-12-26T13:47:17Z,Linux 联网,HTTP_404,适配/web.embed/请求3,085-frame-and-lines
+L12-S059,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72,2026-12-26T13:47:25Z,Linux 联网,OK,适配/web.embed/请求4,085-frame-and-lines
+L12-S059,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72,2026-12-26T13:47:30Z,Linux 联网,HTTP_404,适配/web.embed/请求5,085-frame-and-lines
+L12-S059,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72,2026-12-26T13:47:36Z,Linux 联网,DNS_ERROR,适配/web.embed/请求6,085-frame-and-lines
+L12-S059,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72,2026-12-26T13:48:15Z,Linux 联网,OK,适配/web.embed/请求7,085-frame-and-lines
+L13-S096,e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c,2026-12-26T13:49:57Z,Linux 联网,OK,适配/html.public/请求1,085-frame-and-lines
+L13-S096,e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c,2026-12-26T13:49:59Z,Linux 联网,OK,适配/html.public/请求2,085-frame-and-lines
+L13-S096,e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c,2026-12-26T13:50:07Z,Linux 联网,OK,适配/html.public/请求3,085-frame-and-lines
+L13-S096,e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c,2026-12-26T13:52:03Z,Linux 联网,DNS_ERROR,适配/html.public/请求4,085-frame-and-lines
+L12-S059,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72,2026-12-26T13:52:52Z,Linux 联网,按站点导航修复首页，选集34条，前两集的内嵌播放器均返回404，末集页面域名解析失败,适配/web.embed,085-frame-and-lines
+L13-S096,e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c,2026-12-26T13:52:52Z,Linux 联网,按页面表单和导航恢复搜索及分类，搜索命中12条，首条搜索详情域名解析失败，电影分类可选两条播放线路，播放页未提供明文媒体地址,适配/html.public,085-frame-and-lines

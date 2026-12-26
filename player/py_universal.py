@@ -92,12 +92,19 @@ def validate(rule):
         or set(ops) != {"home", "category", "item", "search", "detail", "play", "media"}
         or not _path(ops["home"])
         or not _template(ops["item"], ("id",))
-        or (ops["detail"] != "single" and not _template(ops["detail"], ("id", "episode")))
+        or (
+            ops["detail"] != "single"
+            and not _template(ops["detail"], ("id", "episode"))
+            and not _template(ops["detail"], ("id", "line", "episode"))
+        )
         or not isinstance(ops["search"], str)
         or (
             ops["search"] != "disabled"
             and not (
-                re.fullmatch(r"/[a-zA-Z0-9_-]{1,40}\?(?:q|wd|keyword)=\{word\}", ops["search"])
+                re.fullmatch(
+                    r"/[a-zA-Z0-9_-]{1,40}(?:/[a-zA-Z0-9_-]{1,50}[.]html)?\?(?:q|wd|keyword)=\{word\}",
+                    ops["search"],
+                )
                 and not _DENY.search(ops["search"])
             )
         )
@@ -216,6 +223,10 @@ class _Page(HTMLParser):
 
     def links(self, origin, template, field):
         regex = re.escape(template).replace(re.escape("{" + field + "}"), "(" + _ID + ")")
+        multiple = field == "episode" and "{line}" in template
+        if multiple:
+            regex = regex.replace(re.escape("{line}"), "(?P<line>[1-9][0-9]{0,3})")
+            regex = regex.replace("(" + _ID + ")", "(?P<episode>" + _ID + ")")
         seen = set()
         for link, attrib, text in self.anchors:
             if not link or len(link) > 512 or "\\" in link or re.search(r"[\s\x00-\x1f]", link):
@@ -224,14 +235,17 @@ class _Page(HTMLParser):
                 match = re.fullmatch(re.escape(origin) + regex, urljoin(origin + "/", link))
             except ValueError:
                 continue
-            if not match or match[1] in seen:
+            if not match:
+                continue
+            key = (match["line"], match["episode"]) if multiple else match[1]
+            if key in seen:
                 continue
             label = next((v for v in map(_label, attrib + text) if v), "")
             if not label:
                 continue
-            seen.add(match[1])
-            yield match[1], label
-            if len(seen) >= 256:
+            seen.add(key)
+            yield key, label
+            if len(seen) >= (4096 if multiple else 256):
                 break
 
     def free(self, url):
@@ -353,7 +367,12 @@ class Spider:
             or not _label(key)
         ):
             raise ValueError("Invalid search")
-        return {"page": 1, "list": self._list(self.ops["search"].format(word=quote(key, safe="")))}
+        cards = self._list(self.ops["search"].format(word=quote(key, safe="")))
+        # Some result pages append an unrelated list of daily recommendations.
+        # For the reviewed multi-line catalogue only retain actual title matches.
+        if "{line}" in self.ops["detail"]:
+            cards = [v for v in cards if key.casefold() in v["vod_name"].casefold()]
+        return {"page": 1, "list": cards}
 
     def detailContent(self, ids):
         if (
@@ -368,34 +387,44 @@ class Spider:
         page = self._get(path)
         if not _label(" ".join(page.title)):
             return {"list": []}
-        line = []
+        lines = {}
         if self.ops["detail"] == "single":
             items = [("1", "播放", path)]
         else:
             pattern = self.ops["detail"].replace("{id}", ident)
-            items = [
-                (i, label, pattern.format(episode=i))
-                for i, label in page.links(self.base, pattern, "episode")
-            ]
-        for i, label, link in items:
-            ref = ident + "_" + i
-            self._episodes[ref] = link
-            line.append(label + "$" + ref)
+            items = []
+            for key, label in page.links(self.base, pattern, "episode"):
+                if isinstance(key, tuple):
+                    link = pattern.format(line=key[0], episode=key[1])
+                else:
+                    link = pattern.format(episode=key)
+                items.append((key, label, link))
+        for key, label, link in items:
+            flag = "x3_public"
+            if isinstance(key, tuple):
+                flag += "_" + key[0]
+                ref = ident + "_" + "_".join(key)
+            else:
+                ref = ident + "_" + key
+            if flag not in lines and len(lines) >= 32:
+                continue
+            self._episodes[(flag, ref)] = link
+            lines.setdefault(flag, []).append(label + "$" + ref)
         return {
             "list": [
                 dict(
                     vod_id=ident,
                     vod_name=self._seen[ident],
-                    vod_play_from="x3_public" if line else "",
-                    vod_play_url="#".join(line),
+                    vod_play_from="$$$".join(lines),
+                    vod_play_url="$$$".join("#".join(line) for line in lines.values()),
                 )
             ]
         }
 
     def playerContent(self, flag, id, vipFlags):
-        if flag != "x3_public" or not isinstance(id, str) or id not in self._episodes:
+        if not isinstance(flag, str) or not isinstance(id, str) or (flag, id) not in self._episodes:
             raise ValueError("Unknown episode")
-        path = self._episodes[id]
+        path = self._episodes[(flag, id)]
         url = self.base + path
         if self.ops["play"] == "webview":
             return {"parse": 1, "jx": 0, "flag": flag, "url": url, "playUrl": ""}

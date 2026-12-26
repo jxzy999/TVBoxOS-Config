@@ -85,6 +85,34 @@ class Portable(unittest.TestCase):
             self.assertEqual(answer["url"], ROOT + ("/play/8/12" if mode == "webview" else "/clip.mp4"))
             self.assertEqual(client.scoped.return_value.call_count, 4 if mode == "webview" else 5)
 
+    def test_multi_line_episode_identity_and_recommendation_filter(self):
+        spec = rule()
+        spec["operations"].update(
+            detail="/vodplay/{id}-{line}-{episode}.html", search="/vodsearch/---.html?wd={word}"
+        )
+        listing = LIST + b'<a href="/detail/9" title="Related"></a>'
+        data = b'<title>Nature</title><a href="/vodplay/8-2-7.html">Part 7</a><a href="/vodplay/8-1-7.html">Part 7</a><a href="/vodplay/9-1-7.html">Other</a>'
+        sp = plugin.Spider(Mock(side_effect=[listing, data]))
+        sp.init(json.dumps(spec))
+        rows = sp.searchContent("Nature", False)["list"]
+        self.assertEqual(len(rows), 1)
+        doc = sp.detailContent(["8"])["list"][0]
+        self.assertEqual(doc["vod_play_from"], "x3_public_2$$$x3_public_1")
+        self.assertEqual(doc["vod_play_url"], "Part 7$8_2_7$$$Part 7$8_1_7")
+        with self.assertRaises(ValueError):
+            sp.playerContent("x3_public_1", "8_2_7", [])
+        self.assertEqual(sp.playerContent("x3_public_2", "8_2_7", [])["url"], ROOT + "/vodplay/8-2-7.html")
+        fake = Mock()
+        fake.scoped.return_value = Mock(side_effect=[listing, listing, listing, data])
+        stages, res = portable.probe(spec, fake, "Nature", listing_source="category")
+        self.assertEqual(stages["detail"]["groups"], 2)
+        self.assertEqual(stages["episode"]["count"], 2)
+        self.assertTrue(res["url"].endswith("/vodplay/8-2-7.html"))
+        for path in ["/../x.html?wd={word}", "//other/?wd={word}", "/x.html?wd={word}&token=unwanted"]:
+            spec["operations"]["search"] = path
+            with self.assertRaises(ValueError):
+                portable.validate(spec)
+
     def test_disabled_and_unknown_ids(self):
         s = plugin.Spider(Mock(return_value=LIST))
         spec = rule()
