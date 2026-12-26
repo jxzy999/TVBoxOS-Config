@@ -28,6 +28,10 @@ CAP = 2 * 1024 * 1024
 class Paused(Exception):
     """Stop all further requests for this service on a rate limit."""
 
+    def __init__(self, message, *, response=None):
+        super().__init__(message)
+        self.response = response
+
 
 class Client:
     def __init__(self, host, work):
@@ -42,14 +46,21 @@ class Client:
 
     def ready(self):
         if self.pause.exists():
-            until = json.loads(self.pause.read_bytes())["until"]
-            if time.time() < until:
-                raise Paused(f"cooldown until {until} (Unix time)")
+            record = json.loads(self.pause.read_bytes())
+            if time.time() < record["until"]:
+                raise Paused(
+                    f"cooldown until {record['until']} (Unix time), {record.get('reason', 'unknown')}"
+                )
 
-    def stop(self, seconds="", *, minimum=3600):
+    def save_pause(self, reason, seconds="", *, minimum=3600):
         delay = cooldown(seconds, minimum)
-        write(self.pause, dict(until=int(time.time()) + delay))
-        raise Paused(f"stopped for at least {delay} seconds")
+        now = int(time.time())
+        write(self.pause, {"at": now, "until": now + delay, "reason": reason})
+        return delay
+
+    def stop(self, seconds="", *, minimum=3600, reason="PAUSED"):
+        delay = self.save_pause(reason, seconds, minimum=minimum)
+        raise Paused(f"{reason}, stopped for at least {delay} seconds", response=reason)
 
     def page(self, suffix):
         self.ready()
@@ -62,21 +73,22 @@ class Client:
                 quota = res.headers.get("RateLimit-Remaining", "")
         except urllib.error.HTTPError as exc:
             if exc.code in (401, 403, 418, 429, 451) or exc.headers.get("Retry-After"):
-                self.stop(exc.headers.get("Retry-After", ""))
+                self.stop(exc.headers.get("Retry-After", ""), reason=f"HTTP_{exc.code}")
             if exc.code == 404:
                 return None
             if 500 <= exc.code <= 599:
-                self.stop(minimum=180)
+                self.stop(minimum=180, reason=f"HTTP_{exc.code}")
             raise
         except OSError:
-            self.stop(minimum=180)
+            self.stop(minimum=180, reason="REQUEST_FAILED")
         if len(raw) > CAP:
             raise ValueError("oversized API page")
         rows = json.loads(raw)
         if not isinstance(rows, list):
             raise ValueError("invalid project page")
         if quota.isdigit() and int(quota) < 5:
-            self.stop()
+            # This response succeeded. Save its data, then pause before the next request.
+            self.save_pause("QUOTA_LOW")
         return [r for r in rows if isinstance(r, dict)]
 
     def scan(self, number, limit):
@@ -119,9 +131,18 @@ class Client:
                 if str(previous.get("state")) not in ("429", "HTTP_429") or not self.pause.is_file():
                     continue
                 self.ready()
-                prior = dict(previous_status="HTTP_429", previous_recorded=int(path.stat().st_mtime))
+                prior = {
+                    "previous_status": "HTTP_429",
+                    "previous_recorded": previous.get("at") or int(path.stat().st_mtime),
+                }
             files = []
-            entries = self.page("/" + str(i) + "/repository/tree?per_page=100")
+            try:
+                entries = self.page("/" + str(i) + "/repository/tree?per_page=100")
+            except Paused as exc:
+                # A local cooldown has no HTTP response. Keep untouched projects pending.
+                if exc.response in {"HTTP_401", "HTTP_403", "HTTP_418", "HTTP_429", "HTTP_451"}:
+                    write(path, {**row, **prior, "state": exc.response, "files": [], "at": int(time.time())})
+                raise
             for entry in entries or []:
                 name = entry.get("path")
                 sha = entry.get("id")
@@ -245,9 +266,9 @@ class Client:
                 "HTTP_429",
                 "HTTP_451",
             ):
-                self.stop(reader.retry_after.get(self.host, ""))
+                self.stop(reader.retry_after.get(self.host, ""), reason=state)
             if stats["GATEWAY_ERROR"] >= 5:
-                self.stop(minimum=180)
+                self.stop(minimum=180, reason="GATEWAY_ERROR")
         return dict(stats)
 
 

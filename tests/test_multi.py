@@ -461,6 +461,56 @@ class PublicLabs(TestCase):
             self.assertEqual(archive.record(url)["prior"], [{"at": 120000, "status": "HTTP_429"}])
             get.assert_called_once_with(url)
 
+    def test_record_denied_project_without_repeating_it_or_skipping_another(self):
+        manifest = [{"id": i, "repo": f"org/{i}", "branch": "main"} for i in (12, 13)]
+        (self.work / "gitlab.json").write_bytes(b(manifest))
+        failure = HTTPError("https://gitlab.com/", 403, "denied", {}, None)
+        with (
+            mock.patch("multi.labs.time.sleep"),
+            mock.patch("multi.labs.time.time", return_value=120000),
+            mock.patch.object(self.api.opener, "open", side_effect=failure) as get,
+        ):
+            for _ in range(2):
+                with self.assertRaises(Paused):
+                    self.api.scan(1, 2)
+            get.assert_called_once()
+        prior = json.loads(self.api.pause.read_bytes())
+        self.assertEqual(prior, {"reason": "HTTP_403", "at": 120000, "until": 123600})
+        self.assertEqual(json.loads((self.api.folder / "12.json").read_bytes())["state"], "HTTP_403")
+        self.assertFalse((self.api.folder / "13.json").exists())
+        with mock.patch.object(self.api, "page", return_value=[]) as page:
+            self.assertEqual(self.api.scan(1, 2), 1)
+            page.assert_called_once_with("/13/repository/tree?per_page=100")
+
+    def test_directory_resumption_retains_first_429_and_last_success_on_low_quota(self):
+        manifest = [{"id": i, "repo": f"org/{i}", "branch": "main"} for i in (10, 11)]
+        (self.work / "gitlab.json").write_bytes(b(manifest))
+        failure = HTTPError("https://gitlab.com/", 429, "wait", {"Retry-After": "7200"}, None)
+        success = mock.MagicMock()
+        success.__enter__.return_value.read.return_value = b([])
+        success.__enter__.return_value.headers = {"RateLimit-Remaining": "2"}
+        with (
+            mock.patch("multi.labs.time.sleep"),
+            mock.patch("multi.labs.time.time") as tick,
+            mock.patch.object(self.api.opener, "open", side_effect=[failure, success]) as get,
+        ):
+            tick.return_value = 130000
+            with self.assertRaises(Paused):
+                self.api.scan(1, 2)
+            tick.return_value += 7199
+            with self.assertRaises(Paused):
+                self.api.scan(1, 2)
+            get.assert_called_once()
+            tick.return_value += 2
+            with self.assertRaises(Paused):
+                self.api.scan(1, 2)
+            self.assertEqual(get.call_count, 2)
+            self.assertEqual(json.loads(self.api.pause.read_bytes())["reason"], "QUOTA_LOW")
+            row = json.loads((self.api.folder / "10.json").read_bytes())
+            self.assertEqual((row["state"], row["previous_status"]), ("OK", "HTTP_429"))
+            self.assertEqual((row["at"], row["previous_recorded"]), (137201, 130000))
+            self.assertFalse((self.api.folder / "11.json").exists())
+
     def test_old_throttle_records_resume_after_cooldown(self):
         project = dict(id=12, repo="org/tvbox", branch="main")
         (self.work / "gitlab.json").write_bytes(b([project]))
