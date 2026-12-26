@@ -8856,3 +8856,13 @@ L11-S008,9526b94e3b9902a4d9b1185805ab04626deaa4374e7b7c32ed58665c716a0f00,2026-1
 L11-S012,e11a6dd7d6c45c5fee49708b0b3f9618f0c953898227bf158dee1aa45950e770,2026-12-26T13:24:59Z,Linux 隔离,初始化中断 / IllegalArgumentException / 未执行 / 未执行 / 未执行,插件逐项检查,027-linux-dex
 L11-S013,11c497e93b6c1f28431a8e7bf14a158b60151896e800385d7784aeda499afb24,2026-12-26T13:24:59Z,Linux 隔离,初始化中断 / IllegalArgumentException / 未执行 / 未执行 / 未执行,插件逐项检查,027-linux-dex
 L11-S014,5a35c4ff385dd3762b352cec82c107012f64bf839741cb2f68cbc39abf227177,2026-12-26T13:24:59Z,Linux 隔离,初始化中断 / IllegalArgumentException / 未执行 / 未执行 / 未执行,插件逐项检查,027-linux-dex
+L11-S015,178256d4ac019d1053bab21341778d661c795f64a2369f2a8cfab441fc768d65,2026-12-26T13:24:59Z,Linux 隔离,初始化中断 / IOException / 未执行 / 未执行 / 未执行,插件逐项检查,028-linux-dex
+L11-S016,0da2c33804d335513040c74f4e293b8f1a59176e7ac22b28611b74c01307d38c,2026-12-26T13:25:00Z,Linux 隔离,到达首页 / UnsatisfiedLinkError / UnsatisfiedLinkError / 未执行 / 未执行,插件逐项检查,028-linux-dex
+L11-S017,25dd7fb03bd81e193cedae9a6b915d2059ee2c65283a06329488a3f8b807c2be,2026-12-26T13:25:00Z,Linux 隔离,初始化中断 / IOException / 未执行 / 未执行 / 未执行,插件逐项检查,028-linux-dex
+L11-S018,cadaaa04ab82d9f54a9e6079185643320103685282cf6a9a4782410402d8c944,2026-12-26T13:25:00Z,Linux 隔离,初始化中断 / GUEST_ERROR / 未执行 / 未执行 / 未执行,插件逐项检查,028-linux-dex
+L11-S019,ddb0ebe30b0c9745d59ee8356503daa58bae0a30b8b9163d616cc92d5396075e,2026-12-26T13:25:00Z,Linux 隔离,初始化中断 / IOException / 未执行 / 未执行 / 未执行,插件逐项检查,028-linux-dex
+L11-S020,42cd44708d92745cc2dae6e886496236de5e703d15c10a792bb8f2580e9d30b7,2026-12-26T13:25:00Z,Linux 隔离,初始化中断 / IOException / 未执行 / 未执行 / 未执行,插件逐项检查,028-linux-dex
+L11-S021,4a50bfa4e81e491adde6fec62bd4714d4465d25761229d5ca2b14ec23dfd6932,2026-12-26T13:25:01Z,Linux 隔离,初始化中断 / GUEST_ERROR / 未执行 / 未执行 / 未执行,插件逐项检查,028-linux-dex
+L11-S022,64fcb9b05433b5df360522a3b6098ec33a3152cab4c71e842486c1ed8d67f694,2026-12-26T13:25:01Z,Linux 隔离,初始化中断 / GUEST_ERROR / 未执行 / 未执行 / 未执行,插件逐项检查,028-linux-dex
+L11-S023,59e1389788f6f14e4e9e0c553a28ffe828a2270218b89e7e97770974e353f5fb,2026-12-26T13:25:01Z,Linux 隔离,初始化中断 / IOException / 未执行 / 未执行 / 未执行,插件逐项检查,028-linux-dex
+L11-S024,fbe92ebdc33556ff728203596ddd51cf1f9509ae67fc0ccfe1e72d102e7429bc,2026-12-26T13:25:01Z,Linux 隔离,初始化中断 / IllegalArgumentException / 未执行 / 未执行 / 未执行,插件逐项检查,028-linux-dex
