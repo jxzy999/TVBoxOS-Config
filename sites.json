@@ -15,6 +15,11 @@
   ],
   "lives": [
     {
+      "name": "发现片库",
+      "type": 0,
+      "url": "https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/discovery.m3u"
+    },
+    {
       "name": "Supprise",
       "type": 0,
       "url": "http://120.46.39.251/tvbox/tvboxqq/%E9%A5%AD%E5%A4%AA%E7%A1%AC/lives/Supprise.txt"

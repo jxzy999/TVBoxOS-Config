@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 group-title="NOAA/NESDIS STAR",2024 日食 · 美国大陆月影（NOAA/NESDIS STAR）
+https://www.star.nesdis.noaa.gov/data/Eclipse2024/GOESSite/Eclipse_CONUS_GEOCOLOR_Cities_Umbra.mp4
+#EXTINF:-1 group-title="NOAA/NESDIS STAR",2024 日食 · 近红外波段月影（NOAA/NESDIS STAR）
+https://www.star.nesdis.noaa.gov/data/Eclipse2024/GOESSite/Eclipse_CONUS_Band3_Cities_Umbra.mp4

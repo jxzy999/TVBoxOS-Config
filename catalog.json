@@ -1,0 +1,26 @@
+{
+  "list": [
+    {
+      "type_id": "74773827",
+      "type_name": "NOAA/NESDIS STAR",
+      "vod_content": "",
+      "vod_id": "1ab802a4552c2ac807d3d1f4",
+      "vod_name": "2024 日食 · 美国大陆月影（NOAA/NESDIS STAR）",
+      "vod_pic": "",
+      "vod_play_from": "直连",
+      "vod_play_url": "播放$https://www.star.nesdis.noaa.gov/data/Eclipse2024/GOESSite/Eclipse_CONUS_GEOCOLOR_Cities_Umbra.mp4",
+      "vod_remarks": "www.star.nesdis.noaa.gov"
+    },
+    {
+      "type_id": "74773827",
+      "type_name": "NOAA/NESDIS STAR",
+      "vod_content": "",
+      "vod_id": "d3b5627c3052a6cafb82cab4",
+      "vod_name": "2024 日食 · 近红外波段月影（NOAA/NESDIS STAR）",
+      "vod_pic": "",
+      "vod_play_from": "直连",
+      "vod_play_url": "播放$https://www.star.nesdis.noaa.gov/data/Eclipse2024/GOESSite/Eclipse_CONUS_Band3_Cities_Umbra.mp4",
+      "vod_remarks": "www.star.nesdis.noaa.gov"
+    }
+  ]
+}
