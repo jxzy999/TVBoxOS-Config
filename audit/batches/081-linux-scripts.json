@@ -1,0 +1,463 @@
+{
+  "batch": "081-linux-scripts",
+  "entries": [
+    {
+      "adapter": "python.js",
+      "at": "2026-12-26T13:41:00Z",
+      "attempts": [],
+      "hash": "acdcb85565931d0baa032a17bf3f2cc0e3b1295410d8a53352a8d4a3f971e42b",
+      "id": "L07-S043",
+      "mode": "离线重放",
+      "planHash": "01ab5bc4236c6eca20e302ac46a74dfe8f055a0b41dd848719c300081d3b5360",
+      "reason": "补充旧脚本接口回放，分类404，保留通用网页规则记录",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 0,
+          "ms": 1,
+          "status": "HTTP_404"
+        },
+        "detail": {
+          "count": 0,
+          "status": "NO_ID"
+        },
+        "entry": {
+          "status": "PINNED_TRANSLATION"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 4,
+          "count": 0,
+          "ms": 18,
+          "status": "EMPTY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "count": 0,
+          "status": "NO_ID"
+        },
+        "search": {
+          "count": 0,
+          "status": "DISABLED"
+        }
+      },
+      "supplement": true
+    },
+    {
+      "adapter": "dependency.missing",
+      "at": "2026-12-26T13:41:00Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:38:30Z",
+          "status": "HTTP_404",
+          "target": "f888b9578a2896a5cb072e1a1b7285e27db00a9fc52a6cb4b311cdd3fecd3d46"
+        }
+      ],
+      "hash": "1705bc9f0741e72248ca100dd4c1404e9b87089707af0a4dc75848126b076078",
+      "id": "L08-S038",
+      "mode": "Linux 联网",
+      "planHash": "",
+      "reason": "加载器和外置规则分别返回404，不凭同名文件替代",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "status": "NO_LOADER"
+        },
+        "detail": {
+          "status": "NO_LOADER"
+        },
+        "entry": {
+          "status": "HTTP_404"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "status": "NO_LOADER"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "profile": {
+          "bytes": 0,
+          "status": "HTTP_404"
+        },
+        "resolve": {
+          "status": "NO_LOADER"
+        },
+        "search": {
+          "status": "NO_LOADER"
+        }
+      }
+    },
+    {
+      "adapter": "python.audio",
+      "at": "2026-12-26T13:41:01Z",
+      "attempts": [],
+      "hash": "b8d4dc71654196af819c12b62df9f6b6116694943c836a433479e7c5a686a962",
+      "id": "L12-S093",
+      "mode": "Linux 隔离",
+      "planHash": "",
+      "reason": "听书插件在独立命名空间返回11个本地分类，外发调用在进程内拒绝，未取得有声内容",
+      "route": "仅声明代理能力",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "classes": 0,
+          "count": 0,
+          "requests": 3,
+          "status": "BLOCKED_IO"
+        },
+        "detail": {
+          "status": "NO_ID"
+        },
+        "entry": {
+          "classes": 0,
+          "count": 0,
+          "requests": 0,
+          "status": "OK"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 11,
+          "count": 0,
+          "requests": 3,
+          "status": "LOCAL_MENU"
+        },
+        "init": {
+          "classes": 0,
+          "count": 0,
+          "requests": 2,
+          "status": "OK"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "recent": {
+          "classes": 0,
+          "count": 0,
+          "requests": 3,
+          "status": "BLOCKED_IO"
+        },
+        "resolve": {
+          "status": "NO_EPISODE"
+        },
+        "search": {
+          "classes": 0,
+          "count": 0,
+          "requests": 3,
+          "status": "BLOCKED_IO"
+        }
+      }
+    },
+    {
+      "adapter": "python.js",
+      "at": "2026-12-26T13:41:01Z",
+      "attempts": [],
+      "hash": "d7d78673a4220002e85e732852f176cb9d13aea03b4cca0d028f68f953310cf0",
+      "id": "L13-S100",
+      "mode": "离线重放",
+      "planHash": "",
+      "reason": "本地分类可读，分类内容和搜索仅提供提交请求",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 0,
+          "status": "POST_REQUIRED"
+        },
+        "detail": {
+          "count": 0,
+          "status": "NO_ID"
+        },
+        "entry": {
+          "status": "PINNED_TRANSLATION"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 7,
+          "count": 0,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "count": 0,
+          "status": "NO_ID"
+        },
+        "search": {
+          "count": 0,
+          "status": "POST_REQUIRED"
+        }
+      }
+    },
+    {
+      "adapter": "python.js",
+      "at": "2026-12-26T13:41:01Z",
+      "attempts": [],
+      "hash": "57593dce44846b3c71a7414867496f0f7e3857f1aaf9312094d8dfa420e5722c",
+      "id": "L13-S101",
+      "mode": "离线重放",
+      "planHash": "e6d24499b7f68101f4449eb1d13bf05ff86e73c0f77ef951fa405180827e2672",
+      "reason": "分类和搜索的站点访问规则均重定向",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 0,
+          "ms": 0,
+          "status": "ROBOTS_HTTP_302"
+        },
+        "detail": {
+          "count": 0,
+          "status": "NO_ID"
+        },
+        "entry": {
+          "status": "PINNED_TRANSLATION"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 14,
+          "count": 0,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "count": 0,
+          "status": "NO_ID"
+        },
+        "search": {
+          "count": 0,
+          "ms": 0,
+          "status": "ROBOTS_HTTP_302"
+        }
+      }
+    },
+    {
+      "adapter": "python.js",
+      "at": "2026-12-26T13:41:01Z",
+      "attempts": [],
+      "hash": "ca7a10a5cdc486769be7070f3b13facd5f04cd84a39bd69f5e954591e84e7e13",
+      "id": "L13-S102",
+      "mode": "离线重放",
+      "planHash": "e232d1e000bc8ee5fa89a617ef2c15a148940af4f9ae40900117e2e90ce3dfeb",
+      "reason": "可读分类记录，原版详情依赖鉴权字段",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 1,
+          "ms": 1,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 0,
+          "status": "AUTH_QUERY_FIELD"
+        },
+        "entry": {
+          "status": "PINNED_TRANSLATION"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 7,
+          "count": 0,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "count": 0,
+          "direct": 0,
+          "status": "NO_EPISODE"
+        },
+        "search": {
+          "count": 0,
+          "status": "PRIVATE_QUERY_FIELD"
+        }
+      }
+    },
+    {
+      "adapter": "python.js",
+      "at": "2026-12-26T13:41:01Z",
+      "attempts": [],
+      "hash": "201d63df7b298d0226d3a88a608cdbf9f6da164436fc0d6d527fe63be9b40e2e",
+      "id": "L13-S103",
+      "mode": "离线重放",
+      "planHash": "e73a4926676c84188a14bb20ee4856a82506bb31ce6c9b2290fd7c2bf6597f36",
+      "reason": "缓存可读80条分类记录，搜索403，离线单独调用详情缺访问规则记录",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 80,
+          "ms": 1,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 0,
+          "ms": 2,
+          "status": "ROBOTS_OFFLINE_MISS"
+        },
+        "entry": {
+          "status": "PINNED_TRANSLATION"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 7,
+          "count": 0,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "count": 0,
+          "direct": 0,
+          "status": "NO_EPISODE"
+        },
+        "search": {
+          "count": 0,
+          "ms": 0,
+          "status": "HTTP_403"
+        }
+      }
+    },
+    {
+      "adapter": "python.js",
+      "at": "2026-12-26T13:41:02Z",
+      "attempts": [],
+      "hash": "f24b8262f859cd5c5eda6f316ecd4f7d136b85e787a664673f1c04cd92feaba4",
+      "id": "L13-S108",
+      "mode": "离线重放",
+      "planHash": "9e250d7d62ac3b84255f3c07204ee5908f9a301dd888002c610bf9b458838032",
+      "reason": "站点声明最小请求间隔超过客户端预算，保留分类定义",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 0,
+          "ms": 0,
+          "status": "ROBOTS_DELAY"
+        },
+        "detail": {
+          "count": 0,
+          "status": "NO_ID"
+        },
+        "entry": {
+          "status": "PINNED_TRANSLATION"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 12,
+          "count": 0,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "count": 0,
+          "status": "NO_ID"
+        },
+        "search": {
+          "count": 0,
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "python.js",
+      "at": "2026-12-26T13:41:02Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:38:32Z",
+          "status": "AST_ERROR",
+          "target": "b9c7f2cef98e585687adab6e2f8d050e42acbc784cd035a62ea9ef3d6199dc6b"
+        }
+      ],
+      "hash": "ac64e5858a2c1061d8ada338bc89109a16b320c2c94b9c82d963e2378029cfe8",
+      "id": "L14-S092",
+      "mode": "Linux 联网",
+      "planHash": "",
+      "reason": "听书外置规则无法作为标准脚本解析，附加模块404",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 0,
+          "status": "RULE_AST_ERROR"
+        },
+        "detail": {
+          "count": 0,
+          "status": "RULE_AST_ERROR"
+        },
+        "entry": {
+          "status": "RULE_AST_ERROR"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "count": 0,
+          "status": "RULE_AST_ERROR"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "profile": {
+          "bytes": 5376,
+          "status": "AST_ERROR"
+        },
+        "resolve": {
+          "count": 0,
+          "status": "RULE_AST_ERROR"
+        },
+        "search": {
+          "count": 0,
+          "status": "RULE_AST_ERROR"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

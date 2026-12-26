@@ -9468,3 +9468,14 @@ L05-S021,68a489e08fba1d0c978f5318557cb134c439c88e13811f2c64bd19034d794b0a,2026-1
 L05-S023,4e5a8f9bfd594f65804f1fb82f2f6a529a755302dc072b0e3970eeb25c7805fa,2026-12-26T13:40:56Z,Linux 联网,加载器受限，独立取得外置规则且与已审样本完全一致，通用规则返回54条故事，共用媒体样本503,适配/html.public,080-linux-scripts
 L07-S033,2de9edd0c2746f6eb290d6ef4fcfe77e850aa7394d812cb71bc99d4b2905fad3,2026-12-26T13:40:56Z,离线重放,直播目录缺可用站点访问规则，搜索含私有参数,适配/python.js,080-linux-scripts
 L07-S034,42de78214e3a8335fd118c21887c4794743b06fa4078018e757c8c529937ab6c,2026-12-26T13:40:56Z,离线重放,直播首页43条，分类7条，可选择房间，仍需网页解析,适配/python.js,080-linux-scripts
+L08-S038,1705bc9f0741e72248ca100dd4c1404e9b87089707af0a4dc75848126b076078,2026-12-26T13:38:30Z,Linux 联网,HTTP_404,适配/dependency.missing/请求1,081-linux-scripts
+L14-S092,ac64e5858a2c1061d8ada338bc89109a16b320c2c94b9c82d963e2378029cfe8,2026-12-26T13:38:32Z,Linux 联网,AST_ERROR,适配/python.js/请求1,081-linux-scripts
+L07-S043,acdcb85565931d0baa032a17bf3f2cc0e3b1295410d8a53352a8d4a3f971e42b,2026-12-26T13:41:00Z,离线重放,补充旧脚本接口回放，分类404，保留通用网页规则记录,适配/python.js,081-linux-scripts
+L08-S038,1705bc9f0741e72248ca100dd4c1404e9b87089707af0a4dc75848126b076078,2026-12-26T13:41:00Z,Linux 联网,加载器和外置规则分别返回404，不凭同名文件替代,适配/dependency.missing,081-linux-scripts
+L12-S093,b8d4dc71654196af819c12b62df9f6b6116694943c836a433479e7c5a686a962,2026-12-26T13:41:01Z,Linux 隔离,听书插件在独立命名空间返回11个本地分类，外发调用在进程内拒绝，未取得有声内容,适配/python.audio,081-linux-scripts
+L13-S100,d7d78673a4220002e85e732852f176cb9d13aea03b4cca0d028f68f953310cf0,2026-12-26T13:41:01Z,离线重放,本地分类可读，分类内容和搜索仅提供提交请求,适配/python.js,081-linux-scripts
+L13-S101,57593dce44846b3c71a7414867496f0f7e3857f1aaf9312094d8dfa420e5722c,2026-12-26T13:41:01Z,离线重放,分类和搜索的站点访问规则均重定向,适配/python.js,081-linux-scripts
+L13-S102,ca7a10a5cdc486769be7070f3b13facd5f04cd84a39bd69f5e954591e84e7e13,2026-12-26T13:41:01Z,离线重放,可读分类记录，原版详情依赖鉴权字段,适配/python.js,081-linux-scripts
+L13-S103,201d63df7b298d0226d3a88a608cdbf9f6da164436fc0d6d527fe63be9b40e2e,2026-12-26T13:41:01Z,离线重放,缓存可读80条分类记录，搜索403，离线单独调用详情缺访问规则记录,适配/python.js,081-linux-scripts
+L13-S108,f24b8262f859cd5c5eda6f316ecd4f7d136b85e787a664673f1c04cd92feaba4,2026-12-26T13:41:02Z,离线重放,站点声明最小请求间隔超过客户端预算，保留分类定义,适配/python.js,081-linux-scripts
+L14-S092,ac64e5858a2c1061d8ada338bc89109a16b320c2c94b9c82d963e2378029cfe8,2026-12-26T13:41:02Z,Linux 联网,听书外置规则无法作为标准脚本解析，附加模块404,适配/python.js,081-linux-scripts
