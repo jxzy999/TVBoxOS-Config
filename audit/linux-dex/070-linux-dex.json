@@ -1,0 +1,156 @@
+{
+  "batch": "070-linux-dex",
+  "entries": [
+    {
+      "at": "2026-12-26T13:26:54Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "f2bd56e9fe83d6ee9264459161ff4958cae90b142c49c5f93faf7406d1fe3f12",
+      "id": "L17-S041",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1302,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:53Z"
+    },
+    {
+      "at": "2026-12-26T13:26:54Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "7950dfff03aa12c269044bd409279840d44256e7b99a36406f48478325e35c10",
+      "id": "L17-S042",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1214,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:53Z"
+    },
+    {
+      "at": "2026-12-26T13:26:55Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "d2cd91679c7021ae6749c39f67bef4b53567e1f4b58c7d961b04791b9ab2b345",
+      "id": "L17-S043",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1405,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:54Z"
+    },
+    {
+      "at": "2026-12-26T13:26:55Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "191ba4c9ec30be3b03970b74c3660f8c2706fa3a6c873818fbb60be119258f81",
+      "id": "L17-S044",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1420,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:54Z"
+    },
+    {
+      "at": "2026-12-26T13:26:55Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "005827869ad4aac8c22ae604e784c5b845477d296a9a5dd4f32d89175b43e239",
+      "id": "L17-S046",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1568,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:54Z"
+    },
+    {
+      "at": "2026-12-26T13:26:55Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "dd2223e65c3dabe612fbc4138f302cc09c448b7662d5cef4fb7aa39596b19695",
+      "id": "L17-S047",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1492,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:54Z"
+    },
+    {
+      "at": "2026-12-26T13:26:56Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "587eb4f5c634dd4f876b662fb63c83951abfee131e88995f6a3e9daa26135b84",
+      "id": "L17-S048",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 763,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:55Z"
+    },
+    {
+      "at": "2026-12-26T13:26:56Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "b0d84da15049e057e6f44eb755a3dfb8f974b003022ed7423faa76153c3130d6",
+      "id": "L17-S049",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 833,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:55Z"
+    },
+    {
+      "at": "2026-12-26T13:26:57Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "f320fade1a43c2c30f287c604c6da2e7b97d991e3d1471ac5a9a25bd3f478561",
+      "id": "L17-S050",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1326,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:55Z"
+    },
+    {
+      "at": "2026-12-26T13:26:57Z",
+      "dep": "dd3421eb005412bcb10c2e19eb29156b6412c3976b8d1fa84716abe81577659f",
+      "hash": "7012d0b9b669f43ea2a13facffab93e427b77e78b9fc5714bedf24e18ee9c1ef",
+      "id": "L17-S051",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1327,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:55Z"
+    }
+  ],
+  "version": 1
+}
