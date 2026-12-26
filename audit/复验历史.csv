@@ -8936,3 +8936,13 @@ L12-S010,1598600e1e62063c7c13e6af750f9cf0187d8bcecb6c4bb40fe10b4a6127de8a,2026-1
 L12-S011,09ff7da07f047fa5cfa3b91e79f70a276ab6dcb422435623af742b46f9090a0b,2026-12-26T13:25:16Z,Linux 隔离,到达首页 / VerifyError / IllegalArgumentException / 未执行 / 未执行,插件逐项检查,035-linux-dex
 L12-S009,0a2c12a9bb87e0f47d6cade12cacc7b53cdc6a32da13d13a188beda7546a2829,2026-12-26T13:25:18Z,Linux 隔离,到达首页 / EMPTY / EMPTY / 未执行 / 未执行,插件逐项检查,035-linux-dex
 L12-S007,da8a481f0ac80a8b787a0165dd26e318b6a7de435f7329a0457e7dae7602e173,2026-12-26T13:25:19Z,Linux 隔离,到达首页 / VerifyError / VerifyError / 未执行 / 未执行,插件逐项检查,035-linux-dex
+L12-S012,2de021968068ede94c8c08f107816172c1b3be9985b4f892bc6b95d031557b58,2026-12-26T13:25:16Z,Linux 隔离,到达首页 / VerifyError / IllegalArgumentException / 未执行 / 未执行,插件逐项检查,036-linux-dex
+L12-S013,e400c67936535706d963d53d683a71df7e729683c3f3210bc417cdd05e7bdca2,2026-12-26T13:25:16Z,Linux 隔离,入口中断 / VerifyError / 未执行 / 未执行 / 未执行,插件逐项检查,036-linux-dex
+L12-S014,de83c140fd2675e473085680a9bf16d5003e25f22796ea32f155c0cb178d9049,2026-12-26T13:25:16Z,Linux 隔离,入口中断 / VerifyError / 未执行 / 未执行 / 未执行,插件逐项检查,036-linux-dex
+L12-S015,c5c39f010ee80fb9a35a40cfc04f44016f5aa7c903d6dddf665f133fa48ad94f,2026-12-26T13:25:16Z,Linux 隔离,入口中断 / VerifyError / 未执行 / 未执行 / 未执行,插件逐项检查,036-linux-dex
+L12-S016,006a20ce37cbb4cf92666a4d99ffacf8053147641930e04f70b3bd6a790877ed,2026-12-26T13:25:16Z,Linux 隔离,入口中断 / VerifyError / 未执行 / 未执行 / 未执行,插件逐项检查,036-linux-dex
+L12-S017,670e0869eeeae813f35f1b5be70b68a5b04af0c07b301d32b05ff7054e9bfb4f,2026-12-26T13:25:16Z,Linux 隔离,到达首页 / VerifyError / VerifyError / 未执行 / 未执行,插件逐项检查,036-linux-dex
+L12-S018,19216b7915c948bc4411dd3ee44f0d29a22fa2d6c984bbdf09e734f3d08c2b9f,2026-12-26T13:25:16Z,Linux 隔离,到达首页 / VerifyError / VerifyError / 未执行 / 未执行,插件逐项检查,036-linux-dex
+L12-S019,19e6369600e70d2e4807cddcaa76955bdc9b5d452a17e479997a28860a7d9f37,2026-12-26T13:25:17Z,Linux 隔离,到达首页 / VerifyError / VerifyError / 未执行 / 未执行,插件逐项检查,036-linux-dex
+L12-S020,0d6c8f251fe38b6a030b7e94b5dd622653283c578553ddc9b132fa8885914639,2026-12-26T13:25:17Z,Linux 隔离,到达首页 / UnsupportedOperationException / VerifyError / 未执行 / 未执行,插件逐项检查,036-linux-dex
+L12-S021,89b0d30d3cfbc3fd4fdde5846faf492f235bcb1c150d6aaad632bc29f59e5074,2026-12-26T13:25:17Z,Linux 隔离,到达首页 / EMPTY / VerifyError / 未执行 / 未执行,插件逐项检查,036-linux-dex
