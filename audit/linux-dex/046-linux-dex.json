@@ -1,0 +1,299 @@
+{
+  "batch": "046-linux-dex",
+  "entries": [
+    {
+      "at": "2026-12-26T13:25:42Z",
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "c774f903111e9b4071601600aeff34ebe599524f8ee262483023924a94f39775",
+      "id": "L13-S043",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 977,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:41Z"
+    },
+    {
+      "at": "2026-12-26T13:25:42Z",
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "b351865b8cb57611f9abcd5471171a00cdcd40b2683c8e97d5e94449a100011d",
+      "id": "L13-S044",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 1245,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:41Z"
+    },
+    {
+      "at": "2026-12-26T13:25:42Z",
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "349753ea6e38b20706e0ff3846bb583d19a922f8a722dae5c088d20be36990b9",
+      "id": "L13-S045",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 1334,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:41Z"
+    },
+    {
+      "at": "2026-12-26T13:25:42Z",
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "dba3fd48f55accb63e8b2691aa8da32f11ec1682a064754246d69a48fab3d4ff",
+      "id": "L13-S046",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 1242,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:41Z"
+    },
+    {
+      "at": "2026-12-26T13:25:43Z",
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "9758d6da3d42cc39f0bcdab19e11588f94956066af795ccadd1c6a3f4569fce4",
+      "id": "L13-S047",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 731,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:42Z"
+    },
+    {
+      "at": "2026-12-26T13:25:43Z",
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "b8091ead1cc769842e32782a509b7feedefa0bd982b2d48dcf883f9e09383ea3",
+      "id": "L13-S048",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 501,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:42Z"
+    },
+    {
+      "at": "2026-12-26T13:25:44Z",
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "fcad566a42070277fa1887e6aec7fcca27e4fdf1bdf67cf15a22179d7cdaa116",
+      "id": "L13-S049",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 1858,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:42Z"
+    },
+    {
+      "at": "2026-12-26T13:25:44Z",
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "65d8a3e4f10ef62a6fade58541b791a9dc6c85fa4ac4036430fa2244763d8e7c",
+      "id": "L13-S050",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 1873,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:42Z"
+    },
+    {
+      "at": "2026-12-26T13:25:44Z",
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "3fb4cbab3a94d562ba11f0173cfe31958beebe361c219af951aff7e49830c35a",
+      "id": "L13-S051",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 1867,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:43Z"
+    },
+    {
+      "at": "2026-12-26T13:25:44Z",
+      "dep": "0012f8afa20c2d17d6e7e03c9e9d6c895e42864fed6d0dbee07b4c649b4a716a",
+      "hash": "b78f8756ffd673cf5bc661e843f1f85c6d1515221e42fcf8fa539666420e2a58",
+      "id": "L13-S052",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 1628,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:43Z"
+    }
+  ],
+  "version": 1
+}
