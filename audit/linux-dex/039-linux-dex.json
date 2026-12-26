@@ -1,0 +1,332 @@
+{
+  "batch": "039-linux-dex",
+  "entries": [
+    {
+      "at": "2026-12-26T13:25:22Z",
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "ba75fd707ce75a4c8939aeb5b98c41f08cfa4c1c1d11d5f175c1830dd35dc0de",
+      "id": "L12-S060",
+      "jvm": {
+        "category": {
+          "count": 0,
+          "groups": 0,
+          "ms": 1,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 11,
+          "ms": 4,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "NoSuchMethodError",
+        "packageComponent": "ANDROID_API",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 37,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 0,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1371,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:20Z"
+    },
+    {
+      "at": "2026-12-26T13:25:22Z",
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "757efa1f0add813b9e3489e44b25526ccabd282346f49197546590a3f97b2317",
+      "id": "L12-S061",
+      "jvm": {
+        "category": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "UnsupportedOperationException"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 5,
+          "ms": 4,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "NoSuchMethodError",
+        "packageComponent": "ANDROID_API",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 36,
+          "status": "UnsupportedOperationException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "UnsupportedOperationException"
+        }
+      },
+      "ms": 1677,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:20Z"
+    },
+    {
+      "at": "2026-12-26T13:25:22Z",
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "9d547ea8ef78a6cd09cffafe159b3225ac4e10ec881e2615336996722abf38dc",
+      "id": "L12-S062",
+      "jvm": {
+        "category": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "UnsupportedOperationException"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 4,
+          "ms": 4,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "NoSuchMethodError",
+        "packageComponent": "ANDROID_API",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 35,
+          "status": "UnsupportedOperationException"
+        }
+      },
+      "ms": 1573,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:20Z"
+    },
+    {
+      "at": "2026-12-26T13:25:22Z",
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "82729edcd35e5dfac84d0e2eb9e6c21fdbbee5a8c7716fd8d6f6e43edf59b0cc",
+      "id": "L12-S063",
+      "jvm": {
+        "category": {
+          "count": 0,
+          "groups": 0,
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 6,
+          "ms": 4,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "NoSuchMethodError",
+        "packageComponent": "ANDROID_API",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 41,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 0,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1586,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:20Z"
+    },
+    {
+      "at": "2026-12-26T13:25:22Z",
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "2e556d9fb98234d9a10e25fe9a4d765bcd6095d2653d9e28bd4cc7c308c9b80c",
+      "id": "L12-S064",
+      "jvm": {
+        "category": {
+          "count": 0,
+          "groups": 0,
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 5,
+          "ms": 4,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "NoSuchMethodError",
+        "packageComponent": "ANDROID_API",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 47,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "PROVIDER_CLASS",
+          "ms": 6,
+          "status": "ClassNotFoundException"
+        }
+      },
+      "ms": 447,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:22Z"
+    },
+    {
+      "at": "2026-12-26T13:25:22Z",
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "a90f4aa2f7f9fd0b78f761e780f7fe0d8c7330558af808d7d7424c5abd850d42",
+      "id": "L12-S065",
+      "jvm": {
+        "component": "BYTECODE",
+        "error": "VerifyError",
+        "package": "NoSuchMethodError",
+        "packageComponent": "ANDROID_API"
+      },
+      "ms": 535,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:22Z"
+    },
+    {
+      "at": "2026-12-26T13:25:23Z",
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "a345cceaa3ca76397bb145c63c1c96e1abd4a5db7de18a8ceba40c95ea6a491b",
+      "id": "L12-S066",
+      "jvm": {
+        "category": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 5,
+          "ms": 9,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "NoSuchMethodError",
+        "packageComponent": "ANDROID_API",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "ms": 0,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1418,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:22Z"
+    },
+    {
+      "at": "2026-12-26T13:25:23Z",
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "5b9f81bd3e26d298836adf3d330ef74842a22ee34419bbf39df87da9c4a79816",
+      "id": "L12-S067",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "ms": 51,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "NoSuchMethodError",
+        "packageComponent": "ANDROID_API",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "UnsupportedOperationException"
+        }
+      },
+      "ms": 1351,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:22Z"
+    },
+    {
+      "at": "2026-12-26T13:25:23Z",
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "025908e111a1948adeacbe70b77d2dfb2e82fefb1ec674cb7745f38fb8528451",
+      "id": "L12-S068",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "ms": 39,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "NoSuchMethodError",
+        "packageComponent": "ANDROID_API",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "ms": 0,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1330,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:22Z"
+    },
+    {
+      "at": "2026-12-26T13:25:24Z",
+      "dep": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "hash": "5b2e89eb5502aa6fe0cea5301bc862570dca121de6d0ef10c222339e8d23ba2a",
+      "id": "L12-S069",
+      "jvm": {
+        "category": {
+          "component": "ANDROID_API",
+          "ms": 0,
+          "status": "NoSuchMethodError"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 2,
+          "ms": 9,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "NoSuchMethodError",
+        "packageComponent": "ANDROID_API",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "ms": 33,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1087,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:25:22Z"
+    }
+  ],
+  "version": 1
+}

@@ -8966,3 +8966,13 @@ L12-S056,f50e62b774e7c485ceafc36ca8709abd4381a89ff075a5acd2ea8f70f0cee05c,2026-1
 L12-S057,e47c9e25ea70ccb133ddb82e3eb62520147786da9eda890cac33f6c4a90f1900,2026-12-26T13:25:20Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,038-linux-dex
 L12-S058,a543c713f74782aee7afadd9c72c84ca233f40fd933232d31457c904509a3488,2026-12-26T13:25:20Z,Linux 隔离,到达首页 / VerifyError / UnsupportedOperationException / 未执行 / 未执行,插件逐项检查,038-linux-dex
 L12-S059,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72,2026-12-26T13:25:20Z,Linux 隔离,入口中断 / ClassNotFoundException / 未执行 / 未执行 / 未执行,插件逐项检查,038-linux-dex
+L12-S060,ba75fd707ce75a4c8939aeb5b98c41f08cfa4c1c1d11d5f175c1830dd35dc0de,2026-12-26T13:25:22Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,039-linux-dex
+L12-S061,757efa1f0add813b9e3489e44b25526ccabd282346f49197546590a3f97b2317,2026-12-26T13:25:22Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / UnsupportedOperationException / 未执行 / 未执行,插件逐项检查,039-linux-dex
+L12-S062,9d547ea8ef78a6cd09cffafe159b3225ac4e10ec881e2615336996722abf38dc,2026-12-26T13:25:22Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / UnsupportedOperationException / 未执行 / 未执行,插件逐项检查,039-linux-dex
+L12-S063,82729edcd35e5dfac84d0e2eb9e6c21fdbbee5a8c7716fd8d6f6e43edf59b0cc,2026-12-26T13:25:22Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,039-linux-dex
+L12-S064,2e556d9fb98234d9a10e25fe9a4d765bcd6095d2653d9e28bd4cc7c308c9b80c,2026-12-26T13:25:22Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / ClassNotFoundException / 未执行 / 未执行,插件逐项检查,039-linux-dex
+L12-S065,a90f4aa2f7f9fd0b78f761e780f7fe0d8c7330558af808d7d7424c5abd850d42,2026-12-26T13:25:22Z,Linux 隔离,入口中断 / VerifyError / 未执行 / 未执行 / 未执行,插件逐项检查,039-linux-dex
+L12-S066,a345cceaa3ca76397bb145c63c1c96e1abd4a5db7de18a8ceba40c95ea6a491b,2026-12-26T13:25:23Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,039-linux-dex
+L12-S067,5b9f81bd3e26d298836adf3d330ef74842a22ee34419bbf39df87da9c4a79816,2026-12-26T13:25:23Z,Linux 隔离,到达首页 / EMPTY / UnsupportedOperationException / 未执行 / 未执行,插件逐项检查,039-linux-dex
+L12-S068,025908e111a1948adeacbe70b77d2dfb2e82fefb1ec674cb7745f38fb8528451,2026-12-26T13:25:23Z,Linux 隔离,到达首页 / EMPTY / EMPTY / 未执行 / 未执行,插件逐项检查,039-linux-dex
+L12-S069,5b2e89eb5502aa6fe0cea5301bc862570dca121de6d0ef10c222339e8d23ba2a,2026-12-26T13:25:24Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,039-linux-dex
