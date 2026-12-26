@@ -130,6 +130,8 @@ def update(
             else max(
                 [started]
                 + [r.get("at", 0) for r in results.values()]
+                + [r["search"]["at"] for r in results.values()]
+                + [r["at"] for r in lists.values()]
                 + [r["at"] for r in records.values() if r["status"] != "MISSING"]
             )
         )

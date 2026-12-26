@@ -6,6 +6,7 @@ import csv
 import json
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from discovery.public_urls import public_entry
@@ -27,6 +28,11 @@ def require(value, msg):
 
 def load(p):
     return json.loads(p.read_bytes())
+
+
+def check_times(row, end):
+    stamps = [r["at"] for r in row.get("prior", ())] + [row["at"]]
+    require(stamps == sorted(stamps) and 0 <= stamps[0] and stamps[-1] <= end, "inconsistent probe times")
 
 
 def links(folder, name):
@@ -63,6 +69,10 @@ def check(folder: Path, *, summary=None):
     ledger = folder / "ledger"
     if summary is None:
         summary = load(ledger / "current.json")
+    end = datetime.fromisoformat(summary["completed_at"])
+    start = datetime.fromisoformat(summary["started_at"])
+    require(start.tzinfo and end.tzinfo and start <= end, "invalid run timestamps")
+    completed = end.timestamp()
     require(
         summary["base"] == ROOT and summary["interval_hours"] == 72,
         "incorrect public base or refresh interval",
@@ -70,6 +80,7 @@ def check(folder: Path, *, summary=None):
     src = {}
     for r in read_lines(ledger / "sources.jsonl"):
         url = r["url"]
+        require(0 < r["observed"] <= r["checked"] <= completed, "inconsistent source times")
         require(
             url
             and canon(url, readme=True) == url
@@ -86,6 +97,8 @@ def check(folder: Path, *, summary=None):
     for r in read_lines(ledger / "native.jsonl"):
         s = r["site"]
         c = r["catalog"]
+        check_times(c, completed)
+        check_times(c["search"], completed)
         key = s["key"]
         require(native(s) == s and public_entry(s), "forbidden raw site")
         require(r["sources"] and set(r["sources"]) <= src.keys(), "orphan native site")
@@ -198,6 +211,8 @@ def check(folder: Path, *, summary=None):
         )
         unique.add(u)
     receipts = {r["url"]: r for r in read_lines(ledger / "live.jsonl")}
+    for receipt in receipts.values():
+        check_times(receipt, completed)
     require(
         unique == receipts.keys() and sum(ready(r) for r in receipts.values()) == summary["live_text_ok"],
         "missing list evidence",

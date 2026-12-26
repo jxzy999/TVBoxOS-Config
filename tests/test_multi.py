@@ -1,6 +1,7 @@
 """Offline tests for the separate tvbox-multi branch. Never contact a real source."""
 
 import gzip
+import hashlib
 import json
 import time
 from contextlib import redirect_stdout
@@ -16,6 +17,7 @@ from multi import catalog, documents
 from multi.assemble import ROOT, order
 from multi.crawl import collect, read_seeds
 from multi.fetch import Archive, CyclePauses, GatewayOutage, Pull, digest
+from multi.file_check import compare
 from multi.inventory import inventory
 from multi.labs import Client, Paused
 from multi.ledger import Inventory, project
@@ -579,6 +581,49 @@ class MultiFiles(TestCase):
             self.assertNotIn(BASE + name, found)
         self.assertIn(("SITES", BASE + "second.json"), expanded_candidates(self.a, {BASE + "second.json"}))
 
+    def test_git_text_is_separate_from_an_address_check(self):
+        for folder in ("trees", "blobs", "git-prefixes"):
+            (self.work / folder).mkdir()
+        (self.out / "ledger").mkdir(parents=True)
+        base = "https://raw.githubusercontent.com/demo/repo/main/"
+        data = b"A,https://cdn.example.org/a\nB,https://cdn.example.org/b"
+        sha = hashlib.sha1(
+            b"blob " + str(len(data)).encode() + b"\0" + data, usedforsecurity=False
+        ).hexdigest()
+        tree = dict(
+            repo="demo/repo",
+            branch="main",
+            state="OK",
+            files=[[name, sha, len(data)] for name in ("a.txt", "b.txt")],
+        )
+        (self.work / "trees/demo.json").write_bytes(b(tree))
+        checks = [
+            dict(url=base + "a.txt", status="TXT", at=1000, sample=2),
+            dict(url=base + "b.txt", status="HTTP_404", at=1010, sample=0),
+            dict(url=base.replace("/main/", "/dev/") + "a.txt", status="TXT", at=1500, sample=2),
+        ]
+        path = self.out / "ledger/live.jsonl"
+        initial = b"\n".join(b(r) for r in checks)
+        path.write_bytes(initial)
+        receipt = self.work / "git-prefixes" / (sha + ".json")
+        receipt.write_bytes(b(dict(sha=sha, sample=data.decode(), at=1300)))
+        with mock.patch("multi.file_check.inspect_list", wraps=inspect_list) as inspect:
+            rows = sorted(compare(self.work, self.out))
+            self.assertEqual(inspect.call_count, 1)
+        self.assertEqual([r[1] for r in rows], ["两处均有清单", "仅仓库有清单"])
+        self.assertEqual(rows[1][2], "HTTP_404")
+        self.assertEqual(path.read_bytes(), initial)
+        receipt.write_bytes(b(dict(sha="0" * 40, sample=data.decode(), at=1200)))
+        with self.assertRaisesRegex(ValueError, "public directory"):
+            list(compare(self.work, self.out))
+        blob = self.work / "blobs" / sha
+        blob.with_suffix(".json").write_bytes(b(dict(at=1400, state="OK")))
+        blob.with_suffix(".gz").write_bytes(gzip.compress(data))
+        self.assertEqual({row[7] for row in compare(self.work, self.out)}, {"同轮 Git 文件开头"})
+        blob.with_suffix(".gz").write_bytes(gzip.compress(data[::-1]))
+        with self.assertRaisesRegex(ValueError, "Git payload"):
+            list(compare(self.work, self.out))
+
     def test_failed_refresh_preserves_previous(self):
         self.build()
         before = {p: p.read_bytes() for p in self.out.rglob("*") if p.is_file()}
@@ -597,6 +642,26 @@ class MultiFiles(TestCase):
         probes = (self.out / "ledger/probes.csv").read_text()
         self.assertIn("TIMEOUT", probes)
         self.assertIn("CATALOG", probes)
+
+    def test_replay_includes_latest_search_and_list_samples(self):
+        stamp = int(time.time()) + 50
+        for folder, url, row in (
+            ("live-samples", BASE + "public.m3u", dict(status="M3U", sample=3, at=stamp)),
+            ("search", search_url(SITE), dict(status="MATCH", matches=1, at=stamp + 5)),
+        ):
+            path = self.work / folder
+            path.mkdir()
+            (path / (digest(url) + ".json")).write_bytes(b(row))
+        self.assertEqual(datetime.fromisoformat(self.build()["completed_at"]).timestamp(), stamp + 5)
+        check(self.out)
+        live = self.out / "ledger/live.jsonl"
+        content = json.loads(live.read_bytes())
+        live.write_bytes(b(dict(content, at=stamp + 6)))
+        with self.assertRaisesRegex(ValueError, "inconsistent probe times"):
+            check(self.out)
+        live.write_bytes(b(dict(content, prior=[dict(at=stamp + 1, status="GATEWAY_ERROR")])))
+        with self.assertRaisesRegex(ValueError, "inconsistent probe times"):
+            check(self.out)
 
     def test_streams_are_never_fetched(self):
         url = BASE + "public.m3u"
