@@ -1,18 +1,19 @@
 {
-  "date_utc": "2026-12-26T18:33:34Z",
+  "date_utc": "2026-12-26T18:46:51Z",
   "scope": "公开项目搜索。只统计候选目录，不代表配置有效或视频可播。",
-  "projects": 8012,
+  "projects": 9497,
   "platforms": {
     "github.com": {
-      "candidate_projects": 7215,
+      "candidate_projects": 8700,
       "directory_status": {
         "HTTP_404": 11,
         "HTTP_409": 11,
-        "OK": 7188,
+        "OK": 7862,
+        "PENDING": 811,
         "ROOT_ONLY": 4,
         "TOO_LARGE": 1
       },
-      "candidate_files_found_in": 6951
+      "candidate_files_found_in": 7593
     },
     "gitlab.com": {
       "candidate_projects": 213,
@@ -34,7 +35,7 @@
       "candidate_files_found_in": 290
     }
   },
-  "seed_documents": 7213,
-  "seed_projects_or_hosts": 2331,
+  "seed_documents": 8286,
+  "seed_projects_or_hosts": 2726,
   "project_aliases_redacted": 36
 }
