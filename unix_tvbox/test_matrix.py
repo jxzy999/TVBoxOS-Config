@@ -38,6 +38,31 @@ class MatrixTests(unittest.TestCase):
             self.assertFalse(matrix.rendered(dict(record, stages=stages)))
         self.assertFalse(matrix.rendered(dict(record, stages={"play": play})))
 
+    def test_direct_media_must_have_bytes_resolution_and_moving_frames(self):
+        stages = dict(
+            play=dict(
+                status="RENDERED",
+                positionMs=2800,
+                width=640,
+                height=360,
+                frames=68,
+                light=68,
+                rendered=69,
+                movement=19,
+            ),
+            resolve=dict(status="DIRECT_CANDIDATE"),
+            manifest=dict(status="DIRECT", bytes=1105443),
+        )
+        record = dict(mode="离线重放", adapter="html.public", planHash="a" * 64)
+        self.assertTrue(matrix.rendered(dict(record, stages=checkpoint.redact(stages))))
+        for change in (
+            dict(play=dict(stages["play"], movement=0)),
+            dict(resolve=dict(status="NONE")),
+            dict(manifest=dict(status="DIRECT")),
+            dict(manifest=dict(status="HTTP_503", bytes=1024)),
+        ):
+            self.assertFalse(matrix.rendered(dict(record, stages=dict(stages, **change))))
+
     def test_counts_separate_templates_tools_and_sites(self):
         p = dict(
             规则指纹="a" * 64,

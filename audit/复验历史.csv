@@ -10335,3 +10335,15 @@ L07-S017,25fb976d863130aeddc9fb9297fd86c2839d6430f5809d2efd1e7e1ba6453f76,2026-1
 L07-S017,25fb976d863130aeddc9fb9297fd86c2839d6430f5809d2efd1e7e1ba6453f76,2026-12-26T14:43:24.330000Z,Android 模拟器,ISOLATED_EMPTY,上游原始安卓插件/搜索,165-android-contrast
 L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:44:28Z,Android 模拟器,PYTHON_INIT_INTERRUPTED,Python 冷启动/初始化,165-android-contrast
 L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:45:28Z,Android 模拟器,HTTP_404,Python 转换草稿/媒体请求,165-android-contrast
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:45:53Z,Linux 联网,RANGE_HTTP_206,适配/html.public/请求1,166-range-display
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:46:56Z,Linux 联网,RANGE_HTTP_503,适配/html.public/请求2,166-range-display
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:47:08Z,离线重放,故事目录五十四条，分段取得前两兆后独立渲染七秒，后续请求有503，未确认长播,适配/html.public,166-range-display
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:47:43Z,Linux 联网,RANGE_HTTP_206,适配/html.public/请求3,166-range-display
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:47:49Z,Linux 联网,RANGE_HTTP_206,适配/html.public/请求4,166-range-display
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:47:55Z,Linux 联网,RANGE_HTTP_206,适配/html.public/请求5,166-range-display
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:48:06Z,Linux 联网,RANGE_HTTP_206,适配/html.public/请求6,166-range-display
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:48:13Z,Linux 联网,RANGE_HTTP_503,适配/html.public/请求7,166-range-display
+L05-S023,4e5a8f9bfd594f65804f1fb82f2f6a529a755302dc072b0e3970eeb25c7805fa,2026-12-26T14:49:17Z,离线重放,与同站其他配置共用原始媒体首段，按本条规则独立解析并渲染四秒，非独立新站,适配/html.public,166-range-display
+L07-S043,acdcb85565931d0baa032a17bf3f2cc0e3b1295410d8a53352a8d4a3f971e42b,2026-12-26T14:49:24Z,离线重放,与同站其他配置共用原始媒体首段，按本条规则独立解析并渲染四秒，非独立新站,适配/html.public,166-range-display
+L15-S002,607e51e25532b038f28794342f833dad888e7ced777dd233b1471b455a7fd32a,2026-12-26T14:49:31Z,离线重放,与同站其他配置共用原始媒体首段，按本条规则独立解析并渲染四秒，非独立新站,适配/html.public,166-range-display
+L15-S003,258a50e6430f724f5239640576ce46a4501211e324567f164b77a15613cb6701,2026-12-26T14:49:38Z,离线重放,与同站其他配置共用原始媒体首段，按本条规则独立解析并渲染四秒，非独立新站,适配/html.public,166-range-display

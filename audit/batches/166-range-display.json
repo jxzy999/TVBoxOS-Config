@@ -1,0 +1,327 @@
+{
+  "batch": "166-range-display",
+  "entries": [
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T14:47:08Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T14:45:53Z",
+          "status": "RANGE_HTTP_206",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:46:56Z",
+          "status": "RANGE_HTTP_503",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:47:43Z",
+          "status": "RANGE_HTTP_206",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:47:49Z",
+          "status": "RANGE_HTTP_206",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:47:55Z",
+          "status": "RANGE_HTTP_206",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:48:06Z",
+          "status": "RANGE_HTTP_206",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:48:13Z",
+          "status": "RANGE_HTTP_503",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        }
+      ],
+      "hash": "d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b",
+      "id": "L12-S097",
+      "mode": "离线重放",
+      "planHash": "cbf603051cd1b365c643aeae8cfec6b18bbdb29ddafff9a426e0112efb20df90",
+      "reason": "故事目录五十四条，分段取得前两兆后独立渲染七秒，后续请求有503，未确认长播",
+      "route": "样本直连出帧",
+      "stages": {
+        "android": {
+          "status": "PENDING"
+        },
+        "category": {
+          "count": 54,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 54,
+          "status": "OK"
+        },
+        "manifest": {
+          "bytes": 2097152,
+          "status": "DIRECT"
+        },
+        "play": {
+          "dropped": 0,
+          "firstFrameMs": 48,
+          "frames": 158,
+          "height": 720,
+          "light": 158,
+          "movement": 71,
+          "positionMs": 6958,
+          "rendered": 167,
+          "status": "RENDERED",
+          "width": 1280
+        },
+        "resolve": {
+          "direct": 1,
+          "status": "DIRECT_CANDIDATE"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T14:49:17Z",
+      "attempts": [],
+      "hash": "4e5a8f9bfd594f65804f1fb82f2f6a529a755302dc072b0e3970eeb25c7805fa",
+      "id": "L05-S023",
+      "mode": "离线重放",
+      "planHash": "cbf603051cd1b365c643aeae8cfec6b18bbdb29ddafff9a426e0112efb20df90",
+      "reason": "与同站其他配置共用原始媒体首段，按本条规则独立解析并渲染四秒，非独立新站",
+      "route": "样本直连出帧",
+      "stages": {
+        "android": {
+          "status": "PENDING"
+        },
+        "category": {
+          "count": 54,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 54,
+          "status": "OK"
+        },
+        "manifest": {
+          "bytes": 2097152,
+          "status": "DIRECT"
+        },
+        "play": {
+          "dropped": 0,
+          "firstFrameMs": 61,
+          "frames": 83,
+          "height": 720,
+          "light": 83,
+          "movement": 54,
+          "positionMs": 3958,
+          "rendered": 95,
+          "status": "RENDERED",
+          "width": 1280
+        },
+        "resolve": {
+          "direct": 1,
+          "status": "DIRECT_CANDIDATE"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T14:49:24Z",
+      "attempts": [],
+      "hash": "acdcb85565931d0baa032a17bf3f2cc0e3b1295410d8a53352a8d4a3f971e42b",
+      "id": "L07-S043",
+      "mode": "离线重放",
+      "planHash": "cbf603051cd1b365c643aeae8cfec6b18bbdb29ddafff9a426e0112efb20df90",
+      "reason": "与同站其他配置共用原始媒体首段，按本条规则独立解析并渲染四秒，非独立新站",
+      "route": "样本直连出帧",
+      "stages": {
+        "android": {
+          "status": "PENDING"
+        },
+        "category": {
+          "count": 54,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 54,
+          "status": "OK"
+        },
+        "manifest": {
+          "bytes": 2097152,
+          "status": "DIRECT"
+        },
+        "play": {
+          "dropped": 0,
+          "firstFrameMs": 32,
+          "frames": 93,
+          "height": 720,
+          "light": 93,
+          "movement": 56,
+          "positionMs": 3958,
+          "rendered": 95,
+          "status": "RENDERED",
+          "width": 1280
+        },
+        "resolve": {
+          "direct": 1,
+          "status": "DIRECT_CANDIDATE"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T14:49:31Z",
+      "attempts": [],
+      "hash": "607e51e25532b038f28794342f833dad888e7ced777dd233b1471b455a7fd32a",
+      "id": "L15-S002",
+      "mode": "离线重放",
+      "planHash": "cbf603051cd1b365c643aeae8cfec6b18bbdb29ddafff9a426e0112efb20df90",
+      "reason": "与同站其他配置共用原始媒体首段，按本条规则独立解析并渲染四秒，非独立新站",
+      "route": "样本直连出帧",
+      "stages": {
+        "android": {
+          "status": "PENDING"
+        },
+        "category": {
+          "count": 54,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 54,
+          "status": "OK"
+        },
+        "manifest": {
+          "bytes": 2097152,
+          "status": "DIRECT"
+        },
+        "play": {
+          "dropped": 0,
+          "firstFrameMs": 43,
+          "frames": 94,
+          "height": 720,
+          "light": 94,
+          "movement": 56,
+          "positionMs": 3958,
+          "rendered": 95,
+          "status": "RENDERED",
+          "width": 1280
+        },
+        "resolve": {
+          "direct": 1,
+          "status": "DIRECT_CANDIDATE"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T14:49:38Z",
+      "attempts": [],
+      "hash": "258a50e6430f724f5239640576ce46a4501211e324567f164b77a15613cb6701",
+      "id": "L15-S003",
+      "mode": "离线重放",
+      "planHash": "cbf603051cd1b365c643aeae8cfec6b18bbdb29ddafff9a426e0112efb20df90",
+      "reason": "与同站其他配置共用原始媒体首段，按本条规则独立解析并渲染四秒，非独立新站",
+      "route": "样本直连出帧",
+      "stages": {
+        "android": {
+          "status": "PENDING"
+        },
+        "category": {
+          "count": 54,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 54,
+          "status": "OK"
+        },
+        "manifest": {
+          "bytes": 2097152,
+          "status": "DIRECT"
+        },
+        "play": {
+          "dropped": 1,
+          "firstFrameMs": 35,
+          "frames": 88,
+          "height": 720,
+          "light": 88,
+          "movement": 54,
+          "positionMs": 3958,
+          "rendered": 95,
+          "status": "RENDERED",
+          "width": 1280
+        },
+        "resolve": {
+          "direct": 1,
+          "status": "DIRECT_CANDIDATE"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

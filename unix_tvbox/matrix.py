@@ -65,11 +65,19 @@ def rendered(record):
     """Display proof belongs to this plan and site, never to a shared clip."""
     t = record.get("stages", {})
     p = t.get("play", {})
+    manifest = t.get("manifest", {})
+    # media.preview reports DIRECT for clear MP4/TS. Require actual bytes
+    # and a resolved video as well as the browser evidence below.
+    direct = (
+        manifest.get("status") == "DIRECT"
+        and manifest.get("bytes", 0) > 0
+        and t.get("resolve", {}).get("status") == "DIRECT_CANDIDATE"
+    )
     return (
         record.get("mode") in ("离线重放", "Linux 联网", "Linux 隔离")
         and bool(record.get("planHash"))
         and record.get("adapter") not in UTILITY
-        and t.get("manifest", {}).get("status") == "OK"
+        and (manifest.get("status") == "OK" or direct)
         and p.get("status") == "RENDERED"
         and p.get("positionMs", 0) >= 700
         and p.get("frames", 0) >= 3
