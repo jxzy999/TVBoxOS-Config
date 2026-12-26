@@ -233,7 +233,21 @@ def check(folder: Path, *, summary=None):
         "unexpected or missing generated file",
     )
     with (ledger / "attempts.csv").open(encoding="utf-8-sig", newline="") as f:
-        require(sum(1 for _ in csv.reader(f)) - 1 == summary["crawl"]["documents"], "coverage mismatch")
+        rows = csv.reader(f)
+        next(rows)
+        attempts = {r[0]: r[5] or r[4] for r in rows}
+        require(len(attempts) == summary["crawl"]["documents"], "coverage mismatch")
+    count = 0
+    with (ledger / "links.csv").open(encoding="utf-8-sig", newline="") as f:
+        rows = csv.reader(f)
+        next(rows)
+        for parent, child, result in rows:
+            require(
+                parent in attempts and result == attempts.get(child, "NOT_SCHEDULED"),
+                "invalid reference evidence",
+            )
+            count += 1
+    require(count == summary["crawl"]["links"], "reference coverage mismatch")
     require(
         list(read_lines(ledger / "history.jsonl"))[-1]["completed_at"] == summary["completed_at"],
         "missing run history",

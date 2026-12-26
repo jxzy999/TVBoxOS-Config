@@ -401,6 +401,20 @@ class MultiFiles(TestCase):
         self.assertEqual(len(origin.productive), 5)
         self.assertEqual(len(origin.native.variants), 1)
 
+    def test_links_from_unproductive_lists_remain_traceable(self):
+        url = "https://raw.githubusercontent.com/o/p/main/README.md"
+        target = BASE + "unavailable.json"
+        self.a.save(url, "OK", ("# TVBox 订阅\n" + target + "\n").encode())
+        self.a.save(target, "HTTP_404")
+        summary = update(self.out, self.work, [self.root, url], network=False)
+        links = (self.out / "ledger/links.csv").read_text()
+        self.assertEqual(len(links.splitlines()) - 1, summary["crawl"]["links"])
+        self.assertIn(digest(url)[:18] + "," + digest(target)[:18] + ",HTTP_404", links)
+        self.assertNotIn("unavailable.json", links)
+        (self.out / "ledger/links.csv").write_text(links.replace("HTTP_404", "OK"))
+        with self.assertRaisesRegex(ValueError, "reference evidence"):
+            check(self.out)
+
     def test_offline_pipeline(self):
         with mock.patch("socket.getaddrinfo", side_effect=AssertionError("network request")):
             s = self.build()

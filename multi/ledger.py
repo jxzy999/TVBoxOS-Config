@@ -237,7 +237,7 @@ class Inventory:
                 grouped[row["project"]].append(row)
             if row["kind"] != "INDEX":
                 continue
-            children = [self.sources.get(source_id(u)) for u in edges.get(row["url"], [])]
+            children = [self.sources.get(source_id(u)) for u in dict.fromkeys(edges.get(row["url"], []))]
             leaves = [r for r in children if r and not r["retained"] and r["kind"] == "SITES"]
             nested = sum(bool(r and not r["retained"] and r["kind"] == "INDEX") for r in children)
             indices.append(
@@ -400,14 +400,16 @@ class Inventory:
                     if r["counts"].get(kind)
                 ),
             )
-        csvfile(
-            root / "links.csv",
-            ["父仓编号", "子文档编号"],
-            (
-                (source_id(url), source_id(child))
-                for url in sorted(edges)
-                if source_id(url) in self.sources
-                for child in sorted(set(edges[url]))
-            ),
-        )
+
+        def links():
+            # Even an unproductive text list can tell us why a document was
+            # requested. Preserve its ID but never expose an unconfirmed URL.
+            for url in sorted(edges):
+                parent = source_id(url)
+                for child in sorted(edges[url]):
+                    doc = records.get(child)
+                    result = doc.get("kind") or doc["status"] if doc else "NOT_SCHEDULED"
+                    yield parent, source_id(child), result
+
+        csvfile(root / "links.csv", ["父仓编号", "子文档编号", "子文档结果"], links())
         return dict(Counter(change for _, change, _, _ in self.changes))
