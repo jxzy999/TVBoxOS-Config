@@ -1,0 +1,111 @@
+[
+  {
+    "target": "dbae2d0204aa489e234eb2f903a0127b17c712386428cab12b86c5f68aa75867",
+    "at": "2026-12-26T15:23:24Z",
+    "ms": 5196,
+    "previous": "REQUEST_FAILED",
+    "status": "ROBOTS_REQUEST_FAILED",
+    "source": [
+      {
+        "id": "L14-S086",
+        "hash": "99e181452aee79a041e05f4f43bd006fafa6de9410b0b649e0bc50b330f5a8c2"
+      }
+    ]
+  },
+  {
+    "target": "e1d852033715ad035adffaa84ff961398a2cb76af399cfe2b600543e0287ddb3",
+    "at": "2026-12-26T15:23:30Z",
+    "ms": 10017,
+    "previous": "REQUEST_FAILED",
+    "status": "ROBOTS_TIMEOUT",
+    "source": [
+      {
+        "id": "L14-S082",
+        "hash": "24e5441025908bb3f26b71c65fd30c10d39e88d91d6101954e69220a6c94c2c2"
+      },
+      {
+        "id": "L18-S010",
+        "hash": "8dcc152e93801793f5a1db6cd203220a1873ab4f878411724458f480b5f964d3"
+      }
+    ]
+  },
+  {
+    "target": "e826f4598432e5bccff2069f5c5b6f11e986730d775b2dfe3ff64606d9a84cab",
+    "at": "2026-12-26T15:23:21Z",
+    "ms": 319,
+    "previous": "REQUEST_FAILED",
+    "status": "ROBOTS_DNS_ERROR",
+    "source": [
+      {
+        "id": "L12-S060",
+        "hash": "ba75fd707ce75a4c8939aeb5b98c41f08cfa4c1c1d11d5f175c1830dd35dc0de"
+      }
+    ]
+  },
+  {
+    "target": "ec72473973f40eaea262699db2a817deceb00d3443be34088c83b2f96f065982",
+    "at": "2026-12-26T15:23:29Z",
+    "ms": 7866,
+    "previous": "HTTP_500",
+    "status": "ROBOTS_DENIED",
+    "source": [
+      {
+        "id": "L09-S043",
+        "hash": "870d0608d86fa18ff1f327c2f1075d416d07b75f81e31408448f5425e75800f5"
+      },
+      {
+        "id": "L11-S095",
+        "hash": "4fa191a5fc46aa95538f7bcc444ce1482ac62f6b8478b6afe09519deaa01006e"
+      }
+    ]
+  },
+  {
+    "target": "f41292947ff3545d35593ad6c315ffcc7053694d6bb981854073a7dcebcbf3c8",
+    "at": "2026-12-26T15:23:33Z",
+    "ms": 10045,
+    "previous": "REQUEST_FAILED",
+    "status": "RESPONSE",
+    "source": [
+      {
+        "id": "L08-S027",
+        "hash": "3e1f3e2b8fbbfe1a221785f5cb4c724fa9b23a817c5e65e6bf5085944588f915"
+      }
+    ],
+    "bytes": 31376,
+    "responseHash": "a88c30620a3f9a7e2774590ef2df6f1d2ab834839f1c6f7d7c06fc602e37a2b0"
+  },
+  {
+    "target": "f7f98333725bb7540c2da89a246077aa9bf21dc0efa5baaa395753cd2ab5d56c",
+    "at": "2026-12-26T15:23:30Z",
+    "ms": 6106,
+    "previous": "REQUEST_FAILED",
+    "status": "ROBOTS_DNS_ERROR",
+    "source": [
+      {
+        "id": "L08-S021",
+        "hash": "f06d9ecd17f2846622fe14e71f4a76e816fd41d6ba909e68471450791e186c09"
+      },
+      {
+        "id": "L09-S041",
+        "hash": "89945eca3265e2f5c8ac33338600c5d7281ee6d9b84dea93be564cfba75353a5"
+      },
+      {
+        "id": "L18-S015",
+        "hash": "b7be4aa3bae61ed5dca65b0dfad8044f12d6860f1e244df52b74611487487f80"
+      }
+    ]
+  },
+  {
+    "target": "fd0d79f09232fd4e467bec00d63ffcf492fbc169cdf4c2ab89c74b26c7dc6a31",
+    "at": "2026-12-26T15:23:34Z",
+    "ms": 8738,
+    "previous": "REQUEST_FAILED",
+    "status": "ROBOTS_DNS_ERROR",
+    "source": [
+      {
+        "id": "L13-S120",
+        "hash": "3cee8e0a3801de819c1c36de6accdbc422f604872e38dae6b9d7b37803fcdbdf"
+      }
+    ]
+  }
+]
