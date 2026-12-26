@@ -1,0 +1,37 @@
+{
+  "repository": "jxzy999/TVBoxOS-Config",
+  "origins": [
+    "http://120.46.39.251",
+    "https://www.star.nesdis.noaa.gov"
+  ],
+  "upstreams": [
+    "http://120.46.39.251/tvbox/duo.json"
+  ],
+  "queries": [],
+  "providers": [
+    "peertube"
+  ],
+  "seeds": [
+    "https://www.star.nesdis.noaa.gov/data/Eclipse2024/GOESSite/Eclipse_CONUS_GEOCOLOR_Cities_Umbra.mp4",
+    "https://www.star.nesdis.noaa.gov/data/Eclipse2024/GOESSite/Eclipse_CONUS_Band3_Cities_Umbra.mp4"
+  ],
+  "allow_plugins": false,
+  "adapter_commit": null,
+  "max_configs": 60,
+  "max_checks": 40,
+  "max_pages": 80,
+  "max_probes": 120,
+  "max_depth": 2,
+  "delay": 1.0,
+  "retain_days": 14,
+  "seed_labels": {
+    "https://www.star.nesdis.noaa.gov/data/Eclipse2024/GOESSite/Eclipse_CONUS_GEOCOLOR_Cities_Umbra.mp4": {
+      "title": "2024 日食 · 美国大陆月影（NOAA/NESDIS STAR）",
+      "category": "NOAA/NESDIS STAR"
+    },
+    "https://www.star.nesdis.noaa.gov/data/Eclipse2024/GOESSite/Eclipse_CONUS_Band3_Cities_Umbra.mp4": {
+      "title": "2024 日食 · 近红外波段月影（NOAA/NESDIS STAR）",
+      "category": "NOAA/NESDIS STAR"
+    }
+  }
+}

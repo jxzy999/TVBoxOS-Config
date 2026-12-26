@@ -54,6 +54,17 @@ class CrawlTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 settings(**changes)
 
+    def test_reviewed_direct_seed_attribution(self):
+        config = settings(seeds=[MOVIE], seed_labels={MOVIE: {"title": "Official video",
+                                                              "category": "Official provider"}})
+        result = sync(config, self.catalog)
+        self.assertEqual(result["verified"], 1)
+        self.client.get.assert_not_called()
+        item = self.catalog.read()[1][0]
+        self.assertEqual((item["title"], item["category"]), ("Official video", "Official provider"))
+        with self.assertRaises(ValueError):
+            settings(seeds=[MOVIE], seed_labels={OTHER + "/a.mp4": {"title": "Unapproved"}})
+
     def test_discover_after_redirect_and_deduplicate_across_pages(self):
         final = SITE + "/shows/index"
         self.client.get.side_effect = [

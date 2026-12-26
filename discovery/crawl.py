@@ -31,6 +31,7 @@ class Settings:
     max_configs: int = 60
     max_checks: int = 40
     allow_plugins: bool = False
+    seed_labels: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def __post_init__(self):
         if not isinstance(self.base_url, str):
@@ -44,6 +45,17 @@ class Settings:
         for values in (self.seeds, self.origins, self.queries, self.providers, self.upstreams):
             if not isinstance(values, list) or not all(isinstance(v, str) and v.strip() for v in values):
                 raise ValueError("来源、入口、关键词及提供方必须是字符串列表")
+        if not isinstance(self.seed_labels, dict):
+            raise ValueError("seed_labels 必须为对象")
+        for url, label in self.seed_labels.items():
+            if url not in self.seeds or not urlsplit(url).path.lower().endswith((".mp4", ".m3u8")):
+                raise ValueError("seed_labels 只可标注明确配置的媒体直链")
+            if (not isinstance(label, dict) or not label.keys() <= {"title", "category"}
+                    or not label or any(not isinstance(v, str) or not v.strip()
+                                         or len(v) > (160 if k == "title" else 48)
+                                         or any(ord(c) < 32 for c in v)
+                                         for k, v in label.items())):
+                raise ValueError("seed_labels 标题或分类不合法")
         if set(self.providers) - {"peertube", "brave"} or (self.queries and not self.providers):
             raise ValueError("搜索提供方可选 peertube、brave")
         if not self.seeds and not self.queries and not self.upstreams:
@@ -100,7 +112,9 @@ def sync(settings, catalog):
             return
         queued.add(url)
         if parts.path.lower().endswith((".mp4", ".m3u8")):
-            candidate(Video(unquote(parts.path.rsplit("/", 1)[-1]), url), url)
+            label = settings.seed_labels.get(url, {})
+            candidate(Video(label.get("title", unquote(parts.path.rsplit("/", 1)[-1])), url,
+                            category=label.get("category", "")), url)
         elif not client.allowed(url):
             observations[url] = "review"
         elif depth <= settings.max_depth:
