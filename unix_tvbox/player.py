@@ -32,7 +32,8 @@ CDN = {
 }
 
 
-def sample(urls, client, seconds, hosts, decode, maximum):
+def candidates(urls, hosts):
+    """Eligible direct links only. A UTF-8 episode name is a normal path part."""
     eligible = []
     for url in dict.fromkeys(urls):
         if not allowed(url):
@@ -43,12 +44,17 @@ def sample(urls, client, seconds, hosts, decode, maximum):
             or p.scheme != "https"
             or p.query
             or p.port not in (None, 443)
-            or not re.fullmatch(r"/[A-Za-z0-9_./-]+\.(?:m3u8|mp4|ts)", p.path, re.I)
+            or not re.fullmatch(r"/[A-Za-z0-9_./\u3400-\u9fff-]+\.(?:m3u8|mp4|ts)", p.path, re.I)
             or ".." in p.path
         ):
             continue
         eligible.append(url)
     eligible.sort(key=lambda v: not v.lower().endswith(".m3u8"))
+    return eligible
+
+
+def sample(urls, client, seconds, hosts, decode, maximum):
+    eligible = candidates(urls, hosts)
     if not eligible:
         return {"manifest": {"status": "NO_APPROVED_MEDIA"}, "play": {"status": "SKIPPED"}}, []
     observations = []

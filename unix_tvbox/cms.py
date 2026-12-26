@@ -204,6 +204,86 @@ def _error(exc):
     return "FETCH_FAILED"
 
 
+def _matches(rows, keyword):
+    needle = normalize("NFKC", keyword.strip()).casefold()
+    return [r for r in rows if needle in normalize("NFKC", r[1]).casefold()]
+
+
+def search_details(site, fetch, keyword, *, maximum=2, prefer=()):
+    """Follow distinct *search* hits into their own details, never a home fallback.
+
+    The returned links are private. Each detail is bound to the original ID and
+    normalized title by the same checks as probe(). No returned URL is opened.
+    """
+    if type(maximum) is not int or not 1 <= maximum <= 5:
+        raise ValueError("Expected 1–5 samples")
+    if not supports(site) or site["type"] == 4:
+        return dict(status="UNSUPPORTED"), []
+    if site.get("searchable", 1) in (0, "0", False):
+        return dict(status="DISABLED"), []
+    if not public_label(keyword) or len(keyword) > 64 or not _allowed(keyword):
+        return dict(status="SKIPPED"), []
+    api = site["ext"] if site["type"] == 3 else site["api"]
+    kind = 1 if site["type"] == 3 else site["type"]
+    ac = "videolist" if kind == 0 else "detail"
+    params = {"wd": keyword}
+    if kind:
+        params.update(ac=ac)
+    try:
+        _, rows = _parse(fetch(_url(api, params)), kind, search=True)
+    except Exception as exc:
+        return dict(status=_error(exc)), []
+    hits = _matches(rows, keyword)
+    status = "OK" if hits else "NO_MATCH" if rows else "EMPTY"
+    info = dict(status=status, count=len(rows), matched=len(hits))
+
+    # Prefer documentaries for the public playback check. Several TVBox
+    # catalogues use 记录片 instead of 纪录片. Keep the original order within
+    # each preference and never select two FF variants of the same title.
+    def priority(row):
+        if "纪录" in row[2] or "记录" in row[2]:
+            return 0
+        return 1 if any(tag in row[1] for tag in prefer) else 2
+
+    seen = set()
+    titles = set()
+    selections = []
+    for hit in sorted(hits, key=priority):
+        vid, title = hit[:2]
+        label = "".join(normalize("NFKC", title).casefold().split())
+        if vid in seen or label in titles:
+            continue
+        seen.add(vid)
+        titles.add(label)
+        try:
+            _, detail = _parse(fetch(_url(api, dict(ac=ac, ids=vid))), kind)
+        except Exception as exc:
+            reason = _error(exc)
+            selections.append((dict(detail=reason, resolve="SKIPPED"), []))
+            if reason in {"HTTP_401", "HTTP_403", "HTTP_429", "HTTP_451", "HOST_STOPPED"}:
+                break
+        else:
+            if len(detail) != 1 or detail[0][:2] != hit[:2]:
+                selections.append(
+                    (dict(detail="DETAIL_MISMATCH" if detail else "EMPTY", resolve="SKIPPED"), [])
+                )
+            else:
+                episodes, picks = _episodes(detail[0][3], kind)
+                links = list(dict.fromkeys(u for _, u in picks))
+                direct = (
+                    []
+                    if site.get("playUrl")
+                    else [u for u in links if urlsplit(u).path.lower().endswith(_DIRECT)]
+                )
+                state = "OK" if direct else "NEEDS_PARSE" if links else "EMPTY"
+                selections.append(
+                    (dict(detail="OK", episodes=episodes, resolve=state, direct=len(direct)), direct)
+                )
+        if len(selections) >= maximum:
+            break
+    return info, selections
+
+
 def probe(site: dict, fetch, keyword: str) -> tuple[dict, list[str]]:
     """Query the configured endpoint, never the returned URLs or any plugin."""
     if not supports(site):
@@ -281,8 +361,7 @@ def probe(site: dict, fetch, keyword: str) -> tuple[dict, list[str]]:
         # number of eligible rows, but only use actual title hits for details.
         result = stages["search"]
         if result["status"] in {"OK", "EMPTY"}:
-            needle = normalize("NFKC", keyword.strip()).casefold()
-            search = [r for r in search if needle in normalize("NFKC", r[1]).casefold()]
+            search = _matches(search, keyword)
             result["matched"] = len(search)
             if result["count"] and not search:
                 result["status"] = "NO_MATCH"
