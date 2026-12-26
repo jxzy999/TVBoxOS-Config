@@ -1,0 +1,304 @@
+{
+  "batch": "083-public-menus",
+  "entries": [
+    {
+      "adapter": "bili.public",
+      "at": "2026-12-26T13:45:52Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:43:32Z",
+          "status": "DNS_ERROR",
+          "target": "f8188536592b8e050f25a31c9f103156db4133fed7a7a5351a76cb570bd87118"
+        }
+      ],
+      "hash": "aed4956bfdfe01f0d0a0737b096538b0ff6c9c0e5e364efd1f586203e9312323",
+      "id": "L08-S033",
+      "mode": "Linux 联网",
+      "planHash": "",
+      "reason": "上游菜单文件获取失败，未确认目录和播放功能",
+      "route": "仅声明代理能力",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "status": "NO_MENU"
+        },
+        "detail": {
+          "status": "SKIPPED"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "status": "DNS_ERROR"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "status": "SKIPPED"
+        },
+        "search": {
+          "status": "SKIPPED"
+        }
+      }
+    },
+    {
+      "adapter": "bili.public",
+      "at": "2026-12-26T13:45:52Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:43:39Z",
+          "status": "OK",
+          "target": "bb91b0ec08deb1668db04edf1f87fc1d9fed2934db3496741c4aadb45e0f24e7"
+        }
+      ],
+      "hash": "d23441d1b0db0a505c197757bae740aafc56ab058f8915e99b8056dfe7e7715c",
+      "id": "L08-S039",
+      "mode": "Linux 联网",
+      "planHash": "d1d0a511fb8e78da9608f3f82868cdc9b3e24019213399e83da44deb88c142ed",
+      "reason": "公开分类文件转换出14个栏目，复用站点访问限制记录，未取视频",
+      "route": "仅声明代理能力",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "ms": 0,
+          "status": "ROBOTS_DENIED"
+        },
+        "detail": {
+          "status": "NOT_TESTED"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 14,
+          "filters": 14,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "profile": {
+          "bytes": 3666,
+          "status": "JSON"
+        },
+        "resolve": {
+          "status": "NO_ITEM"
+        },
+        "search": {
+          "ms": 1,
+          "status": "ROBOTS_DENIED"
+        }
+      }
+    },
+    {
+      "adapter": "bili.public",
+      "at": "2026-12-26T13:45:52Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:43:46Z",
+          "status": "OK",
+          "target": "73703945dd22952173ed86a9a83ff94d4b277f87a22fb9255c6ee1b3ea75461a"
+        }
+      ],
+      "hash": "e4db185f1d40ddedc3bfaf264d6ffcbd26806bc89b841b7ee1af2145760947b2",
+      "id": "L08-S040",
+      "mode": "Linux 联网",
+      "planHash": "919233b5c3e2bc19aca7700351f13f5b6606fe867f0e26b1714d15ab509deb20",
+      "reason": "公开分类文件转换出18个栏目，缺少可核对的公开栏目请求，未取视频",
+      "route": "仅声明代理能力",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "ms": 0,
+          "status": "NO_ID"
+        },
+        "detail": {
+          "status": "NOT_TESTED"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 18,
+          "filters": 18,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "profile": {
+          "bytes": 9611,
+          "status": "JSON"
+        },
+        "resolve": {
+          "status": "NO_ITEM"
+        },
+        "search": {
+          "ms": 0,
+          "status": "ROBOTS_DENIED"
+        }
+      }
+    },
+    {
+      "adapter": "bili.public",
+      "at": "2026-12-26T13:45:52Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:43:53Z",
+          "status": "OK",
+          "target": "7be79d9cdc3edd298744b14a201f0c9273d304255c72d67f47a5c4622b22a5e9"
+        }
+      ],
+      "hash": "53df8f8d4264ecb7ee95dd5e51432100aaa33556af12b489dce9707f6fe526a4",
+      "id": "L08-S041",
+      "mode": "Linux 联网",
+      "planHash": "00f0f3042510206dd92c2276a5e32380652803aba012cde5f23ac6944fefa1d9",
+      "reason": "公开分类文件转换出21个栏目，缺少可核对的公开栏目请求，未取视频",
+      "route": "仅声明代理能力",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "ms": 0,
+          "status": "NO_ID"
+        },
+        "detail": {
+          "status": "NOT_TESTED"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 21,
+          "filters": 18,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "profile": {
+          "bytes": 31748,
+          "status": "JSON"
+        },
+        "resolve": {
+          "status": "NO_ITEM"
+        },
+        "search": {
+          "ms": 0,
+          "status": "ROBOTS_DENIED"
+        }
+      }
+    },
+    {
+      "adapter": "bili.public",
+      "at": "2026-12-26T13:45:52Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:43:55Z",
+          "status": "OK",
+          "target": "782e0e19afc9f5a089e8794321df3190ef317e1d49534a05435193073eeabe60"
+        }
+      ],
+      "hash": "f1340f2be4ba07e8a1f0f8bf3f13fa72c70b9a74fdbf40a650af488ddd0fd8fd",
+      "id": "L08-S042",
+      "mode": "Linux 联网",
+      "planHash": "f6e28752df9a2d7d8e5d20e2aaaf8274c142ee609b683f05a4476dd416428896",
+      "reason": "公开分类文件转换出25个栏目，复用站点访问限制记录，未取视频",
+      "route": "仅声明代理能力",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "ms": 0,
+          "status": "ROBOTS_DENIED"
+        },
+        "detail": {
+          "status": "NOT_TESTED"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 25,
+          "filters": 24,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "profile": {
+          "bytes": 32030,
+          "status": "JSON"
+        },
+        "resolve": {
+          "status": "NO_ITEM"
+        },
+        "search": {
+          "ms": 2,
+          "status": "ROBOTS_DENIED"
+        }
+      }
+    },
+    {
+      "adapter": "bili.public",
+      "at": "2026-12-26T13:45:52Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:43:38Z",
+          "status": "OK",
+          "target": "6b52dc38f8ff3a80f4bdb5c400b547cf1470136856975ea4500a58cae80c6806"
+        }
+      ],
+      "hash": "9da23a547278515a7e9d5caaa5189b5d9a48c43132fb225c679ac4d034a83e12",
+      "id": "L17-S070",
+      "mode": "Linux 联网",
+      "planHash": "c8d9087d69ef06f71559acf21bda04e0afbafaa82d89b04fc57d004961c663fd",
+      "reason": "限长解包后的分类文件转换出39个栏目，复用站点访问限制记录，未取视频",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "ms": 0,
+          "status": "ROBOTS_DENIED"
+        },
+        "detail": {
+          "status": "NOT_TESTED"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 39,
+          "filters": 39,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "profile": {
+          "bytes": 8474,
+          "status": "GZIP_JSON"
+        },
+        "resolve": {
+          "status": "NO_ITEM"
+        },
+        "search": {
+          "ms": 0,
+          "status": "ROBOTS_DENIED"
+        }
+      }
+    }
+  ],
+  "version": 1
+}
