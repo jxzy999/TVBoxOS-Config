@@ -71,6 +71,42 @@ def fixtures():
 
 
 class PolicyTest(unittest.TestCase):
+    def test_independent_points_never_skip_encryption_or_cross_origin_checks(self):
+        for tail, expected in [
+            (b'#EXT-X-KEY:METHOD=AES-128,URI="a"\n', "ENCRYPTED"),
+            (b"#EXTINF:1,\nhttps://other.example.com/child.ts\n", "CROSS_ORIGIN"),
+            (b"#EXT-X-BYTERANGE:50@30\n", "UNSUPPORTED_HLS"),
+        ]:
+            fetch = Mock(return_value=MEDIA + b"#EXT-X-DISCONTINUITY\n" + tail)
+            result = media.points(BASE + "list.m3u8", fetch)
+            self.assertEqual(result["manifest"]["status"], expected)
+            self.assertFalse(result["points"])
+            self.assertEqual(fetch.call_count, 1)
+
+    def test_checked_image_preamble_does_not_accept_jpeg_or_scrambled_video(self):
+        prefix = b"\xff\xd8\xff\xe0\x00\x10JFIF\x00" + bytes(16) + b"\xff\xd9"
+        data = (bytes([0x47, 0, 0, 0x10]) + bytes(184)) * 3
+        self.assertEqual(media._segment(prefix + data), len(prefix))
+        for payload in (prefix, prefix + data[:-1], prefix + bytes(1024) + data, b"unknown" + data):
+            with self.assertRaises(media._Stop):
+                media._segment(payload)
+        with self.assertRaisesRegex(media._Stop, "ENCRYPTED"):
+            media._segment(prefix + data + bytes([0x47, 0, 0, 0x90]) + data[4:188])
+
+    def test_manifest_mode_and_denied_segment(self):
+        data = MEDIA + b"#EXTINF:1,\nsecond.ts\n"
+        fetch = Mock(return_value=data)
+        result = media.points(BASE + "list", fetch, decode=False)
+        self.assertEqual(result["manifest"]["count"], 2)
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(result["points"], [])
+        denied = ValueError()
+        denied.status = "HTTP_403"
+        fetch = Mock(side_effect=[data, denied])
+        result = media.points(BASE + "list", fetch)
+        self.assertEqual(result["points"], [dict(index=0, status="HTTP_403")])
+        self.assertEqual(fetch.call_count, 2)
+
     def test_master_fetches_only_one_playlist_and_no_segments(self):
         responses = {BASE + "master": MASTER, BASE + "low/index": MEDIA}
         fetch = Mock(side_effect=lambda url, limit: responses[url])
@@ -187,6 +223,28 @@ class DecodeTest(unittest.TestCase):
             self.seen,
             [BASE + "master", BASE + "low/index", BASE + "low/index0.ts", BASE + "low/index1.ts"],
         )
+
+    def test_independent_segment_positions_and_discontinuity(self):
+        first = self.files[BASE + "low/index0.ts"]
+        playlist = MEDIA.replace(b"part.ts", b"part.jpeg") + b"#EXT-X-DISCONTINUITY\n"
+        playlist += b"#EXTINF:1,\nsecond.ts\n#EXTINF:1,\nthird.ts\n#EXTINF:1,\npart.jpeg\n"
+        prefix = b"\xff\xd8\xff\xe0\x00\x10JFIF\x00" + bytes(16) + b"\xff\xd9"
+        targets = {BASE + "list": playlist, BASE + "part.jpeg": prefix + first, BASE + "third.ts": first}
+        fetch = Mock(side_effect=lambda url, limit: targets[url])
+        result = media.points(BASE + "list", fetch)
+        self.assertEqual([r["index"] for r in result["points"]], [0, 2, 3])
+        self.assertEqual([r["status"] for r in result["points"]], ["OK", "OK", "SHARED_SEGMENT"])
+        self.assertEqual(result["points"][0]["preambleBytes"], len(prefix))
+        self.assertEqual(result["points"][0]["frames"], 12)
+        self.assertEqual(fetch.call_count, 3)
+        self.assertNotIn(BASE, json.dumps(result))
+        info, video = media.preview(BASE + "list", fetch, 1, segment=2)
+        self.assertEqual((info["index"], info["segments"]), (2, 1))
+        self.assertEqual(media._kind(video), "MP4")
+        with self.assertRaisesRegex(media._Stop, "INVALID_SEGMENT"):
+            media.preview(BASE + "list", fetch, segment=4)
+        # Existing routine cannot join two discontinuous timelines.
+        self.assertEqual(media.check(BASE + "list", fetch)["manifest"]["status"], "UNSUPPORTED_HLS")
 
     def test_segments_capped(self):
         result = media.check(BASE + "low/index", self.fetch, 5, True)

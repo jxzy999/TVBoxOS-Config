@@ -65,7 +65,7 @@ def _read(fetch, url, limit):
     return data
 
 
-def _playlist(data, url, cdn=()):
+def _playlist(data, url, cdn=(), *, isolated=False):
     if len(data) > PLAYLIST:
         raise _Stop("SIZE_LIMIT")
     try:
@@ -84,6 +84,12 @@ def _playlist(data, url, cdn=()):
         tag, _, value = line.partition(":")
         if tag.strip().upper() in {"#EXT-X-KEY", "#EXT-X-SESSION-KEY"}:
             raise _Stop("ENCRYPTED")
+        if tag == "#EXT-X-DISCONTINUITY" and isolated:
+            # This mode only decodes individual segments. Never join these
+            # timelines. All references and encryption tags are still checked.
+            if line != tag or pending is not None or master is True:
+                raise _Stop("INVALID_HLS")
+            continue
         if tag in {
             "#EXT-X-MAP",
             "#EXT-X-BYTERANGE",
@@ -339,6 +345,21 @@ def decode_bytes(data: bytes, seconds: int = 5) -> dict:
         return {"status": "INVALID_VIDEO", "frames": 0}
 
 
+def _segment(data):
+    """Validate a complete clear TS payload. FFmpeg gets the unmodified bytes."""
+    offset = 0
+    if data.startswith(b"\xff\xd8\xff\xe0") and data[6:11] == b"JFIF\x00":
+        # Some HLS variants carry a small JFIF preamble. A standalone image,
+        # opaque data or even one damaged/scrambled TS packet must not pass.
+        end = data.find(b"\xff\xd9", 11, 1024)
+        if end < 0:
+            raise _Stop("UNSUPPORTED_SEGMENT")
+        offset = end + 2
+    if _kind(data[offset:]) != "TS":
+        raise _Stop("UNSUPPORTED_SEGMENT")
+    return offset
+
+
 def _parts(entries, independent, seconds, fetch):
     parts = []
     remaining = MEDIA
@@ -346,23 +367,31 @@ def _parts(entries, independent, seconds, fetch):
     for length, url in entries[: SEGMENTS if independent else 1]:
         if not remaining or duration >= seconds:
             break
-        if not urlsplit(url).path.lower().endswith(".ts"):
+        if not urlsplit(url).path.lower().endswith((".ts", ".jpg", ".jpeg")):
             raise _Stop("UNSUPPORTED_SEGMENT")
         data = _read(fetch, url, remaining)
-        if _kind(data) != "TS":
-            raise _Stop("UNSUPPORTED_SEGMENT")
+        offset = _segment(data)
+        if offset and parts:
+            break
         parts.append(data)
         duration += length
         remaining -= len(data)
+        if offset:
+            break
     return b"".join(parts), len(parts)
 
 
 def _sample(entries, independent, seconds, fetch):
     data, count = _parts(entries, independent, seconds, fetch)
+    if offset := _segment(data):
+        try:
+            return dict(_decode(data, "TS", seconds), segments=count, preambleBytes=offset)
+        except (ValueError, TypeError, ArithmeticError, LookupError, OSError):
+            raise _Stop("INVALID_VIDEO") from None
     return dict(decode_bytes(data, seconds), segments=count)
 
 
-def _video(url, fetch, decode, cdn):
+def _video(url, fetch, decode, cdn, *, isolated=False):
     _safe(url)
     path = urlsplit(url).path.lower()
     if not decode and path.endswith((".mp4", ".ts")):
@@ -373,30 +402,75 @@ def _video(url, fetch, decode, cdn):
         if not decode:
             raise _Stop("NOT_HLS")
         return dict(status="DIRECT", kind=kind), data, [], False
-    master, entries, independent = _playlist(data, url, cdn)
+    master, entries, independent = _playlist(data, url, cdn, isolated=isolated)
     variants = len(entries) if master else 0
     if master:
         _, child = min(entries, key=lambda item: item[0])
         if urlsplit(child).path.lower().endswith((".ts", ".mp4")):
             raise _Stop("INVALID_HLS")
-        nested, entries, child_independent = _playlist(_read(fetch, child, PLAYLIST), child, cdn)
+        nested, entries, child_independent = _playlist(
+            _read(fetch, child, PLAYLIST), child, cdn, isolated=isolated
+        )
         if nested:
             raise _Stop("UNSUPPORTED_HLS")
         independent = independent or child_independent
-    return dict(status="OK", kind="HLS", count=len(entries), variants=variants), b"", entries, independent
+    return (
+        dict(status="OK", kind="HLS", count=len(entries), variants=variants),
+        b"",
+        entries,
+        independent and not isolated,
+    )
 
 
-def preview(url, fetch, seconds=5, *, cdn=()):
+def points(url, fetch, seconds=3, *, cdn=(), decode=True):
+    """Test 0%, 50% and 90% by segment index. Never claim continuous playback."""
+    result = {"manifest": {"status": "SKIPPED"}, "points": []}
+    try:
+        _duration(seconds)
+        if type(decode) is not bool:
+            raise _Stop("INVALID_MODE")
+        info, _, entries, _ = _video(url, fetch, False, cdn, isolated=True)
+        result["manifest"] = info
+        if not decode:
+            return result
+        seen = set()
+        for n in dict.fromkeys((0, len(entries) // 2, len(entries) * 9 // 10)):
+            if entries[n][1] in seen:
+                result["points"].append(dict(index=n, status="SHARED_SEGMENT"))
+                continue
+            seen.add(entries[n][1])
+            try:
+                row = _sample([entries[n]], False, seconds, fetch)
+            except _Stop as exc:
+                row = {"status": str(exc)}
+            except (ValueError, TypeError, ArithmeticError, LookupError, OSError):
+                row = {"status": "INVALID_VIDEO"}
+            result["points"].append(dict(index=n, **row))
+            if row["status"] in {"HTTP_401", "HTTP_403", "HTTP_429", "HTTP_451", "ENCRYPTED", "HOST_STOPPED"}:
+                break
+    except _Stop as exc:
+        result["manifest"] = {"status": str(exc)}
+    return result
+
+
+def preview(url, fetch, seconds=5, *, cdn=(), segment=None):
     """Decode into a short muted 720p-or-smaller MP4 for the display test.
 
     The caller owns the short-lived output. Raw media never reaches the
     browser or the repository. Rendering is measured separately from decode.
     """
     _duration(seconds)
-    info, data, entries, independent = _video(url, fetch, True, cdn)
+    if segment is not None and (type(segment) is not int or segment < 0):
+        raise _Stop("INVALID_SEGMENT")
+    info, data, entries, independent = _video(url, fetch, True, cdn, isolated=segment is not None)
+    if segment is not None:
+        if segment >= len(entries):
+            raise _Stop("INVALID_SEGMENT")
+        entries = [entries[segment]]
+        info["index"] = segment
     if entries:
         data, info["segments"] = _parts(entries, independent, seconds, fetch)
-    kind = _kind(data)
+    kind = "TS" if entries else _kind(data)
     info.update(bytes=len(data))
     with tempfile.TemporaryFile() as source:
         source.write(data)
