@@ -8726,3 +8726,13 @@ L08-S041,53df8f8d4264ecb7ee95dd5e51432100aaa33556af12b489dce9707f6fe526a4,2026-1
 L08-S042,f1340f2be4ba07e8a1f0f8bf3f13fa72c70b9a74fdbf40a650af488ddd0fd8fd,2026-12-26T13:24:29Z,Linux 隔离,到达首页 / NullPointerException / NullPointerException / 未执行 / 未执行,插件逐项检查,014-linux-dex
 L08-S043,6455fcc963ab66662271997d68772666d9544906d84705fe92042b50f95f912a,2026-12-26T13:24:29Z,Linux 隔离,到达首页 / EMPTY / DISABLED / 未执行 / 未执行,插件逐项检查,014-linux-dex
 L09-S001,c45f234fd3513b6ca3995a72c3a65ac9d9cd162e7a52d493949cf240f3c6ae1a,2026-12-26T13:24:30Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / DISABLED / 未执行 / 未执行,插件逐项检查,014-linux-dex
+L09-S005,4940d9fd3894c5310f0c43a31636f8c1c70f76cfd403fb0eb8d9167b49b2c8e1,2026-12-26T13:24:30Z,Linux 隔离,到达首页 / EMPTY / EMPTY / 未执行 / 未执行,插件逐项检查,015-linux-dex
+L09-S007,a505bfdcbd47fc42afb506deb775c602cbbd98c7813b0a1bde6be25feaae18d9,2026-12-26T13:24:30Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,015-linux-dex
+L09-S010,7b386682061dd535ec9587992c3776c3b410d1289aac33921e347f4c861f740b,2026-12-26T13:24:31Z,Linux 隔离,到达详情 / ROWS / EMPTY / EMPTY / 未执行,插件逐项检查,015-linux-dex
+L09-S011,3f0c4187555e924ee791a601157a0f17f8ee6d58b39eb44b01579ec8349e0b57,2026-12-26T13:24:31Z,Linux 隔离,入口中断 / GUEST_ERROR / 未执行 / 未执行 / 未执行,插件逐项检查,015-linux-dex
+L09-S012,3761323d77d6a83621a3936f3997268d687e068f2d2c3943ecf3dfb673951051,2026-12-26T13:24:31Z,Linux 隔离,到达详情 / ROWS / EMPTY / EMPTY / 未执行,插件逐项检查,015-linux-dex
+L09-S008,54e4a1ede81324c0f6632e2536965e2b0f53df4cdfb92ffbb081842ab565080d,2026-12-26T13:24:32Z,Linux 隔离,到达详情 / ROWS / EMPTY / EMPTY / 未执行,插件逐项检查,015-linux-dex
+L09-S009,1c2dd578e54b1f12db77c29aca477d049e0d9cad8f7c9b97cc3f01ddb084a793,2026-12-26T13:24:32Z,Linux 隔离,到达详情 / ROWS / EMPTY / EMPTY / 未执行,插件逐项检查,015-linux-dex
+L09-S013,c8cb40fdd98cf75667c16d55f7ed865d5006d22e6f3348513327e5495f2a13c9,2026-12-26T13:24:32Z,Linux 隔离,入口中断 / GUEST_ERROR / 未执行 / 未执行 / 未执行,插件逐项检查,015-linux-dex
+L09-S014,388508bff7ab0644c09ee5189effc608060fbce1dd2ac96f4dddf0a793d18331,2026-12-26T13:24:33Z,Linux 隔离,到达首页 / EMPTY / JSONException / 未执行 / 未执行,插件逐项检查,015-linux-dex
+L09-S006,0a56ac7c58573ac313e224f17a3056f1a276ca3c101ab7495356d241009b2a02,2026-12-26T13:24:36Z,Linux 隔离,入口中断 / TIMEOUT / 未执行 / 未执行 / 未执行,插件逐项检查,015-linux-dex

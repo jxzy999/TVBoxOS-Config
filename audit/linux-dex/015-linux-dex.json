@@ -1,0 +1,324 @@
+{
+  "batch": "015-linux-dex",
+  "entries": [
+    {
+      "at": "2026-12-26T13:24:30Z",
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "4940d9fd3894c5310f0c43a31636f8c1c70f76cfd403fb0eb8d9167b49b2c8e1",
+      "id": "L09-S005",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 1,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "NumberFormatException",
+        "packageComponent": "UNRESOLVED",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 0,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 580,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:29Z"
+    },
+    {
+      "at": "2026-12-26T13:24:36Z",
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "0a56ac7c58573ac313e224f17a3056f1a276ca3c101ab7495356d241009b2a02",
+      "id": "L09-S006",
+      "jvm": {
+        "error": "TIMEOUT"
+      },
+      "ms": 6121,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:29Z"
+    },
+    {
+      "at": "2026-12-26T13:24:30Z",
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "a505bfdcbd47fc42afb506deb775c602cbbd98c7813b0a1bde6be25feaae18d9",
+      "id": "L09-S007",
+      "jvm": {
+        "category": {
+          "count": 0,
+          "groups": 0,
+          "ms": 2,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 5,
+          "ms": 82,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "NumberFormatException",
+        "packageComponent": "UNRESOLVED",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 311,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 848,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:29Z"
+    },
+    {
+      "at": "2026-12-26T13:24:32Z",
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "54e4a1ede81324c0f6632e2536965e2b0f53df4cdfb92ffbb081842ab565080d",
+      "id": "L09-S008",
+      "jvm": {
+        "category": {
+          "count": 1,
+          "groups": 0,
+          "ms": 373,
+          "status": "ROWS"
+        },
+        "detail": {
+          "count": 0,
+          "episodes": 0,
+          "groups": 0,
+          "ms": 125,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 1,
+          "groups": 1,
+          "ms": 467,
+          "status": "ROWS"
+        },
+        "init": "OK",
+        "package": "NumberFormatException",
+        "packageComponent": "UNRESOLVED",
+        "recent": {
+          "count": 1,
+          "groups": 0,
+          "ms": 245,
+          "status": "ROWS"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 138,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1788,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:30Z"
+    },
+    {
+      "at": "2026-12-26T13:24:32Z",
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "1c2dd578e54b1f12db77c29aca477d049e0d9cad8f7c9b97cc3f01ddb084a793",
+      "id": "L09-S009",
+      "jvm": {
+        "category": {
+          "count": 1,
+          "groups": 0,
+          "ms": 375,
+          "status": "ROWS"
+        },
+        "detail": {
+          "count": 0,
+          "episodes": 0,
+          "groups": 0,
+          "ms": 123,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 1,
+          "groups": 1,
+          "ms": 462,
+          "status": "ROWS"
+        },
+        "init": "OK",
+        "package": "NumberFormatException",
+        "packageComponent": "UNRESOLVED",
+        "recent": {
+          "count": 1,
+          "groups": 0,
+          "ms": 246,
+          "status": "ROWS"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 139,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1738,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:30Z"
+    },
+    {
+      "at": "2026-12-26T13:24:31Z",
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "7b386682061dd535ec9587992c3776c3b410d1289aac33921e347f4c861f740b",
+      "id": "L09-S010",
+      "jvm": {
+        "detail": {
+          "count": 0,
+          "episodes": 0,
+          "groups": 0,
+          "ms": 12,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 1,
+          "groups": 0,
+          "ms": 106,
+          "status": "ROWS"
+        },
+        "init": "OK",
+        "package": "NumberFormatException",
+        "packageComponent": "UNRESOLVED",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 2,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 19,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 377,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:30Z"
+    },
+    {
+      "at": "2026-12-26T13:24:31Z",
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "3f0c4187555e924ee791a601157a0f17f8ee6d58b39eb44b01579ec8349e0b57",
+      "id": "L09-S011",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "package": "NumberFormatException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 234,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:31Z"
+    },
+    {
+      "at": "2026-12-26T13:24:31Z",
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "3761323d77d6a83621a3936f3997268d687e068f2d2c3943ecf3dfb673951051",
+      "id": "L09-S012",
+      "jvm": {
+        "detail": {
+          "count": 0,
+          "episodes": 0,
+          "groups": 0,
+          "ms": 12,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 1,
+          "groups": 0,
+          "ms": 64,
+          "status": "ROWS"
+        },
+        "init": "OK",
+        "package": "NumberFormatException",
+        "packageComponent": "UNRESOLVED",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 2,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 55,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 383,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:31Z"
+    },
+    {
+      "at": "2026-12-26T13:24:32Z",
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "c8cb40fdd98cf75667c16d55f7ed865d5006d22e6f3348513327e5495f2a13c9",
+      "id": "L09-S013",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "error": "GUEST_ERROR",
+        "package": "NumberFormatException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 303,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:31Z"
+    },
+    {
+      "at": "2026-12-26T13:24:33Z",
+      "dep": "5b9b515c3fad9a7a0b2a6d04fc6dbb1c30769634910bd788179ee7d5b6321ce2",
+      "hash": "388508bff7ab0644c09ee5189effc608060fbce1dd2ac96f4dddf0a793d18331",
+      "id": "L09-S014",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "ms": 346,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "NumberFormatException",
+        "packageComponent": "UNRESOLVED",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 2,
+          "status": "JSONException"
+        }
+      },
+      "ms": 952,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:32Z"
+    }
+  ],
+  "version": 1
+}
