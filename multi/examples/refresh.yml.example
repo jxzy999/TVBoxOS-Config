@@ -54,9 +54,9 @@ jobs:
           set -euo pipefail
           python3 -m unittest tests.test_multi
           if [[ "$MODE" == force ]]; then
-            python3 -m multi.refresh --force
+            python3 -m multi.refresh --force --outage-retries 2
           else
-            python3 -m multi.refresh --if-due --by-day
+            python3 -m multi.refresh --if-due --by-day --outage-retries 2
           fi
           python3 -m multi.verify feed >> "$GITHUB_STEP_SUMMARY"
           if [[ -n "$(git status --porcelain -- feed)" ]]; then

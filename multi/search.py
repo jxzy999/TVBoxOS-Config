@@ -11,7 +11,7 @@ from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree as ET
 
 from .catalog import _pair
-from .fetch import Pull, digest, resume_gateway, save_probe
+from .fetch import CyclePauses, Pull, digest, resume_gateway, save_probe
 from .sites import cms_url
 
 WORD = "中国"
@@ -52,7 +52,7 @@ def matches(raw, t):
 
 def sample(sites, results, folder, *, network, workers=6, hold=()):
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-    blocked = set(hold)
+    blocked = hold if isinstance(hold, CyclePauses) else set(hold)
     blocked.update(
         urlsplit(sites[k]["api"]).hostname
         for k, t in results.items()

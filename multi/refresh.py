@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 from .assemble import build, finish
 from .catalog import checks
 from .crawl import collect, read_seeds
-from .fetch import Archive, Pull
+from .fetch import Archive, CyclePauses, GatewayOutage, Pull
 from .ledger import Inventory
 from .live import sample_lists
 from .search import sample
@@ -78,7 +78,7 @@ def update(
             prev = datetime.fromisoformat(previous["completed_at"]).timestamp()
             if any(r["at"] <= prev for r in archive.records()):
                 raise ValueError("use a new workspace for the next cycle")
-    blocked = set(hold)
+    blocked = CyclePauses(work, hold) if network else set(hold)
     blocked.update(urlsplit(r["url"]).hostname for r in archive.records() if r["status"] == "HTTP_429")
     pull = Pull(archive.root, workers=workers, hold=blocked) if network else None
     records, edges, stats = collect(archive, seeds, pull=pull, limit=limit, depth=depth)
@@ -86,8 +86,6 @@ def update(
         raise ValueError("global request budget reached; check new references before raising limit")
     if not network and previous:
         raise ValueError("offline replay requires a new output folder")
-    if pull:
-        blocked.update(pull.stop)
     blocked.update(
         urlsplit(r["url"]).hostname
         for r in records.values()
@@ -173,10 +171,19 @@ def main(args=None):
     parser.add_argument("--limit", type=int, default=30000)
     parser.add_argument("--depth", type=int, default=6)
     parser.add_argument("--hold", action="append", default=[], help="do not request this hostname")
+    parser.add_argument(
+        "--outage-retries",
+        type=int,
+        choices=(0, 1, 2),
+        default=0,
+        help="resume after a shared gateway failure, waiting five minutes between attempts",
+    )
     opts = parser.parse_args(args)
     os.umask(0o077)
     if opts.by_day and not (opts.check_due or opts.if_due):
         parser.error("--by-day needs --if-due or --check-due")
+    if opts.outage_retries and not (opts.force or opts.if_due):
+        parser.error("--outage-retries requires an online refresh")
     if not 1 <= opts.limit <= 60000 or not 0 <= opts.depth <= 10:
         parser.error("budget out of range")
     if opts.output.is_symlink():
@@ -205,16 +212,24 @@ def main(args=None):
         with (
             nullcontext(opts.work) if opts.work else tempfile.TemporaryDirectory(prefix="tvbox-private-")
         ) as path:
-            result = update(
-                out,
-                Path(path),
-                seeds,
-                network=not opts.offline,
-                workers=opts.workers,
-                limit=opts.limit,
-                depth=opts.depth,
-                hold=opts.hold,
-            )
+            for attempt in range(opts.outage_retries + 1):
+                try:
+                    result = update(
+                        out,
+                        Path(path),
+                        seeds,
+                        network=not opts.offline,
+                        workers=opts.workers,
+                        limit=opts.limit,
+                        depth=opts.depth,
+                        hold=opts.hold,
+                    )
+                    break
+                except GatewayOutage:
+                    if attempt == opts.outage_retries:
+                        raise
+                    print("Gateway outage. Resuming this run from the private cache in 300 s.", flush=True)
+                    time.sleep(300)
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
 
 

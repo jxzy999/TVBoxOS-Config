@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 from multi import catalog, documents
 from multi.assemble import ROOT, order
 from multi.crawl import collect, read_seeds
-from multi.fetch import Archive, Pull, digest
+from multi.fetch import Archive, CyclePauses, GatewayOutage, Pull, digest
 from multi.inventory import inventory
 from multi.labs import Client, Paused
 from multi.ledger import Inventory, project
@@ -652,6 +652,45 @@ class MultiFiles(TestCase):
             self.assertEqual(again.one(url), "CACHED")
             io.assert_called_once()
         self.assertEqual(self.a.record(url)["prior"][0]["status"], "GATEWAY_ERROR")
+
+    def test_host_pauses_follow_metadata_and_resumes(self):
+        host = "vod.example.org"
+        holds = CyclePauses(self.work, ["manual.example.org"])
+        client = Pull(self.work / "catalog", hold=holds)
+        client.local.opener = mock.Mock()
+        client.local.opener.open.side_effect = HTTPError(API, 503, "pause", {"Retry-After": "7200"}, None)
+        self.assertEqual(client.http(API, host), ("HTTP_503", b""))
+        for paused in (holds, CyclePauses(self.work)):
+            self.assertIn(host, paused)
+            self.assertEqual(Pull(self.work / "search", hold=paused).read(API)[0], "HOST_PAUSED")
+            self.assertEqual(
+                ListReader(self.work / "live-samples", hold=paused).read(API + "tv.txt")[0], "HOST_PAUSED"
+            )
+        self.assertNotIn("manual.example.org", CyclePauses(self.work))
+        self.assertNotIn(host, CyclePauses(self.dir / "other"))
+
+    def test_resume_reuses_workspace_only_on_shared_outage(self):
+        seed = self.dir / "input.txt"
+        seed.write_text(self.root)
+        opts = ["--force", "--seeds", str(seed), "--output", str(self.out), "--outage-retries", "1"]
+        with (
+            mock.patch("multi.refresh.time.sleep") as wait,
+            mock.patch("multi.refresh.update") as run,
+            redirect_stdout(StringIO()),
+        ):
+            run.side_effect = [GatewayOutage(), {"ok": True}]
+            main(opts)
+            wait.assert_called_once_with(300)
+            self.assertEqual(run.call_count, 2)
+            work = run.call_args_list[0].args[1]
+            self.assertEqual(work, run.call_args_list[1].args[1])
+            self.assertFalse(work.exists())
+            for error, attempts in ((ValueError, 1), (ConnectionError, 1), (GatewayOutage, 2)):
+                run.reset_mock()
+                run.side_effect = error
+                with self.assertRaises(error):
+                    main(opts)
+                self.assertEqual(run.call_count, attempts)
 
     def test_shared_gateway_cooldown(self):
         worker = Pull(self.work / "work")

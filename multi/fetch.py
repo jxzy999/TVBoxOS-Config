@@ -22,6 +22,27 @@ from .urls import DATA_HOSTS, canon, public_ip
 LIMIT = 3 * 1024 * 1024
 
 
+class GatewayOutage(ConnectionError):
+    """A shared connection failure interrupted the current download batch."""
+
+
+class CyclePauses(set):
+    """Keep explicit service pauses across phases and restarts of one private run."""
+
+    def __init__(self, work, hold=()):
+        self.path = work / "paused-hosts.json"
+        self.lock = threading.Lock()
+        self.recorded = set(json.loads(self.path.read_bytes())) if self.path.exists() else set()
+        super().__init__(self.recorded.union(hold))
+
+    def add(self, host):
+        with self.lock:
+            super().add(host)
+            if host not in self.recorded:
+                self.recorded.add(host)
+                store(self.path, json.dumps(sorted(self.recorded)).encode())
+
+
 def digest(value):
     if isinstance(value, str):
         value = value.encode()
@@ -123,7 +144,7 @@ class Pull:
         self.archive = Archive(folder)
         self.guard = threading.Lock()
         self.locks = defaultdict(threading.Lock)
-        self.stop = set(hold)
+        self.stop = hold if isinstance(hold, CyclePauses) else set(hold)
         self.retry_after = {}
         self.dns = {}
         self.last = {}
@@ -155,7 +176,7 @@ class Pull:
                 if len(self.unreachable) >= 12 and time.monotonic() >= self.gateway_until:
                     if self.gateway_pauses >= 2:
                         self.outage.set()
-                        raise ConnectionError("persistent runner gateway outage; previous feed preserved")
+                        raise GatewayOutage("persistent runner gateway outage; previous feed preserved")
                     self.gateway_pauses += 1
                     self.gateway_until = time.monotonic() + 180
                     self.unreachable.clear()
@@ -174,7 +195,7 @@ class Pull:
         common = host in DATA_HOSTS
         with lock:
             if self.outage.is_set():
-                raise ConnectionError("public file service unavailable; resume with the same work directory")
+                raise GatewayOutage("public file service unavailable; resume with the same work directory")
             if host in self.stop:
                 return "HOST_PAUSED", b""
             if host != "raw.githubusercontent.com":
@@ -183,7 +204,7 @@ class Pull:
                 if remaining > 0:
                     time.sleep(remaining)
                 if self.outage.is_set():
-                    raise ConnectionError("gateway outage; resume with the same work directory")
+                    raise GatewayOutage("gateway outage; resume with the same work directory")
             if not common:
                 reason = self.approved(host)
                 if reason:
@@ -209,7 +230,7 @@ class Pull:
             )
             if self.errors[host] >= 8:
                 self.outage.set()
-                raise ConnectionError("repeated GitHub Raw gateway failures; no publication")
+                raise GatewayOutage("repeated GitHub Raw gateway failures; no publication")
         return response
 
     def http(self, url, host):
