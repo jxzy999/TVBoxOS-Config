@@ -28,6 +28,7 @@ from . import (
     player,
     portable,
     sandbox,
+    schedule,
     sources,
 )
 from .http import Failure, allowed
@@ -76,6 +77,10 @@ def _resolve(
         s = portable.spider(rule, client)
         origins.update(rule["operations"]["media"])
         origins.add(rule["origin"])
+    elif raw.get("api") == "./py_schedule.py":
+        s = schedule.spider(raw, client)
+        if not category:
+            category = "hot"
     elif cms.supports(raw):
         endpoint = raw["ext"] if raw["type"] == 3 else raw["api"]
         if not allowed(endpoint) or channels._protected(raw):

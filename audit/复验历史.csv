@@ -10302,3 +10302,17 @@ L08-S002,eddb007dee089c0872e8b5d649fd5fedd673588dd56b647b0e3b6b1ae0674961,2026-1
 L08-S020,1a6be71a683b005d4a26613b3038d4618bda6b3cb24563ba7c148d814c617c6f,2026-12-26T14:08:58Z,Linux 联网,复核插件指向的主页或分类主机，访问规则不允许继续或未能读取，未请求内容,适配/web.observed,162-host-followup
 L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:08:58Z,离线重放,复核原插件公开故事分类的回调格式，列表返回404，保留网页规则及已有样本结果,适配/txb.catalogue,162-host-followup
 L18-S018,c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904,2026-12-26T14:08:58Z,Linux 联网,入口来自插件首页调用，首页80条分类48条，搜索依赖页面表单状态，按原规则排除一条线路，另有19个选项，离线浏览器抽查三页均未获得媒体元素,适配/html.public,162-host-followup
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:02:47Z,Linux 联网,OK,适配/public.schedule/请求1,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:02:53Z,Linux 联网,OK,适配/public.schedule/请求2,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:03:28Z,Linux 联网,OK,适配/public.schedule/请求3,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:04:04Z,Linux 联网,OK,适配/public.schedule/请求4,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:04:11Z,Linux 联网,HTTP_404,适配/public.schedule/请求5,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:04:16Z,Linux 联网,OK,适配/public.schedule/请求6,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:04:23Z,Linux 联网,HTTP_404,适配/public.schedule/请求7,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:05:37Z,Linux 联网,OK,适配/public.schedule/请求8,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:05:42Z,Linux 联网,OK,适配/public.schedule/请求9,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:06:03Z,Linux 联网,OK,适配/public.schedule/请求10,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:06:10Z,Linux 联网,HTTP_404,适配/public.schedule/请求11,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:06:15Z,Linux 联网,OK,适配/public.schedule/请求12,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:06:21Z,Linux 联网,HTTP_404,适配/public.schedule/请求13,163-live-schedule
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:11:31Z,Linux 联网,赛程三个分组共86条含重复比赛，去重得到24个无临时参数直播候选，经房间复核并在Linux播放器实际打开的4条清单均为404，未出画,适配/public.schedule,163-live-schedule

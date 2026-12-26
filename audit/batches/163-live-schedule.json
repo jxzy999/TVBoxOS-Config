@@ -1,0 +1,120 @@
+{
+  "batch": "163-live-schedule",
+  "entries": [
+    {
+      "adapter": "public.schedule",
+      "at": "2026-12-26T14:11:31Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T14:02:47Z",
+          "status": "OK",
+          "target": "1565f1f1c17bfd4412961789a399bdb17879c661f515f4f6416765dd0eccbfff"
+        },
+        {
+          "at": "2026-12-26T14:02:53Z",
+          "status": "OK",
+          "target": "11efa87843692ffeeaeebd2c3627cb523d2e51a8c7b23a9b4346254e8202ccfb"
+        },
+        {
+          "at": "2026-12-26T14:03:28Z",
+          "status": "OK",
+          "target": "489ad8362338f8c87cf3cdf7da427852b69a10dd37a99eb2344ceab0a9889c00"
+        },
+        {
+          "at": "2026-12-26T14:04:04Z",
+          "status": "OK",
+          "target": "0e6cee8c1d201b5ac71fb2185e8752c3c6f42f179810e02778012fff68aa040b"
+        },
+        {
+          "at": "2026-12-26T14:04:11Z",
+          "status": "HTTP_404",
+          "target": "6f5d42f2c461d9a9827122cf2e24e4bc3d58dc9f69bea314fee2999cc8340c7c"
+        },
+        {
+          "at": "2026-12-26T14:04:16Z",
+          "status": "OK",
+          "target": "8160fdb3c9003825a7e72ecd5e7555df0a6abf8636bea0e2da983b2d1a548923"
+        },
+        {
+          "at": "2026-12-26T14:04:23Z",
+          "status": "HTTP_404",
+          "target": "34f85abafb04e737c926552e36503f5669be55f49b03663df256041f78655702"
+        },
+        {
+          "at": "2026-12-26T14:05:37Z",
+          "status": "OK",
+          "target": "b30855947d24293945030eba15af2664f0a9e6b6697fbf1041e08ef3da6fceaa"
+        },
+        {
+          "at": "2026-12-26T14:05:42Z",
+          "status": "OK",
+          "target": "2f6c8b6a3b41caaecf65a90fd412bd91799417c1cd6651dbe58dd4b31f4e00f5"
+        },
+        {
+          "at": "2026-12-26T14:06:03Z",
+          "status": "OK",
+          "target": "edfc06e7a2b1e28703a6a862a498f0fda2d75588cee3941315f7b58397ffcdce"
+        },
+        {
+          "at": "2026-12-26T14:06:10Z",
+          "status": "HTTP_404",
+          "target": "6765ea08958015571e7017139d3991d43dde59c7035d3797db362428e7dd2cf9"
+        },
+        {
+          "at": "2026-12-26T14:06:15Z",
+          "status": "OK",
+          "target": "bcbd4ccc5f646dfe3f43c7ead34d8b45c9b569321c2d4cd4a7f4bcaf95326204"
+        },
+        {
+          "at": "2026-12-26T14:06:21Z",
+          "status": "HTTP_404",
+          "target": "d5e1ef76574a00b3f7c2b5c30932111b47de8ad1ec68a29b522f0eb0ce6a1063"
+        }
+      ],
+      "hash": "bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe",
+      "id": "L12-S088",
+      "mode": "Linux 联网",
+      "planHash": "fe533088c7bcdd9d3ac6b77bd7df12b44e2fd17c38b26dfd0c47fb5ce46bfed4",
+      "reason": "赛程三个分组共86条含重复比赛，去重得到24个无临时参数直播候选，经房间复核并在Linux播放器实际打开的4条清单均为404，未出画",
+      "route": "直连候选",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 24,
+          "status": "OK",
+          "tests": 3
+        },
+        "detail": {
+          "count": 4,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 4,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 3,
+          "status": "CATEGORIES_ONLY"
+        },
+        "manifest": {
+          "errors": 4,
+          "status": "HTTP_404",
+          "tests": 4
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "direct": 4,
+          "status": "DIRECT_CANDIDATE"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    }
+  ],
+  "version": 1
+}
