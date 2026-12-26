@@ -6192,12 +6192,17 @@ https://zhouyu86-bh1.pages.dev/zhenxin/tvboxdx.json
 https://ztha.top/TVBox/GYCK.json
 
 # 本批新增的公开入口
+https://gitlab.com/animii/tvbxo/-/raw/main/%E6%97%A0%E6%95%8C%E5%87%AF%E5%B0%91%E7%88%B7%E5%8D%95%E4%BB%93%E6%8E%A5%E5%8F%A31_%E6%AD%A2%E8%B4%A9%E5%8D%96.json
+https://gitlab.com/animii/tvbxo/-/raw/main/duocang.txt
 https://gitlab.com/cen15/tvbox/-/raw/main/TVBOX-0628.json
 https://gitlab.com/cen15/tvbox/-/raw/main/aowu-config.json
 https://gitlab.com/cuijw123/PizazzGY-TVBox/-/raw/main/api.json
 https://gitlab.com/dokiss1/tvbox/-/raw/master/doki-Dx.json
 https://gitlab.com/htsa66/tvbox/-/raw/master/doki-Dc.json
+https://gitlab.com/htsa66/xiaoyang-tvbox/-/raw/main/%E5%A4%9A%E7%BA%BF%E8%B7%AF%E8%81%9A%E5%90%88.json
+https://gitlab.com/htsa66/xiaoyang-tvbox/-/raw/main/tvbox%E5%A4%9A%E4%BB%93%E6%8E%A5%E5%8F%A3.json
 https://gitlab.com/jhzone/tvbox/-/raw/main/tvbox.json
+https://gitlab.com/liu673cn/box/-/raw/main/dc.json
 https://gitlab.com/lsf425/tvbox/-/raw/main/tvbox1.json
 https://gitlab.com/lsf425/tvbox/-/raw/main/tvboxmuti.json
 https://gitlab.com/minshuoemail/tvbox/-/raw/main/tvboxmuti.json
