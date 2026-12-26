@@ -17,6 +17,7 @@ from .crawl import import_blobs, read_seeds
 from .discover import _AGENT, _NAME, NoRedirect
 from .documents import parse
 from .fetch import Archive
+from .inventory import LABS
 from .ledger import write
 from .urls import canon
 
@@ -111,7 +112,7 @@ def main():
     sp = sub.add_parser("search", help="optional public GitHub project search")
     sp.add_argument("dest", type=Path)
     sp.add_argument("--query", action="append")
-    reg = sub.add_parser("merge", help="merge identity-checked GitHub text files into an existing seed list")
+    reg = sub.add_parser("merge", help="add parsed GitHub or GitLab data files to an existing seed list")
     reg.add_argument("work", type=Path)
     reg.add_argument("dest", type=Path)
     reg.add_argument("--seeds", type=Path, default=DEFAULT)
@@ -122,7 +123,12 @@ def main():
     if args.work.resolve().is_relative_to(DEFAULT.parent.parent):
         p.error("store private downloads outside Git")
     archive = Archive(args.work / "work")
-    active = list(candidates(archive, import_blobs(archive, args.work / "blobs")))
+    urls = set(import_blobs(archive, args.work / "blobs"))
+    for prefix in LABS.values():
+        path = args.work / (prefix + "-links.txt")
+        if path.is_file() and path.stat().st_size:
+            urls.update(read_seeds(path))
+    active = list(candidates(archive, urls))
     print(Counter(t for t, u in active))
     if not active:
         raise ValueError("no usable candidate file")

@@ -124,6 +124,7 @@ class Pull:
         self.guard = threading.Lock()
         self.locks = defaultdict(threading.Lock)
         self.stop = set(hold)
+        self.retry_after = {}
         self.dns = {}
         self.last = {}
         self.count = Counter()
@@ -238,6 +239,8 @@ class Pull:
                 or (e.code in (401, 451) and host not in DATA_HOSTS)
             ):
                 self.stop.add(host)
+                if e.headers.get("Retry-After"):
+                    self.retry_after[host] = e.headers["Retry-After"]
             if e.code in (301, 302, 303, 307, 308):
                 to = canon(e.headers.get("Location", ""), url)
                 if to and not (url.startswith("https:") and to.startswith("http:")):

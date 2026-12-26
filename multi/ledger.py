@@ -65,6 +65,8 @@ def source_id(url):
 
 def project(url):
     p = urlsplit(url)
+    if p.hostname in {"gitlab.com", "jihulab.com", "gitlab.cn"} and "/-/raw/" in p.path:
+        return p.hostname + p.path.partition("/-/raw/")[0].lower()
     if p.hostname in (
         "raw.githubusercontent.com",
         "gitlab.com",

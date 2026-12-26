@@ -15,7 +15,9 @@ from multi import catalog, documents
 from multi.assemble import ROOT
 from multi.crawl import collect, read_seeds
 from multi.fetch import Archive, Pull, digest
-from multi.ledger import Inventory
+from multi.inventory import inventory
+from multi.labs import Client, Paused
+from multi.ledger import Inventory, project
 from multi.live import ListReader, inspect_list, playlist, sample_lists
 from multi.refresh import due, guard, main, update
 from multi.register import candidates, repositories, write_seeds
@@ -251,6 +253,73 @@ class MultiData(TestCase):
         self.assertIn("--if-due --by-day", raw)
         self.assertIn("git push origin HEAD:refs/heads/tvbox-multi", raw)
         self.assertNotIn("refs/heads/publish", raw)
+
+
+class PublicLabs(TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.work = Path(folder.name)
+        self.api = Client("gitlab.com", self.work)
+        self.open = dict(
+            id=12, path_with_namespace="group/sub/repo", default_branch="main", visibility="public"
+        )
+
+    def test_public_roots_and_partial_inventory(self):
+        manifest = [
+            self.open,
+            dict(self.open, id=15, visibility="private"),
+            dict(self.open, id=13, path_with_namespace="name/TVBox"),
+            dict(self.open, id=14, archived=True),
+        ]
+        seed = dict(path="duo.json", id="a" * 40, type="blob", mode="100644")
+        root = [
+            seed,
+            dict(seed, path="same.json"),
+            dict(seed, path="pass.jar", id="b" * 40),
+            dict(seed, path="data.json", mode="120000"),
+            dict(seed, path="cookie.json", id="c" * 40),
+        ]
+        with mock.patch.object(self.api, "page", side_effect=[manifest, root]) as p:
+            self.assertEqual(self.api.scan(1, 1), 1)
+            self.assertEqual(p.call_count, 2)
+        with mock.patch.object(Pull, "read", return_value=("OK", b(dict(sites=[SITE])))) as get:
+            self.assertEqual(self.api.read(5), {"OK": 1})
+            self.assertEqual(self.api.read(5), {})
+            get.assert_called_once_with("https://gitlab.com/group/sub/repo/-/raw/main/duo.json")
+        urls = read_seeds(self.work / "gitlab-links.txt")
+        self.assertEqual(project(urls[0]), "gitlab.com/group/sub/repo")
+        self.assertEqual(list(candidates(Archive(self.work / "work"), urls)), [("SITES", urls[0])])
+        stats = inventory(self.work, urls, self.work / "review")
+        self.assertEqual(stats["projects"], 2)
+        self.assertEqual(stats["platforms"]["gitlab.com"]["directory_status"], {"OK": 1, "PENDING": 1})
+        with mock.patch.object(self.api, "page", return_value=[]) as p:
+            self.assertEqual(self.api.scan(1, 15), 1)
+            p.assert_called_once_with("/13/repository/tree?per_page=100")
+
+    def test_lab_cooldown_survives_invocations(self):
+        with self.assertRaises(ValueError):
+            Client("unlisted.example.org", self.work)
+        with mock.patch("multi.labs.time.time", return_value=123000):
+            with self.assertRaises(Paused):
+                self.api.stop("7200")
+        again = Client("gitlab.com", self.work)
+        with (
+            mock.patch("multi.labs.time.time", return_value=129000),
+            mock.patch.object(again.opener, "open") as get,
+        ):
+            with self.assertRaises(Paused):
+                again.scan(1, 1)
+            get.assert_not_called()
+        with mock.patch("multi.labs.time.time", return_value=130201):
+            again.ready()
+
+    def test_candidate_alias_redaction(self):
+        manifest = [dict(repo="org/tvbox", branch="master"), dict(repo="org/private", branch="main")]
+        (self.work / "projects.json").write_bytes(b(manifest))
+        stats = inventory(self.work, [BASE + "config.json"], self.work / "review")
+        self.assertEqual(stats["project_aliases_redacted"], 1)
+        self.assertNotIn("org/private", (self.work / "review/upstreams.csv").read_text())
 
 
 class MultiFiles(TestCase):

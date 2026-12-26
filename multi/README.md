@@ -66,7 +66,24 @@ python3 -m multi.register merge "$WORK" "$WORK/new-seeds.txt"
 diff -u multi/seeds.txt "$WORK/new-seeds.txt"
 ```
 
-项目扫描只读取公开目录和候选文本。按 Git 文件对象去重，核对内容是否与目录条目相符。审核新增地址后再更新种子表。对其他托管平台，可以直接在种子表中加入公开的原始文件地址。
+GitHub 扫描只读取公开目录和候选文本。按 Git 文件对象去重，核对内容是否与目录条目相符。审核新增地址后再更新种子表。对其他托管平台，可以直接在种子表中加入公开的原始文件地址。
+
+### 可选的 GitLab 与极狐 GitLab 搜索
+
+沿用刚才的私有目录。下面的命令只查询公开的 TVBox 项目，从每个项目的默认分支根目录最多选 24 份候选文本。上游返回登录跳转时停止追踪该地址。遇到平台限流会记录暂停时间，再次使用同一个工作目录可以读取这一记录。无需提供访问令牌。
+
+```bash
+for host in gitlab.com jihulab.com; do
+  python3 -m multi.labs scan "$host" "$WORK" --pages 6 --limit 50
+  python3 -m multi.labs read "$host" "$WORK" --limit 50
+done
+python3 -m multi.register merge "$WORK" "$WORK/new-seeds.txt"
+python3 -m multi.inventory "$WORK" "$WORK/review" --seeds "$WORK/new-seeds.txt"
+```
+
+`scan` 的上限是本次增量读取的项目目录数，`read` 的上限是本次下载的候选文件数。搜索页每页至多 100 个项目。后续批次可以复用当前工作目录，跳过已经获取的目录和文件。订阅的三天刷新使用单独的新工作目录。
+
+`multi.inventory` 只统计本次搜索工作目录包含的候选项目，支持单独运行。它生成 `upstreams.csv` 和 `discovery.json`。首次发布的项目表包含多个批次的搜索结果。请保留完整的候选目录数据，避免用单次小范围搜索替换完整候选表。日常订阅更新不会重写候选表。
 
 ### 同轮恢复和离线重建
 
