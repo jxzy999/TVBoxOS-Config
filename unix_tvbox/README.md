@@ -34,6 +34,17 @@ python3 -m unix_tvbox.compare "$work/results" "$work/again"
 
 可用 --entry L01-S001 按编号复验，也可重复传入。--samples 限定每个点播条目最多检查的候选媒体数，默认 2。--live-limit 限定每份直播列表的不同 HLS 样本数，默认 1。每站只取第一页和一部作品，首个父分类为空时若有明确上下级关系会补查一个叶分类。默认只对已审核的媒体主机取样。--media-host 可追加自己已审核的 HTTPS 点播主机。--parser-sample 只填可向外公开的自有或公共领域 HTTPS 样片，地址会交给符合条件的解析服务。不传则只核对模板。
 
+## 对照 X3 日志定位上游条目
+
+X3 版 1.1.6 开始记录点播站点指纹。用**当时实际加载的配置**生成本地对照表。命令只读取本地 JSON 和已核对的快照，不访问网站、加载插件或递交订阅。输出文件须是新路径。单线配置省略 `--snapshot`，条目顺序仅适用于这份输入。
+
+```sh
+python3 -m unix_tvbox.site_index "$SNAPSHOT/upstream/duo.json" --snapshot "$SNAPSHOT" --output "$PRIVATE_DIR/site-map.csv"
+python3 ../TVBoxOS/scripts/analyze-x3-log.py "$LOG" --site-map "$PRIVATE_DIR/site-map.csv"
+```
+
+使用同版本的配置和日志才能匹配。索引保持同一指纹下的全部候选，只含 `siteId` 与 `id`，不录入原站、鉴权参数和视频。首次渲染、解析失败和本机代理使用分别统计。真机样本可以指引下一批验证，但不自动代替 Linux 与 Android 转换验收。旧日志缺字段时不做来源推断。不要把个人日志或私有索引提交到 Git。
+
 ## 分清直连视频出画与稳定播放
 
 在同一份已经核对过的公开规则上，先按条目完成首页、分类或搜索、详情、选集和解析。遇到直连 MP4 整文件超时，可单独检查播放器常用的首段请求。以下命令默认只重放私有缓存。
