@@ -21,7 +21,7 @@ from multi.labs import Client, Paused
 from multi.ledger import Inventory, project
 from multi.live import ListReader, inspect_list, playlist, sample_lists
 from multi.refresh import due, guard, main, update
-from multi.register import candidates, repositories, write_seeds
+from multi.register import candidates, expanded_candidates, repositories, write_seeds
 from multi.roots import rank
 from multi.search import matches, published_site, sample, search_url
 from multi.sites import cms_url, dependency, native
@@ -558,6 +558,26 @@ class MultiFiles(TestCase):
         self.assertEqual(found, [("INDEX", self.root), ("SITES", BASE + "second.json")])
         self.assertEqual(write_seeds(p, [self.root], (url for kind, url in found)), 2)
         self.assertEqual(read_seeds(p), urls[:2])
+
+    def test_registry_from_expanded_archive(self):
+        for name, target in (
+            ("readme.txt", "duo.json"),
+            ("more.txt", "readme.txt"),
+            ("a.txt", "b.txt"),
+            ("b.txt", "a.txt"),
+            ("dead.txt", "gone.json"),
+        ):
+            self.a.save(BASE + name, "OK", ("配置 " + BASE + target).encode())
+        self.a.save(BASE + "gone.json", "HTTP_404")
+        self.a.save(BASE + "login.json", "OK", b(dict(sites=[SITE])))
+        with mock.patch.object(Pull, "read", side_effect=AssertionError("offline only")):
+            found = {url: kind for kind, url in expanded_candidates(self.a, {BASE + "login.json"})}
+        self.assertEqual(found[BASE + "first.json"], "INDEX")
+        self.assertEqual(found[BASE + "readme.txt"], "README")
+        self.assertEqual(found[BASE + "more.txt"], "LINKS")
+        for name in ("a.txt", "b.txt", "dead.txt", "gone.json", "login.json", "second.json"):
+            self.assertNotIn(BASE + name, found)
+        self.assertIn(("SITES", BASE + "second.json"), expanded_candidates(self.a, {BASE + "second.json"}))
 
     def test_failed_refresh_preserves_previous(self):
         self.build()

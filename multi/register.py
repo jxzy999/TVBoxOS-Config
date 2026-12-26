@@ -18,7 +18,7 @@ from .discover import _AGENT, _NAME, NoRedirect
 from .documents import parse
 from .fetch import Archive
 from .inventory import LABS
-from .ledger import write
+from .ledger import good_paths, write
 from .urls import canon
 
 QUERIES = ("TVBox 多仓", "TVBox 接口", "影视仓 多仓", "TVBox 配置", "猫影视 接口")
@@ -90,6 +90,30 @@ def candidates(archive, urls):
             yield cfg.state, url
 
 
+def expanded_candidates(archive, urls):
+    """Rebuild a review list from a completed local traversal without new HTTP calls."""
+    records, edges = {}, {}
+    for row in archive.records():
+        url = row["url"]
+        if row["status"] != "OK" or not url or canon(url, readme=True) != url:
+            continue
+        if row.get("target") and canon(row["target"]) != row["target"]:
+            continue
+        cfg = parse(row, archive.read(row))
+        records[url] = {"kind": cfg.state}
+        if cfg.children:
+            edges[url] = [child for _, child in cfg.children]
+    productive = good_paths(records, edges)
+    for url, row in sorted(records.items()):
+        kind = row["kind"]
+        if (
+            kind == "INDEX"
+            or (kind in {"SITES", "LIVE"} and url in urls)
+            or (kind in {"LINKS", "README"} and url in productive)
+        ):
+            yield kind, url
+
+
 def write_seeds(path, manual, extra):
     fixed = list(dict.fromkeys(manual))
     additions = sorted(set(extra) - set(fixed))
@@ -116,6 +140,11 @@ def main():
     reg.add_argument("work", type=Path)
     reg.add_argument("dest", type=Path)
     reg.add_argument("--seeds", type=Path, default=DEFAULT)
+    reg.add_argument(
+        "--expanded",
+        action="store_true",
+        help="use the local traversal to include nested indexes and filter plain link lists",
+    )
     args = p.parse_args()
     os.umask(0o077)
     if args.mode == "search":
@@ -128,7 +157,8 @@ def main():
         path = args.work / (prefix + "-links.txt")
         if path.is_file() and path.stat().st_size:
             urls.update(read_seeds(path))
-    active = list(candidates(archive, urls))
+    selection = expanded_candidates if args.expanded else candidates
+    active = list(selection(archive, urls))
     print(Counter(t for t, u in active))
     if not active:
         raise ValueError("no usable candidate file")
