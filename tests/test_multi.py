@@ -31,6 +31,7 @@ from multi.register import (
     repositories,
     write_seeds,
 )
+from multi.review import review
 from multi.roots import rank
 from multi.search import matches, published_site, sample, search_url
 from multi.sites import cms_url, dependency, native
@@ -647,6 +648,37 @@ class MultiFiles(TestCase):
         self.assertNotIn("SECRET_VALUE_NOT_FOR_GIT", csv)
         self.assertEqual(changes(delta, self.a, read_seeds(p), found), 0)
         self.assertEqual(len(delta.read_text().splitlines()), 1)
+
+    def test_review_incremental_inventory_without_network(self):
+        base = self.dir / "initial.txt"
+        write_seeds(base, [self.root], [])
+        sheet = self.dir / "registry"
+        seed_file = sheet / "seeds.txt"
+        changes_file = sheet / "additions.csv"
+        new = BASE + "second.json"
+        write_seeds(seed_file, [self.root], [new])
+        changes(changes_file, self.a, [self.root], candidates(self.a, [new]))
+        (self.work / "projects.json").write_bytes(b([{"repo": "some/repo", "branch": "main"}]))
+        inventory(self.work, read_seeds(seed_file), sheet)
+        with mock.patch.object(Pull, "read", side_effect=AssertionError("offline only")):
+            result = review(sheet, baseline=base, archive=self.a)
+        self.assertEqual(result, {"projects": 1, "seeds": 2, "additions": 1, "baseline": 1})
+        with self.assertRaisesRegex(ValueError, "baseline"):
+            review(sheet, baseline=seed_file)
+        original = seed_file.read_bytes()
+        seed_file.write_bytes(original + new.encode() + b"\n")
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            review(sheet)
+        seed_file.write_bytes(original)
+        original = changes_file.read_bytes()
+        changes_file.write_bytes(original.replace(self.a.record(new)["sha"].encode(), b"0" * 64))
+        with self.assertRaisesRegex(ValueError, "evidence"):
+            review(sheet, archive=self.a)
+        changes_file.write_bytes(original)
+        upstreams = sheet / "upstreams.csv"
+        upstreams.write_bytes(upstreams.read_bytes().replace(b"PENDING", b"OK"))
+        with self.assertRaisesRegex(ValueError, "directory"):
+            review(sheet)
 
     def test_registry_from_expanded_archive(self):
         for name, target in (

@@ -4,10 +4,11 @@
 
 ## 日常运行
 
-在本分支的仓库根目录运行以下命令。前三条不下载上游文件。
+在本分支的仓库根目录运行以下命令。只有最后一条在到期时下载上游文件。
 
 ```bash
 python3 -m unittest tests.test_multi
+python3 -m multi.review
 python3 -m multi.verify feed
 python3 -m multi.refresh --check-due --by-day
 python3 -m multi.refresh --if-due --by-day
@@ -77,6 +78,18 @@ diff -u multi/seeds.txt "$WORK/expanded.txt"
 ```
 
 首发后的[增量记录](additions.csv)以 [首发时的采集范围](https://github.com/jxzy999/TVBoxOS-Config/blob/81e6ec4b970d677c6c7a1c0725adf6d9239ffad1/multi/seeds.txt) 为基准。可通过 `--seeds` 指定对比基准。登记时间按初次读取该文本的 UTC 时间记录，文件摘要可用于识别镜像。数量按声明统计，尚未对新增文档做播放验证。查找本轮实际处理情况时，用文档编号关联 [attempts.csv](../feed/ledger/attempts.csv)，层数为 0 表示该地址是本轮起点。扩充采集范围不更新 `feed/` 或三天计时，下一轮刷新直接读取最新种子表。
+
+### 离线核对采集范围
+
+`python3 -m multi.review` 对比项目目录、采集起点、增量表和统计数据，检查重复、记录时间、公开地址和声明数量的格式。该命令只读取文件。核对通过后再提交采集范围的变更。日常刷新无需重新搜索项目。
+
+若要验证首发时的每个入口都保留了，可在 Git 检出目录中导出当时的起点。若还保留登记这批入口时的原始下载缓存，可在最后一条命令后加 `--archive "$WORK/work"`。程序会重新计算每个新增文档的摘要、解析结果和各类声明数。原文缓存只保存在本地。
+
+```bash
+BASELINE=$(mktemp)
+git show 81e6ec4b970d677c6c7a1c0725adf6d9239ffad1:multi/seeds.txt > "$BASELINE"
+python3 -m multi.review --baseline "$BASELINE"
+```
 
 ### 可选的 GitLab 与极狐 GitLab 搜索
 

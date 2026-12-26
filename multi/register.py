@@ -23,6 +23,18 @@ from .urls import canon
 
 QUERIES = ("TVBox 多仓", "TVBox 接口", "影视仓 多仓", "TVBox 配置", "猫影视 接口")
 DEFAULT = Path(__file__).with_name("seeds.txt")
+ADDITION_HEADER = [
+    "文档编号",
+    "文本取得 UTC",
+    "文档类型",
+    "项目或域名",
+    "直接引用数",
+    "点播声明数",
+    "直播声明数",
+    "原文 SHA-256",
+    "公开文档地址",
+    "本轮更早检查 UTC 与状态",
+]
 
 
 def repositories(items):
@@ -131,45 +143,30 @@ def write_seeds(path, manual, extra):
     return len(urls)
 
 
+def contribution(archive, url):
+    row = archive.record(url)
+    if not url or url != canon(url, readme=True) or row["status"] != "OK":
+        raise ValueError("unconfirmed new entry")
+    cfg = parse(row, archive.read(row))
+    return (
+        source_id(url),
+        iso(row["at"]),
+        cfg.state,
+        project(url),
+        len(cfg.children),
+        len(cfg.providers),
+        len(cfg.live),
+        row["sha"],
+        url,
+        previous_checks(row),
+    )
+
+
 def changes(path, archive, prior, selected):
     """Record additions relative to a specific reviewed list, without republishing."""
     new = sorted({url for _, url in selected} - set(prior))
-    rows = []
-    for url in new:
-        row = archive.record(url)
-        if not url or url != canon(url, readme=True) or row["status"] != "OK":
-            raise ValueError("unconfirmed new entry")
-        cfg = parse(row, archive.read(row))
-        rows.append(
-            (
-                source_id(url),
-                iso(row["at"]),
-                cfg.state,
-                project(url),
-                len(cfg.children),
-                len(cfg.providers),
-                len(cfg.live),
-                row["sha"],
-                url,
-                previous_checks(row),
-            )
-        )
-    csvfile(
-        path,
-        [
-            "文档编号",
-            "文本取得 UTC",
-            "文档类型",
-            "项目或域名",
-            "直接引用数",
-            "点播声明数",
-            "直播声明数",
-            "原文 SHA-256",
-            "公开文档地址",
-            "本轮更早检查 UTC 与状态",
-        ],
-        rows,
-    )
+    rows = [contribution(archive, url) for url in new]
+    csvfile(path, ADDITION_HEADER, rows)
     return len(rows)
 
 
