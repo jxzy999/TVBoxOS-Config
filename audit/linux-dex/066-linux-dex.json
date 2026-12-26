@@ -1,0 +1,168 @@
+{
+  "batch": "066-linux-dex",
+  "entries": [
+    {
+      "at": "2026-12-26T13:26:42Z",
+      "dep": "fd04df249275e5f04fb311c36cd0cc08df20f1e4f24e073559973505a202ac8e",
+      "hash": "14e7ec47163df7ff6a25d51f0d90d820f5390860d5e37e2ecb7e7e9df0e9e95d",
+      "id": "L15-S021",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "entry": "OK",
+        "error": "JSONException",
+        "package": "OK"
+      },
+      "ms": 1075,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:41Z"
+    },
+    {
+      "at": "2026-12-26T13:26:43Z",
+      "dep": "fd04df249275e5f04fb311c36cd0cc08df20f1e4f24e073559973505a202ac8e",
+      "hash": "e278f180d0aa3b9699f458badea7c6e2618c07be0bc3ba3238397c7a90dba5e6",
+      "id": "L15-S022",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "entry": "OK",
+        "error": "JSONException",
+        "package": "OK"
+      },
+      "ms": 1273,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:41Z"
+    },
+    {
+      "at": "2026-12-26T13:26:43Z",
+      "dep": "fd04df249275e5f04fb311c36cd0cc08df20f1e4f24e073559973505a202ac8e",
+      "hash": "a4b74c63733a5cb1fc70df087e1ca26bf7f9aa095584d8c908d91c325d5d29ee",
+      "id": "L15-S023",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "entry": "OK",
+        "error": "JSONException",
+        "extOmitted": true,
+        "package": "OK"
+      },
+      "ms": 1308,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:41Z"
+    },
+    {
+      "at": "2026-12-26T13:26:43Z",
+      "dep": "fd04df249275e5f04fb311c36cd0cc08df20f1e4f24e073559973505a202ac8e",
+      "hash": "e8885df26eb4a051daa4122bf7e65ace6108f56f5f2bc6b62b7640c42dc1e60a",
+      "id": "L15-S024",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "entry": "OK",
+        "error": "JSONException",
+        "package": "OK"
+      },
+      "ms": 1210,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:42Z"
+    },
+    {
+      "at": "2026-12-26T13:26:43Z",
+      "dep": "fd04df249275e5f04fb311c36cd0cc08df20f1e4f24e073559973505a202ac8e",
+      "hash": "68cb32f89ec0d37fe573a1d8a8eaa03caa78a4a69935f3397ca666a64a071e86",
+      "id": "L15-S025",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "entry": "OK",
+        "error": "JSONException",
+        "package": "OK"
+      },
+      "ms": 1042,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:42Z"
+    },
+    {
+      "at": "2026-12-26T13:26:45Z",
+      "dep": "96e962bc4bba452f5ef18bb5a5531439a2f1cc29fc2b5d225d30661556915261",
+      "hash": "58346eb14fea6aa43ef80628981b15d0f2b8694a37db20afa7965aa08cd9f22b",
+      "id": "L16-S001",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      },
+      "ms": 2202,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:43Z"
+    },
+    {
+      "at": "2026-12-26T13:26:45Z",
+      "dep": "96e962bc4bba452f5ef18bb5a5531439a2f1cc29fc2b5d225d30661556915261",
+      "hash": "72acb0a76fc6e1a1dae7fe9f9ca381f998669fe09011b23ac4bc576ec23d3ec1",
+      "id": "L16-S002",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "entry": "OK",
+        "error": "JSONException",
+        "package": "OK"
+      },
+      "ms": 1873,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:43Z"
+    },
+    {
+      "at": "2026-12-26T13:26:45Z",
+      "dep": "96e962bc4bba452f5ef18bb5a5531439a2f1cc29fc2b5d225d30661556915261",
+      "hash": "27667da2f0d43f08509aa64a18348d4de5085cb05b914d4656ac9a9aba63cdf2",
+      "id": "L16-S003",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "entry": "OK",
+        "error": "JSONException",
+        "package": "OK"
+      },
+      "ms": 1913,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:43Z"
+    },
+    {
+      "at": "2026-12-26T13:26:45Z",
+      "dep": "96e962bc4bba452f5ef18bb5a5531439a2f1cc29fc2b5d225d30661556915261",
+      "hash": "39904cf777d474b8bd15ae34b71e8f016dfe5000497371dc8f3d72433dd86426",
+      "id": "L16-S004",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "entry": "OK",
+        "error": "JSONException",
+        "package": "OK"
+      },
+      "ms": 1623,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:43Z"
+    },
+    {
+      "at": "2026-12-26T13:26:45Z",
+      "dep": "96e962bc4bba452f5ef18bb5a5531439a2f1cc29fc2b5d225d30661556915261",
+      "hash": "72917b6fd4aff8b9d865b4952b927ddc12bd7b89ad00ba014e1ff2a52fd43cb0",
+      "id": "L16-S005",
+      "jvm": {
+        "component": "UNRESOLVED",
+        "entry": "OK",
+        "error": "JSONException",
+        "package": "OK"
+      },
+      "ms": 385,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:26:45Z"
+    }
+  ],
+  "version": 1
+}
