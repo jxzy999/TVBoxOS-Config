@@ -39,6 +39,7 @@ def b(obj):
 class MultiData(TestCase):
     def test_public_data(self):
         self.assertEqual(canon("../folder/mine.json", BASE), "https://tvbox.example.org/folder/mine.json")
+        self.assertFalse(canon("https://" + ("abcd" * 8) + ".example.org/api.php/provide/vod/"))
         self.assertEqual(
             canon("https://github.com/owner/repo/blob/main/电视.json"),
             "https://raw.githubusercontent.com/owner/repo/main/%E7%94%B5%E8%A7%86.json",

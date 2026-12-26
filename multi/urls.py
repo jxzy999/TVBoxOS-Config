@@ -135,6 +135,7 @@ def canon(raw, base="", *, readme=False):
             return ""
         if (
             BLOCKED.search(path)
+            or re.search(r"(?i)(?:^|\.)[0-9a-f]{32,}(?:\.|$)", host)
             or re.search(r"(?<!\d)1[3-9]\d{9}(?!\d)", host + path)
             or SENSITIVE_PATH.search(path)
             or BINARY.search(path)
