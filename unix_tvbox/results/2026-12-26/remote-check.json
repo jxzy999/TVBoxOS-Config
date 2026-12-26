@@ -1,0 +1,29 @@
+[
+  {
+    "ref": "publish",
+    "file": "config.json",
+    "at": "2026-12-26T06:45:06.635721+00:00",
+    "http": 200,
+    "same": true,
+    "sites": 2,
+    "sha256": "ef4168de0627e3f59255b9e83aa544ee39faaae906bf7dd7fc5dcd6dda33387f"
+  },
+  {
+    "ref": "d40f4ee13c7e623fbc9c19e02461c80e98ae3c05",
+    "file": "config.json",
+    "at": "2026-12-26T06:45:06.834767+00:00",
+    "http": 200,
+    "same": true,
+    "sites": 2,
+    "sha256": "ef4168de0627e3f59255b9e83aa544ee39faaae906bf7dd7fc5dcd6dda33387f"
+  },
+  {
+    "ref": "publish",
+    "file": "sites.json",
+    "at": "2026-12-26T06:45:07.029168+00:00",
+    "http": 200,
+    "same": true,
+    "sites": 2,
+    "sha256": "ef4168de0627e3f59255b9e83aa544ee39faaae906bf7dd7fc5dcd6dda33387f"
+  }
+]

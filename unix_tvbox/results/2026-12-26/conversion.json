@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-26T06:44:43+00:00",
+  "decisions": {
+    "待适配": 774,
+    "暂缓": 22,
+    "网盘单列": 159,
+    "验收通过": 2
+  },
+  "inputs": {
+    "lives": 33,
+    "parses": 91,
+    "sites": 957
+  },
+  "lineFailures": 5,
+  "lines": 19,
+  "publication": {
+    "added": [
+      "x3_cms_662ecff9666ccdd6",
+      "x3_cms_1639ff6282072f66"
+    ],
+    "base": "d501fd426e31a8ebc49537929894b00df42feb56",
+    "branch": "publish",
+    "changed": true,
+    "commit": "d40f4ee13c7e623fbc9c19e02461c80e98ae3c05",
+    "dry_run": false,
+    "preservedFiles": 9,
+    "removed": []
+  },
+  "published": true,
+  "ready": 2,
+  "rules": 24,
+  "tests": {
+    "decoded": 3,
+    "linuxReused": 24
+  }
+}

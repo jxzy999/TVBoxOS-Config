@@ -1,0 +1,153 @@
+﻿编号,名称,适配,代理判定,依据,Python插件,解析,解码,配置指纹
+L05-S005,🐼｜独播库,JS规则,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,c7c0b22af230770ba38a737eb0429f5eddc6350d8806408de352564c33f35e2f
+L05-S006,影视 | 电影天堂,CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,4473479b39cb459cb3064360ddfa25fc89b65082e2fdd7b55f55b8ee38e64a6b
+L05-S007,影视 | 天涯,CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,2f7cd4e45062f646fb2165d15e57bad4fcf85925245f00c0a65117f7fc45a055
+L05-S008,影视 | 量子[直连],CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,803756024346d1cf6ab4522d892c727e611dff7c44367b9a18c7bb5e3f0a6573
+L05-S009,影视 | 非凡[直连],CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,3a772ea51389e3ed7696626a41ab8370678f06e3c934fd43d2d000c4ddcdd14e
+L05-S010,影视 | 索尼[直连],CMS,样本直连出帧,本次样本从媒体地址取回视频并解码，未经过应用代理,hbcms.Spider,OK,OK,fcd088ddd53d133d603ee84e80cd3f16a7244fd9589927589e2fa71903107b60
+L05-S011,影视 | 极速[直连],CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,8c9642c32d4c7afbb20fb32551e966626633ccbb83f14af61b5d6655f796212f
+L05-S012,影视 | 建安,CMS,待确认,待解析或未取得可判定的媒体地址,hbcms.Spider,NEEDS_PARSE,,64342df1a6a730096528f59dd4f80cc307857cb806d8778a312e486c04f42092
+L05-S013,影视 | 率率[直连],CMS,样本直连出帧,本次样本从媒体地址取回视频并解码，未经过应用代理,hbcms.Spider,OK,OK,11746a5075eaeaf847d9447f180232ab2ef40f97db2213bd32db8f2511f6f436
+L05-S014,百度,CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,UNSUPPORTED_SEGMENT,c40999d014fe7b1db8f531571839050b6b9c6571326d6156a369116521270dc5
+L05-S015,影视 | 暴風[直连],CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,2aca5a39e14a5e0dc16751889b3507f659950923097e7989c8b73f441dd8abeb
+L05-S016,爱奇艺,JS规则,待确认,没有播放路径证据,rule_spider.Spider,NO_EPISODE,,ddc9d30c56089fb742ad782eedc217133425b3ed2c5b041bd3d5c4ae8534b6ac
+L05-S017,优酷视频,JS规则,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,728345d41dbffec5bbad663df9286e2c75f80e39d68ce364386b3499ce537b8a
+L05-S018,腾讯视频,JS规则,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,461f9130e1f5d3ccc6a86931ca9c1dfd68d6a1e8bde6c196a2ca8129462000d7
+L05-S019,芒果TV,JS规则,待确认,没有播放路径证据,rule_spider.Spider,SKIPPED,,1e760a438229fb66180956d9ae8b1141032db970a59bd404aa5a1eee0bce7e50
+L05-S022,️天堂┃采集,CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,00233da4ada453b127b7ceae17c7109d71b2dd42caad129e2e581e345aaeafae
+L05-S024,📚少儿┃教育,B站分类,待确认,没有播放路径证据,bili.Spider,,,b0a48668af87db33443012f92d20a087e65f290d9c73d636abb80d57a788639d
+L05-S025,📚小学┃课堂,B站分类,待确认,没有播放路径证据,bili.Spider,,,e653d9975e294d52f37faada2f9d9487e0969d27086f3e8b8c6f05499b9b0f0c
+L05-S026,📚初中┃课堂,B站分类,待确认,没有播放路径证据,bili.Spider,,,578878955d4feb6249dc0223ba7bf3c384a208101b10d581571ca704aa25dab3
+L05-S027,📚高中┃课堂,B站分类,待确认,没有播放路径证据,bili.Spider,,,2648982366039986798f41e6e82df92cb440550dd653b840bab0c3f3965c1941
+L05-S049,量子资源(切),CMS,待确认,没有播放路径证据,hbcms.Spider,NO_ID,,b40eb473405a2fe320f36095b4ba4cc6440eb1e64f60db89694fd9ee979ea6d3
+L05-S050,红牛资源(切),CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,2b63c892742935965fb4e4b678bd19aac771b70537b53f72ddb90b3d171f1117
+L05-S051,闪电资源(切),CMS,样本直连出帧,本次样本从媒体地址取回视频并解码，未经过应用代理,hbcms.Spider,OK,OK,39e3b3e0526a5870c62da89daa2659f004c8a3262f9489fd7ae297fc8ed39490
+L05-S052,光速资源(切),CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,6afc80edea5d65efd974ce0e98754f2e90e2358d717b60b039798f5ef007a987
+L05-S053,新浪资源(切),CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,063bfffa07305d5aea93d72a9e631b618671315b7ede43148f3296bd2ad7acec
+L05-S058,🎶明星┃MV,B站分类,待确认,没有播放路径证据,bili.Spider,,,bcaf7325288af413c3878c818542a0c69b72406acd2fb56be297b9dda818a798
+L05-S059,🅱哔哔演唱会┃弹幕,B站分类,待确认,没有播放路径证据,bili.Spider,,,45c101f8ec9838ecd859ac72cd74a0f02ecb5a654df8327a98528c37c8f96f5c
+L05-S060,🅱哔哔合集┃弹幕,B站分类,待确认,没有播放路径证据,bili.Spider,,,cc76ac300f92fa0862d8512a49275a5d34e7b2f2c24ee2457c877ab3f603ff41
+L07-S030,🎶明星┃MV,B站分类,待确认,没有播放路径证据,bili.Spider,,,7838e0c49bbbf212dee768dc13cfdfcb01f2c1ea1616ea425964a1e37708849a
+L07-S033,🐯虎牙┃直播,JS规则,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,2de9edd0c2746f6eb290d6ef4fcfe77e850aa7394d812cb71bc99d4b2905fad3
+L07-S034,🐟斗鱼┃直播,JS规则,待确认,待解析或未取得可判定的媒体地址,rule_spider.Spider,NEEDS_PARSE,,42de78214e3a8335fd118c21887c4794743b06fa4078018e757c8c529937ab6c
+L07-S041,🅱哔哔合集┃弹幕,B站分类,待确认,没有播放路径证据,bili.Spider,,,884e8a5c07d3f29c8a8c96a7efea23bc216e17fda9bf0812cf2bd9decf1ee9df
+L07-S042,🅱哔哔演唱会┃弹幕,B站分类,待确认,没有播放路径证据,bili.Spider,,,0c0652ee027dfc1efc1b9a55d344e0c4898166c6b6805e74edeb05db09bec4d2
+L07-S043,📚儿童┃启蒙,JS规则,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,acdcb85565931d0baa032a17bf3f2cc0e3b1295410d8a53352a8d4a3f971e42b
+L07-S044,📚少儿┃教育,B站分类,待确认,没有播放路径证据,bili.Spider,,,7e5e74270a9f283696b1cff2c38853c6efd5c17aa6675d36a365725330721721
+L07-S045,📚小学┃课堂,B站分类,待确认,没有播放路径证据,bili.Spider,,,3759f4c837db7556dc4209286f0ca89426841c58c497235fa1d0c828d7617f33
+L07-S046,📚初中┃课堂,B站分类,待确认,没有播放路径证据,bili.Spider,,,c7ebf15637c785322822741eb39414dc156cac39a11ebba075d333ae599d7d2a
+L07-S047,📚高中┃课堂,B站分类,待确认,没有播放路径证据,bili.Spider,,,de6490c36d76b50914efa617d9d5e6319cf4fc82b70c6c945322192e4a2f6dad
+L08-S026,🅱┃️哔哩┃合集,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,e95ec567a84d7ab88557c2c43218e0d3c0d24556bef541f8ba9e9190b45a69bf
+L08-S033,🎧┃明星┃MV,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,aed4956bfdfe01f0d0a0737b096538b0ff6c9c0e5e364efd1f586203e9312323
+L08-S039,📚┃少儿┃教育,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,d23441d1b0db0a505c197757bae740aafc56ab058f8915e99b8056dfe7e7715c
+L08-S040,📚┃小学┃课堂,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,e4db185f1d40ddedc3bfaf264d6ffcbd26806bc89b841b7ee1af2145760947b2
+L08-S041,📚┃初中┃课堂,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,53df8f8d4264ecb7ee95dd5e51432100aaa33556af12b489dce9707f6fe526a4
+L08-S042,📚┃高中┃课堂,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,f1340f2be4ba07e8a1f0f8bf3f13fa72c70b9a74fdbf40a650af488ddd0fd8fd
+L10-S085,🅱哔哩┃影视🅱,B站分类,待确认,没有播放路径证据,bili.Spider,,,ba69ce3efb60aa4800a7f6885b48a0e384cb9036b1e8b8c3bc7fa496f9f65bec
+L11-S006,🎨┆笔触┆琉璃,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,9492d1f3def121aa6e256cf5be67b3a49ef62b86c6a24e1bb594a61b07cada39
+L11-S084,🧒┆少儿┆教育,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,25fcdae346144426b27877e28a5f90f177e13bc440b3b1046818bba9d5a8db31
+L11-S085,📚┆小学┆课堂,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,c4b71ac3d625585b03d091e9c5b4a75d7e0117710f5294f5f8ecb2ea2ad61a9a
+L11-S086,📐┆初中┆课堂,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,643cf20ccbe5a11eec96aea78d717585418b85620fe9196105109d5e71385ee8
+L11-S087,🎓┆高中┆课堂,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,a84ffcde86a0b8a215e8a8c916fbffccda64d8cbcb11da79930d0689c0889566
+L11-S088,🎉┆笔璃┆合集,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,df96d6872d082c025807b1ac2baee2dd90d955377ee42039a4fea4bd2b483418
+L11-S089,🎉┆笔璃┆歌曲,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,51840a1581b126306864b048ea001c217f572811f5fd11dff48690441ef2ae61
+L12-S021,哔哩 • 合集,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,89b0d30d3cfbc3fd4fdde5846faf492f235bcb1c150d6aaad632bc29f59e5074
+L12-S022,哔哩 • 视频,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,8c685993c65b40cc4d2e1529447f685472d3b7339a7f7c8b16e21aafa7ae06f7
+L12-S048,果果 • 短剧,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,d2899779b808efb8bff6c9a2e62687e0a61230c1db098568137d2b16f13d477e
+L12-S059,番社 • 动漫,网页模板,待确认,待解析或未取得可判定的媒体地址,rule_spider.Spider,NEEDS_PARSE,,69f9e9a3f6625d533e9a103dd8a3db7b9bbff8beeb987e82b131a4398b2c8a72
+L12-S099,哔哩 • 音乐,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,608064759f7165b20f8e8fd1559ec08735d556c6533cf907171c12c3c8bc08b4
+L12-S100,哔哩 • 听书,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,c2d46651a952bdfdbb4f7124956cd01c70a3fd06b69939edc5b8d4295a3550f5
+L12-S101,哔哩 • 相声,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,550faf44279974529d141ee812c68bb5781acb3f46312d70ed1b8d4f052837c7
+L12-S102,哔哩 • 小品,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,9066030ab63a3f9c557723428298f3c0f16993c7e670c8d6ca48833d34768249
+L12-S103,哔哩 • 戏曲,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,5aa0a4042320a739743b776d9545964b4faa33c87e82178bfcdb00284adebc4f
+L12-S104,少儿 • 教育,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,2885507235305a8ac8a6713fe072f7def6d40caed9934511d4fb54ce2270ac88
+L12-S105,小学 • 课堂,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,fe9e147982b6fe62f434c76884c039c694086a5543f0a0f5a84bff6b572e4d2c
+L12-S106,初中 • 课堂,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,ed3bbcb3253ab870d4a38318fe1077f845cbfc4b29978e4ebb01b7e63fd9240e
+L12-S107,高中 • 课堂,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,bb0fb5b41ce2d02178eb130f40ea34ff67743bea536e77c2ca632fd740756032
+L13-S007,B站|影视,B站分类,待确认,没有播放路径证据,bili.Spider,,,aac5244259485d0593eefb33b8c88414e5da61b14badcaf65bdec2f575f5d984
+L13-S008,B站|点播,B站分类,待确认,没有播放路径证据,bili.Spider,,,c21d649838cac0e36521271c94cf72ce021e18884e92f5e55947b79515bf20f9
+L13-S084,修罗|网站,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,f1bcd33a43965dea05aac94d1be3d748ec30e95ad8b36bf762963d1072319678
+L13-S089,360|网站,CMS插件适配,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,14f96717054398c87133c01781758718e626906313c9a5aaa0906786ce2fb5ab
+L13-S091,摩崖|网站,CMS插件适配,待确认,没有播放路径证据,hbcms.Spider,NO_ID,,c8a24f24759cf6fa8a4137d0659cb5c324e185af1a1a83c3d73ca82519e3172c
+L13-S092,天堂采集|网站,CMS插件适配,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,e80b0fe144b9926ed717954565e61f6a35971e5184ea7ffcf467227d02653fce
+L13-S093,234|网站,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,350fa218452ddc0903b21441916b15759303039ac13da6c61ff96a23e8a4e73b
+L13-S094,三九|网站,网页模板,待确认,没有播放路径证据,rule_spider.Spider,SKIPPED,,8f4065cc0e37f3327a97edf2d3241cabdadfe9152e528543ffcef46a7d7d4c26
+L13-S095,三四|网站,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,c13f4f623954698db0a0a3c04f7b6e31c5328ae5824006c09a06a4eb014a59c3
+L13-S096,雪糕|网站,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,e87ac3a64385a9308004a38f6fefa5548728d07b23c4f7681c372fb7619a335c
+L13-S097,永乐|网站,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,5f25cbbe201185a16af741b435b4356639940c9ed2421e1bf2b3c060e01e1998
+L13-S099,小猫|网站,CMS插件适配,待确认,没有播放路径证据,hbcms.Spider,NO_ID,,2f1f7ec9a46a87d46b19f7215abe9e745d26b7498081851a0c42802c34467b2f
+L13-S100,落日|网站,JS规则,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,d7d78673a4220002e85e732852f176cb9d13aea03b4cca0d028f68f953310cf0
+L13-S101,日出|网站,JS规则,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,57593dce44846b3c71a7414867496f0f7e3857f1aaf9312094d8dfa420e5722c
+L13-S102,晚霞|网站,JS规则,待确认,没有播放路径证据,rule_spider.Spider,NO_EPISODE,,ca7a10a5cdc486769be7070f3b13facd5f04cd84a39bd69f5e954591e84e7e13
+L13-S103,朝阳|网站,JS规则,待确认,没有播放路径证据,rule_spider.Spider,SKIPPED,,201d63df7b298d0226d3a88a608cdbf9f6da164436fc0d6d527fe63be9b40e2e
+L13-S108,养生|网站,JS规则,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,f24b8262f859cd5c5eda6f316ecd4f7d136b85e787a664673f1c04cd92feaba4
+L13-S110,如意|网站,CMS插件适配,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,c0e97b60cad33361ea7a016f436dc636700d3463137f577608cc75108f20ce24
+L13-S111,魔都|网站,CMS插件适配,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,6221a4fba0cee0445b3e67d83ab9838058f0f0e729812f237f586e0f445ad9fe
+L14-S013,🚌动漫巴士,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,dd51f094b1b35e96ed22363c453bb7323723419bb0d645535fcc319403e25438
+L14-S015,👩‍🌾农民,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,b73761d913ca4185e5d35c5c4e9bfa4e452f07443a13beabbf4280f4797f83a6
+L14-S016,🎁面包,网页模板,待确认,没有播放路径证据,rule_spider.Spider,SKIPPED,,604d84471884dda5f74580809cae7af8e146134881b4c244588fb9ee3bd783d9
+L14-S017,🏃‍♀️追剧吧,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,2bfefb8649a3a7eaee1b99c9cb9f0826e6ef22d28ae4804ef1431198d8077cfa
+L14-S021,🅱️哔哩影视,B站分类,待确认,没有播放路径证据,bili.Spider,,,8b4afdcccedf894b1a039c586cf38ef9048a94fe17b7932bc65a33149cfa96cd
+L14-S092,📚酷我听书,JS规则,待确认,没有播放路径证据,rule_spider.Spider,RULE_AST_ERROR,,ac64e5858a2c1061d8ada338bc89109a16b320c2c94b9c82d963e2378029cfe8
+L14-S093,🅱️哔哩哔哩,B站分类,待确认,没有播放路径证据,bili.Spider,,,27b544f10a74b9b8a17bee77b650afb54e8fe3a05bbd87970ff93c424cbc04ed
+L14-S094,🅱️演唱会,B站分类,待确认,没有播放路径证据,bili.Spider,,,c0034abcaa1a28c94efe32098d9ce05acabea8fc5d6071e89ad94f8f027570dc
+L14-S095,🅱️相声小品,B站分类,待确认,没有播放路径证据,bili.Spider,,,9a8e234694185cf83db7681fe37854286cf4d796d8c2e68948b5dc26fb3e5dee
+L14-S096,🅱️戏曲,B站分类,待确认,没有播放路径证据,bili.Spider,,,75ae21159a605b9e3af6c6873fcbb452d3e1a67ce281ec77175c545579c47403
+L14-S097,🅱️少儿,B站分类,待确认,没有播放路径证据,bili.Spider,,,434bd18fdc94c06ee905e34b9ac9549407f2b7ebb688c85df5938715d26db832
+L14-S098,🅱️小学,B站分类,待确认,没有播放路径证据,bili.Spider,,,3af4b7dc431d09e7b53e431bf7dc122e509a00ee17fccf6fc3c957e90ac9a444
+L14-S099,🅱️初中,B站分类,待确认,没有播放路径证据,bili.Spider,,,9f0477bcba544634f1a23f14007a57ffb867e72214ee2455e9bc9624511eac18
+L14-S100,🅱️高中,B站分类,待确认,没有播放路径证据,bili.Spider,,,48b56ca968f992cae35fd1f52bd19ca0fc8a1e68e0f84b618db27a1ff06a99ea
+L15-S001,🅱️哔哩合集,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,1a7e7c4858cda4affec3b62e6beded7c1d0d694de25f14cfc0807025057ac1d9
+L15-S002,🐰兔小贝,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,607e51e25532b038f28794342f833dad888e7ced777dd233b1471b455a7fd32a
+L15-S003,🐰兔小贝2,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,258a50e6430f724f5239640576ce46a4501211e324567f164b77a15613cb6701
+L15-S004,🍭童趣,网页模板,待确认,没有播放路径证据,rule_spider.Spider,NO_ID,,0a2c9f86583ed9aa5938c3906f35e3329990bb070b7a534586b1969165254c8f
+L15-S006,🌏益智┃动画,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,2b005a8360f2b20892464c655580bd1524de267185e7b7698e4a9064e6e33b1d
+L15-S007,🌏幼小衔接,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,e7188e13de8d732f282c469004696a24f851461c6b7252b5aefb2474709139f8
+L15-S008,🌏小灯塔,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,37ef8045a204fdcfbaaea532afbc371352d62c47ee7151c604037a5abe4b6293
+L15-S009,🌏小灯塔科学,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,f08cde5b2469f241290255c8abf303eb823bca91d3dbac8a392a59777625e720
+L15-S010,🌏小灯塔地理,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,e099b3ef0d030484660edf2a08589353e04df991f7615abc2a113d6d66a7f444
+L15-S011,🌏小灯塔国学,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,503da41bedae01ff7774d51fd45e40aa511386698c71ca54e22c60c20a89295e
+L15-S012,🌏小灯塔人文,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,1924dba4ba8085513fb1efbb6cc5c4daf9cfb64c5772d786078d173d48bb0a28
+L15-S013,🌏儿童拼音,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,3947fd6a2e4d882f8f7606e66937f6c5ca7b85f7a07e4d38a9e71a13a15f7b4f
+L15-S014,🌏儿童识字,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,097e8804318e7548790e49b516b3a8d66496906a1adc4972c7a4146d6d308521
+L15-S015,🌏儿童英语,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,91ccb9e561359991a2a615bc7be349e0963d22dff61ac1816318f435124d24ed
+L15-S016,🌏儿童硬笔,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,1aeeee77326433728568e45832ca9a123e01c7ba92c3fdbd1c41900e7957443f
+L15-S017,🌏儿童思维,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,ee3ef5de34ae742c78b48928acafdcf42b598ce83471ee82aff1977d2555f5e8
+L15-S018,🌏儿童口才,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,ce8d0757cf37fc95c584d4d2d6224cb9edce4a8e87d7293080c88457bc12e761
+L15-S019,🌏儿童编程,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,2658bbf531d8eece559a24b3bdfd9d03488be2bf3860eec547bf6dd8cc3bffaf
+L15-S020,🌏儿童武术,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,08afefa62ba1bc13abd6c561b22e5b255c6d065bb33d78f83752fa49a642080a
+L15-S021,🌏兴趣培养,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,14e7ec47163df7ff6a25d51f0d90d820f5390860d5e37e2ecb7e7e9df0e9e95d
+L15-S022,🌏小学教育,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,e278f180d0aa3b9699f458badea7c6e2618c07be0bc3ba3238397c7a90dba5e6
+L15-S023,🌏初中教育,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,a4b74c63733a5cb1fc70df087e1ca26bf7f9aa095584d8c908d91c325d5d29ee
+L15-S024,🌏高中教育,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,e8885df26eb4a051daa4122bf7e65ace6108f56f5f2bc6b62b7640c42dc1e60a
+L15-S025,🅱️央视┃经典,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,68cb32f89ec0d37fe573a1d8a8eaa03caa78a4a69935f3397ca666a64a071e86
+L16-S002,🎈国粹戏曲,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,72acb0a76fc6e1a1dae7fe9f9ca381f998669fe09011b23ac4bc576ec23d3ec1
+L16-S003,🏮相声小品,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,27667da2f0d43f08509aa64a18348d4de5085cb05b914d4656ac9a9aba63cdf2
+L16-S004,🥨潮汕,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,39904cf777d474b8bd15ae34b71e8f016dfe5000497371dc8f3d72433dd86426
+L16-S005,🎸演唱会,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,72917b6fd4aff8b9d865b4952b927ddc12bd7b89ad00ba014e1ff2a52fd43cb0
+L16-S006,🎧明星┃MV,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,997a546d55c12f04204328caac6a4504b83b122effc21a9a71840a4bde751be5
+L16-S007,🅱️哔哩大全,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,4ceb41cc437dd43b1d54da16c2b280b3f868caf5f3ba797e32e1e1ec11d729a4
+L16-S008,🅱️哔哩短剧,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,850c84f437b4d2a5f8d31940c20880689f645f9ba2a20ae565db0bbf824c0168
+L16-S009,🎬影视解说,B站分类,仅声明代理能力,配置或入口类声明代理能力，未观察到实际代理播放,bili.Spider,,,39ef6d9ba09d4249416d99fdff2dc3e765fb2aab774db3f9effb5a8f0d59cdcb
+L17-S063,📡┃哔哩┃Live,B站分类,待确认,没有播放路径证据,bili.Spider,,,67a3fbe073e1e58ce3e32d4a7100a65e571ac3515250bc38499b862fa473ff1d
+L17-S069,🎉┃影视┃哔哩,B站分类,待确认,没有播放路径证据,bili.Spider,,,20207e437612f44de1178b246478b13ee3aa98074530ea1aedcd543737e7654c
+L17-S070,🎉┃合集┃哔哩,B站分类,待确认,没有播放路径证据,bili.Spider,,,9da23a547278515a7e9d5caaa5189b5d9a48c43132fb225c679ac4d034a83e12
+L17-S071,🎉┃歌曲┃哔哩,B站分类,待确认,没有播放路径证据,bili.Spider,,,8471b209974a8120a18e3f5582b17db85f9bb7e439f433fe5ff5e70ae895f18c
+L17-S072,🎉┃戏曲┃哔哩,B站分类,待确认,没有播放路径证据,bili.Spider,,,f475261cf6f2f1826529110bad583c8da30c7fe6afec0aea3be78bb7be45f636
+L17-S073,📚┃少儿┃教育,B站分类,待确认,没有播放路径证据,bili.Spider,,,7312fa2adf3b70524f3882a7124387099f7d95676f44c196ac88037e10dea210
+L17-S074,📚┃小学┃教育,B站分类,待确认,没有播放路径证据,bili.Spider,,,9a55ca47fdddc21be59977680949776fa5508ef7e1c7c3e4a015eac1bcfdfcc3
+L17-S075,📚┃初中┃教育,B站分类,待确认,没有播放路径证据,bili.Spider,,,dbde2defda4db2c34207360f4e61b380796eb91e08584ce5d2a1fbddb3722dc1
+L17-S076,📚┃高中┃教育,B站分类,待确认,没有播放路径证据,bili.Spider,,,0d1b01390e1053b567d3c7a0d8995a0e678a018d71fabd57cdd05cad4a0b6e7c
+L18-S024,🍀┃非凡┃资源,CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,b48917a892799dc91e5f3f2959f56b90d223c72c8110ebb719df2c28a449241c
+L18-S027,🎈┃国粹┃戏曲,B站分类,待确认,没有播放路径证据,bili.Spider,,,8a60903c821ded14e33f3243b431f0d674113a44f0933cc490ba3523006ae39b
+L18-S028,🏮┃相声┃小品,B站分类,待确认,没有播放路径证据,bili.Spider,,,e9c1f8f5612ace4c6262c8bb40b34db0bf787ba0a2d1b0b5dbea38496cdb8088
+L18-S029,🎸┃演唱会┃MV,B站分类,待确认,没有播放路径证据,bili.Spider,,,12a931e985a2a6739fb521611bea939e3e4699716b5c6fdb67a335f37cf57534
+L18-S030,🎧┃明星┃MV,B站分类,待确认,没有播放路径证据,bili.Spider,,,29a0b606e56992754d25fbcb348ea89bdd9cc9df86864b991fd6ff913206c163
+L18-S031,🅱┃️哔哩┃大全,B站分类,待确认,没有播放路径证据,bili.Spider,,,0011c86f804ca7edd51421227a5717d1447e5b1c4fb6420239baec7a428fe1dc
+L18-S032,🅱️┃哔哩┃短剧,B站分类,待确认,没有播放路径证据,bili.Spider,,,79fcc4f2cf197156ed8cc7eac13c5b500468ad8ba298867760ec725cd65d4106
+L18-S033,🎬┃影视┃解说,B站分类,待确认,没有播放路径证据,bili.Spider,,,277159f413bcba439ad9bd8fa63fca541ca9a68d7a395885fd557b0bf0348262
+L19-S027,📚少儿┃教育,B站分类,待确认,没有播放路径证据,bili.Spider,,,39e1b476be6955efaf50fe0c74f7afd6052dfe1773bbf3234fd49ac689133908
+L19-S028,📚小学┃课堂,B站分类,待确认,没有播放路径证据,bili.Spider,,,8f9145685664f4d78136fd74b5f6dc8bf40729249ea9997c49ea09f6eea528ca
+L19-S029,📚初中┃课堂,B站分类,待确认,没有播放路径证据,bili.Spider,,,d9e1e914fba017f4ed9899ee3b232a5b5d2cff1bc27b474fb93985d5d1ebd656
+L19-S030,📚高中┃课堂,B站分类,待确认,没有播放路径证据,bili.Spider,,,88317e1a3d803858abe12cdc51199e561d221f960a82c8b7135422979fec8000
+L19-S032,非凡┃影视,CMS,直连候选,已观察到直连媒体候选，未据此判断能否播放,hbcms.Spider,OK,SKIPPED,2b9015ad5d46b6a095f6674ffb77058ec01b3fd70d88df3dd1939a69d667cb53

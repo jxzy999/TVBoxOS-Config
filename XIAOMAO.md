@@ -1,8 +1,16 @@
 # 给小毛的任务说明
 
+## 当前 X3 任务
+
+使用本项目根目录和同一持久化 X3_HOME。只运行用户安排的模式。日常增量用 `sh unix_tvbox/x3.sh publish`，单独巡检用 `sh unix_tvbox/x3.sh patrol`，需要两步连续执行时用 `sh unix_tvbox/x3.sh cycle`。新站需要指定已准备的专用 X3_EMULATOR。没有模拟器时，只发布仍具有有效验收记录的站点。详见[操作说明](unix_tvbox/自动化.md)。
+
+每轮报告沿用数、新测数、暂缓原因、模拟器通过数、正式新增和移除数、版本及输出目录。不要把失败改为通过，不自动调整授权或加载新插件。默认关闭自动下架。不要与下方旧版发布命令交替推送。
+
+## 以下是旧版工作流说明
+
 [Unix 插件复核流程](audit/Unix精选.md)使用 Python 3.11+ 和 lxml。运行 `PLUGINS=1 LIMIT=100 sh audit_tools/unix_run.sh --online "$HOME/x3-runs/$(date +%Y%m%d-%H%M%S)"` 生成逐站表和两档本地试用配置。检查 `plugins.tsv` 了解缺失阶段。网盘和疑似授权类单列，跳过调用和合并。 分别汇报能还原菜单、能查详情、清单两测通过、实播通过的数量。空白和访问受限不能当作通过。
 
-## X3 任务
+## 旧版 X3 任务
 
 每次触发执行一轮[多仓核验](audit/README.md)，使用 Python 3.11+ 和新的私有目录。先更新目录与证据，再用 `python3 -m audit_tools.release "$W"` 生成本地预览。汇报站点、清单、实播通过和待复核数量。缺少隔离模拟器、审核记录或当轮日志时，保留[当前公开订阅](https://raw.githubusercontent.com/jxzy999/TVBoxOS-Config/publish/config.json)，列出未完成步骤。
 

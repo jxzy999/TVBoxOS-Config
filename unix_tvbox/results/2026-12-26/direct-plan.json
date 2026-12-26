@@ -1,0 +1,102 @@
+[
+  {
+    "id": "L05-S006",
+    "hash": "4473479b39cb459cb3064360ddfa25fc89b65082e2fdd7b55f55b8ee38e64a6b",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S007",
+    "hash": "2f7cd4e45062f646fb2165d15e57bad4fcf85925245f00c0a65117f7fc45a055",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S008",
+    "hash": "803756024346d1cf6ab4522d892c727e611dff7c44367b9a18c7bb5e3f0a6573",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S009",
+    "hash": "3a772ea51389e3ed7696626a41ab8370678f06e3c934fd43d2d000c4ddcdd14e",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S010",
+    "hash": "fcd088ddd53d133d603ee84e80cd3f16a7244fd9589927589e2fa71903107b60",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S011",
+    "hash": "8c9642c32d4c7afbb20fb32551e966626633ccbb83f14af61b5d6655f796212f",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S013",
+    "hash": "11746a5075eaeaf847d9447f180232ab2ef40f97db2213bd32db8f2511f6f436",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S014",
+    "hash": "c40999d014fe7b1db8f531571839050b6b9c6571326d6156a369116521270dc5",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S015",
+    "hash": "2aca5a39e14a5e0dc16751889b3507f659950923097e7989c8b73f441dd8abeb",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S022",
+    "hash": "00233da4ada453b127b7ceae17c7109d71b2dd42caad129e2e581e345aaeafae",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S050",
+    "hash": "2b63c892742935965fb4e4b678bd19aac771b70537b53f72ddb90b3d171f1117",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S051",
+    "hash": "39e3b3e0526a5870c62da89daa2659f004c8a3262f9489fd7ae297fc8ed39490",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S052",
+    "hash": "6afc80edea5d65efd974ce0e98754f2e90e2358d717b60b039798f5ef007a987",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L05-S053",
+    "hash": "063bfffa07305d5aea93d72a9e631b618671315b7ede43148f3296bd2ad7acec",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L13-S089",
+    "hash": "14f96717054398c87133c01781758718e626906313c9a5aaa0906786ce2fb5ab",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L13-S092",
+    "hash": "e80b0fe144b9926ed717954565e61f6a35971e5184ea7ffcf467227d02653fce",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L13-S110",
+    "hash": "c0e97b60cad33361ea7a016f436dc636700d3463137f577608cc75108f20ce24",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L13-S111",
+    "hash": "6221a4fba0cee0445b3e67d83ab9838058f0f0e729812f237f586e0f445ad9fe",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L18-S024",
+    "hash": "b48917a892799dc91e5f3f2959f56b90d223c72c8110ebb719df2c28a449241c",
+    "plugin": "hbcms.Spider"
+  },
+  {
+    "id": "L19-S032",
+    "hash": "2b9015ad5d46b6a095f6674ffb77058ec01b3fd70d88df3dd1939a69d667cb53",
+    "plugin": "hbcms.Spider"
+  }
+]

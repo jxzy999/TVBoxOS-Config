@@ -32,7 +32,7 @@ NAME = re.compile(rb"Lcom/github/catvod/spider/([a-zA-Z0-9_]+)(?:\$[^;]*)?;")
 LIMIT = 32 * 1024 * 1024
 
 
-def declarations(data, requested):
+def declarations(data, requested, methods_filter=METHODS):
     if (
         len(data) < 112
         or len(data) > LIMIT
@@ -109,12 +109,12 @@ def declarations(data, requested):
                 _, offset = integer(offset)
                 _, offset = integer(offset)
                 name = string(number(methods(method) + 4))
-                if name in METHODS:
+                if name in methods_filter:
                     names.add(name.decode())
     return found
 
 
-def inspect(path, digest, requested):
+def inspect(path, digest, requested, methods_filter=METHODS):
     if path.stat().st_size > LIMIT or sha(path.read_bytes()) != digest:
         raise ValueError("Package changed")
     with zipfile.ZipFile(path) as z:
@@ -131,7 +131,7 @@ def inspect(path, digest, requested):
             raise ValueError("Unsupported DEX archive")
         result = {}
         for entry in entries:
-            for name, methods in declarations(z.read(entry), requested).items():
+            for name, methods in declarations(z.read(entry), requested, methods_filter).items():
                 result.setdefault(name, set()).update(methods)
         return result
 

@@ -1,0 +1,153 @@
+{
+  "scope": "自建离线 HTML5 页面，无声视频 320×180、24 fps、16 秒。仅验证浏览器识别与播放器交接，不代表上游解析器或 X3 真机。",
+  "synthetic": true,
+  "attempts": [
+    {
+      "at": "2026-12-26T06:40:35.394+00:00",
+      "status": "EMPTY_DETAIL",
+      "cause": "msg=OK"
+    },
+    {
+      "at": "2026-12-26T06:41:56.427+00:00",
+      "status": "GPU_PROCESS_ABORT",
+      "cause": "gpu off / EGL unavailable"
+    },
+    {
+      "at": "2026-12-26T06:46:54.018+00:00",
+      "status": "PLAYBACK_ENDED",
+      "renderer": "swiftshader_indirect",
+      "firstFrameMs": 5869,
+      "decoder": "OMX.google.h264.decoder",
+      "app": "1.1.5",
+      "android": 23,
+      "webView": "44.0.2403.119",
+      "calls": [
+        "shouldInterceptRequest",
+        "loadFoundVideoUrl",
+        "goPlayUrl"
+      ],
+      "requests": [
+        {
+          "at": "2026-12-26T06:46:57.916+00:00",
+          "stage": "config",
+          "method": "GET",
+          "status": 200,
+          "size": 196,
+          "span": null,
+          "client": "okhttp",
+          "pageRef": false
+        },
+        {
+          "at": "2026-12-26T06:46:59.743+00:00",
+          "stage": "home",
+          "method": "GET",
+          "status": 200,
+          "size": 417,
+          "span": null,
+          "client": "okhttp",
+          "pageRef": false
+        },
+        {
+          "at": "2026-12-26T06:47:00.265+00:00",
+          "stage": "detail",
+          "method": "GET",
+          "status": 200,
+          "size": 417,
+          "span": null,
+          "client": "okhttp",
+          "pageRef": false
+        },
+        {
+          "at": "2026-12-26T06:47:17.735+00:00",
+          "stage": "detail",
+          "method": "GET",
+          "status": 200,
+          "size": 417,
+          "span": null,
+          "client": "okhttp",
+          "pageRef": false
+        },
+        {
+          "at": "2026-12-26T06:47:35.604+00:00",
+          "stage": "html",
+          "method": "GET",
+          "status": 200,
+          "size": 222,
+          "span": null,
+          "client": "WebView",
+          "pageRef": false
+        },
+        {
+          "at": "2026-12-26T06:47:36.471+00:00",
+          "stage": "css",
+          "method": "GET",
+          "status": 200,
+          "size": 38,
+          "span": null,
+          "client": "WebView",
+          "pageRef": true
+        },
+        {
+          "at": "2026-12-26T06:47:39.866+00:00",
+          "stage": "mp4",
+          "method": "GET",
+          "status": 200,
+          "size": 1251097,
+          "span": null,
+          "client": "WebView",
+          "pageRef": false
+        }
+      ],
+      "samples": [
+        {
+          "at": "2026-12-26T06:47:44.140+00:00",
+          "state": "ready",
+          "rendered": 2,
+          "dropped": 4,
+          "positionMs": 303,
+          "renderFps": -1.0
+        },
+        {
+          "at": "2026-12-26T06:47:48.208+00:00",
+          "state": "ready",
+          "rendered": 21,
+          "dropped": 75,
+          "positionMs": 4062,
+          "renderFps": 4.67
+        },
+        {
+          "at": "2026-12-26T06:47:53.220+00:00",
+          "state": "ready",
+          "rendered": 49,
+          "dropped": 157,
+          "positionMs": 9387,
+          "renderFps": 5.59
+        },
+        {
+          "at": "2026-12-26T06:47:58.243+00:00",
+          "state": "ready",
+          "rendered": 142,
+          "dropped": 206,
+          "positionMs": 14402,
+          "renderFps": 18.51
+        },
+        {
+          "at": "2026-12-26T06:48:00.056+00:00",
+          "state": "ended",
+          "rendered": 178,
+          "dropped": 206,
+          "positionMs": 16014,
+          "renderFps": -1.0
+        },
+        {
+          "at": "2026-12-26T06:48:03.246+00:00",
+          "state": "ended",
+          "rendered": 178,
+          "dropped": 206,
+          "positionMs": 16014,
+          "renderFps": -1.0
+        }
+      ]
+    }
+  ]
+}

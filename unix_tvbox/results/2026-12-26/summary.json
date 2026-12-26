@@ -1,0 +1,374 @@
+{
+  "adapterErrors": {},
+  "adapters": {
+    "B站分类": 99,
+    "CMS": 18,
+    "CMS插件适配": 6,
+    "JS规则": 14,
+    "JVM隔离": 633,
+    "Python静态检查": 1,
+    "依赖缺失": 3,
+    "外置规则": 9,
+    "网页模板": 15
+  },
+  "cacheWindow": {
+    "from": "2026-12-26T05:52:17+00:00",
+    "keys": 528,
+    "to": "2026-12-26T06:12:51+00:00"
+  },
+  "channelRefs": 15766,
+  "channelRoutes": {
+    "待确认": 11626,
+    "样本直连出帧": 22,
+    "直连候选": 174
+  },
+  "channels": 11822,
+  "decode": true,
+  "distinctChannelGroups": 8445,
+  "distinctSites": {
+    "hash": 957,
+    "interfaceHash": 548,
+    "providerHash": 902,
+    "ruleHash": 822
+  },
+  "distinctVod": {
+    "hash": 798,
+    "interfaceHash": 445,
+    "providerHash": 743,
+    "ruleHash": 679
+  },
+  "entries": 1081,
+  "excluded": {
+    "疑似网盘参数（待复核）": 1,
+    "疑似网盘聚合（待复核）": 64,
+    "网盘入口或盘搜标识": 81,
+    "网盘服务地址": 2,
+    "配置含网盘依赖（含混合线路）": 11
+  },
+  "exports": {
+    "Python复验": 152,
+    "代理入口": 8,
+    "代理能力待核": 68,
+    "必须代理": 0
+  },
+  "finishedAt": "2026-12-26T06:16:16+00:00",
+  "fixtures": false,
+  "jvm": {
+    "attempts": 762,
+    "errors": {
+      "ClassNotFoundException": 296,
+      "ExceptionInInitializerError": 29,
+      "GUEST_ERROR": 23,
+      "IOException": 12,
+      "IllegalArgumentException": 8,
+      "JSONException": 22,
+      "NoSuchFieldError": 3,
+      "NullPointerException": 136,
+      "StackOverflowError": 3,
+      "TIMEOUT": 2,
+      "UnsatisfiedLinkError": 34,
+      "UnsupportedOperationException": 1,
+      "VerifyError": 9
+    },
+    "initialized": 184,
+    "loaded": 429
+  },
+  "keyword": "自然",
+  "kinds": {
+    "点播": 798,
+    "直播": 33,
+    "网盘单列": 159,
+    "解析器": 91
+  },
+  "lines": 19,
+  "live": {
+    "category": {
+      "NOT_RUN": 33
+    },
+    "detail": {
+      "NOT_RUN": 33
+    },
+    "home": {
+      "EMPTY": 2,
+      "HTTP_404": 2,
+      "HTTP_503": 1,
+      "INVALID_ADDRESS": 2,
+      "OK": 18,
+      "PLUGIN_REQUIRED": 2,
+      "RESTRICTED": 5,
+      "SKIPPED_AUDIO": 1
+    },
+    "manifest": {
+      "NOT_RUN": 25,
+      "OK": 7,
+      "RESTRICTED": 1
+    },
+    "play": {
+      "NOT_RUN": 25,
+      "OK": 7,
+      "SKIPPED": 1
+    },
+    "resolve": {
+      "NO_ELIGIBLE": 10,
+      "OK": 8,
+      "SKIPPED": 15
+    },
+    "search": {
+      "NOT_RUN": 33
+    }
+  },
+  "liveLimit": 200,
+  "liveSamples": {
+    "decoded": 13,
+    "distinct": 168,
+    "manifestStatus": {
+      "DNS_ERROR": 29,
+      "HOST_STOPPED": 64,
+      "HTTP_403": 4,
+      "HTTP_404": 14,
+      "HTTP_503": 8,
+      "OK": 33,
+      "RESTRICTED": 4,
+      "TIMEOUT": 9,
+      "UNSUPPORTED_HLS": 3
+    },
+    "manifests": 33,
+    "playStatus": {
+      "DNS_ERROR": 1,
+      "HTTP_404": 10,
+      "OK": 13,
+      "SKIPPED": 135,
+      "TIMEOUT": 8,
+      "VIDEO_LIMIT": 1
+    },
+    "references": 185,
+    "warnings": {
+      "FRAME_RATE_MISMATCH": 1
+    }
+  },
+  "online": false,
+  "outcomes": {
+    "仅有分类": 128,
+    "插件未完成": 513,
+    "有候选地址": 16,
+    "有目录响应": 9,
+    "未确认": 119,
+    "样本已出画": 3,
+    "清单可读": 1,
+    "离线有行": 9
+  },
+  "parserSample": true,
+  "parsers": {
+    "AGGREGATOR_REQUIRED": 12,
+    "HTTP_302": 2,
+    "HTTP_404": 1,
+    "JSON_EXTENSION_REQUIRED": 1,
+    "NO_PUBLIC_ENDPOINT": 2,
+    "NO_URL": 1,
+    "RESTRICTED_ENDPOINT": 8,
+    "RESTRICTED_FIELDS": 1,
+    "RESTRICTED_HEADERS": 2,
+    "ROBOTS_DENIED": 10,
+    "ROBOTS_DNS_ERROR": 5,
+    "ROBOTS_HTTP_301": 5,
+    "ROBOTS_HTTP_308": 1,
+    "ROBOTS_HTTP_503": 6,
+    "ROBOTS_TIMEOUT": 3,
+    "ROBOTS_UNREADABLE": 4,
+    "UNSUPPORTED_TEMPLATE": 1,
+    "WEBVIEW_REQUIRED": 26
+  },
+  "pythonPlugins": {
+    "bili.Spider": 99,
+    "hbcms.Spider": 24,
+    "rule_spider.Spider": 29
+  },
+  "readableLines": 14,
+  "routes": {
+    "仅声明代理能力": 68,
+    "入口代理": 8,
+    "待确认": 731,
+    "样本直连出帧": 10,
+    "直连候选": 18,
+    "网盘单列": 159,
+    "解析服务": 87
+  },
+  "seconds": 5,
+  "startedAt": "2026-12-26T06:16:08+00:00",
+  "transport": {
+    "cacheHits": 600
+  },
+  "vod": {
+    "category": {
+      "ClassNotFoundException": 2,
+      "DNS_ERROR": 1,
+      "EMPTY": 43,
+      "Exception": 1,
+      "ExceptionInInitializerError": 3,
+      "GUEST_ERROR": 1,
+      "HTTP_403": 1,
+      "HTTP_404": 4,
+      "JSONException": 2,
+      "NOT_RUN": 585,
+      "NO_ID": 48,
+      "NoSuchMethodError": 1,
+      "OK": 26,
+      "POST_REQUIRED": 1,
+      "REDIRECT_SCRIPT": 2,
+      "ROBOTS_DELAY": 1,
+      "ROBOTS_DENIED": 53,
+      "ROBOTS_DNS_ERROR": 3,
+      "ROBOTS_HTTP_301": 1,
+      "ROBOTS_HTTP_302": 2,
+      "ROBOTS_HTTP_503": 2,
+      "ROBOTS_HTTP_523": 1,
+      "ROBOTS_REQUEST_FAILED": 1,
+      "ROWS": 4,
+      "RULE_AST_ERROR": 1,
+      "SIGNED_REQUEST_REQUIRED": 1,
+      "SKIPPED": 1,
+      "UnsupportedOperationException": 4,
+      "VerifyError": 2
+    },
+    "detail": {
+      "AUTH_QUERY_FIELD": 2,
+      "ClassNotFoundException": 1,
+      "DNS_ERROR": 1,
+      "EMPTY": 7,
+      "LOCAL_DETAIL": 1,
+      "NOT_RUN": 736,
+      "NO_ID": 22,
+      "OK": 22,
+      "ROWS": 1,
+      "RULE_AST_ERROR": 1,
+      "SKIPPED": 4
+    },
+    "home": {
+      "AST_ONLY": 1,
+      "CATEGORIES_ONLY": 133,
+      "ClassNotFoundException": 266,
+      "DISABLED": 1,
+      "DNS_ERROR": 3,
+      "EMPTY": 40,
+      "ExceptionInInitializerError": 22,
+      "GUEST_ERROR": 14,
+      "HTTP_302": 7,
+      "HTTP_403": 1,
+      "HTTP_404": 3,
+      "HTTP_500": 1,
+      "HTTP_POLICY": 1,
+      "INVALID_RULE": 1,
+      "IOException": 12,
+      "IllegalArgumentException": 9,
+      "JSONException": 7,
+      "NO_MENU": 34,
+      "NO_SELECTOR": 4,
+      "NoSuchMethodError": 4,
+      "NullPointerException": 129,
+      "OK": 24,
+      "RESTRICTED": 1,
+      "ROBOTS_DNS_ERROR": 3,
+      "ROBOTS_HTTP_301": 1,
+      "ROBOTS_HTTP_503": 2,
+      "ROBOTS_HTTP_523": 1,
+      "ROBOTS_REQUEST_FAILED": 1,
+      "ROWS": 7,
+      "RULE_AST_ERROR": 1,
+      "StackOverflowError": 3,
+      "TIMEOUT": 2,
+      "UnsatisfiedLinkError": 27,
+      "UnsupportedOperationException": 5,
+      "VerifyError": 27
+    },
+    "manifest": {
+      "DNS_ERROR": 1,
+      "ENCRYPTED": 1,
+      "HTTP_403": 3,
+      "HTTP_404": 1,
+      "HTTP_444": 3,
+      "HTTP_503": 2,
+      "NOT_RUN": 778,
+      "NO_APPROVED_MEDIA": 3,
+      "OK": 4,
+      "TIMEOUT": 1,
+      "UNSUPPORTED_HLS": 1
+    },
+    "play": {
+      "NOT_RUN": 778,
+      "OK": 3,
+      "SKIPPED": 16,
+      "UNSUPPORTED_SEGMENT": 1
+    },
+    "resolve": {
+      "NEEDS_PARSE": 3,
+      "NOT_RUN": 745,
+      "NO_EPISODE": 2,
+      "NO_ID": 23,
+      "OK": 20,
+      "RULE_AST_ERROR": 1,
+      "SKIPPED": 4
+    },
+    "search": {
+      "ClassNotFoundException": 5,
+      "DISABLED": 155,
+      "DNS_ERROR": 1,
+      "EMPTY": 69,
+      "ExceptionInInitializerError": 5,
+      "GUEST_ERROR": 1,
+      "HTTP_403": 2,
+      "HTTP_404": 1,
+      "HTTP_500": 1,
+      "IllegalArgumentException": 2,
+      "JSONException": 11,
+      "NOT_RUN": 425,
+      "NO_MATCH": 1,
+      "NO_TEMPLATE": 11,
+      "NullPointerException": 16,
+      "NumberFormatException": 2,
+      "OK": 16,
+      "POST_REQUIRED": 3,
+      "PRIVATE_QUERY_FIELD": 3,
+      "RESTRICTED": 2,
+      "ROBOTS_DENIED": 30,
+      "ROBOTS_DNS_ERROR": 1,
+      "ROBOTS_HTTP_302": 2,
+      "ROWS": 1,
+      "RULE_AST_ERROR": 1,
+      "SEARCH_UNSUPPORTED": 4,
+      "SIGNED_REQUEST_REQUIRED": 1,
+      "UNSUPPORTED_METHOD": 1,
+      "UnsupportedOperationException": 12,
+      "VerifyError": 13
+    }
+  },
+  "vodRoutes": {
+    "仅声明代理能力": 68,
+    "待确认": 710,
+    "样本直连出帧": 3,
+    "直连候选": 17
+  },
+  "vodSamples": {
+    "decoded": 3,
+    "distinct": 16,
+    "manifestStatus": {
+      "DNS_ERROR": 1,
+      "ENCRYPTED": 1,
+      "HTTP_403": 2,
+      "HTTP_404": 1,
+      "HTTP_444": 3,
+      "HTTP_503": 2,
+      "OK": 4,
+      "TIMEOUT": 1,
+      "UNSUPPORTED_HLS": 1
+    },
+    "manifests": 4,
+    "playStatus": {
+      "OK": 3,
+      "SKIPPED": 12,
+      "UNSUPPORTED_SEGMENT": 1
+    },
+    "references": 17,
+    "warnings": {}
+  },
+  "workers": 10
+}

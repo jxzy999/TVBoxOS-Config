@@ -1,0 +1,146 @@
+[
+  {
+    "status": "OK",
+    "checks": 5,
+    "notes": [
+      "METADATA_ONLY",
+      "ORIGINAL_QUERY_PRESERVED",
+      "FIRST_CATEGORY_EMPTY"
+    ],
+    "home": {
+      "status": "OK",
+      "count": 20,
+      "classes": 55
+    },
+    "batch": {
+      "status": "OK",
+      "count": 20,
+      "matched": 20,
+      "expected": 20,
+      "direct": 20
+    },
+    "detail": {
+      "status": "OK",
+      "count": 1
+    },
+    "category": {
+      "status": "OK",
+      "attempts": [
+        0,
+        20
+      ],
+      "count": 20
+    },
+    "id": "L05-S013",
+    "hash": "11746a5075eaeaf847d9447f180232ab2ef40f97db2213bd32db8f2511f6f436",
+    "apiHash": "662ecff9666ccdd64ba12d3190e8fbf1d99fda095871232f12f02f08e42299a8",
+    "at": "2026-12-26T06:34:01+00:00",
+    "requests": 4,
+    "cacheHits": 1,
+    "observations": [
+      {
+        "requestHash": "662ecff9666ccdd64ba12d3190e8fbf1d99fda095871232f12f02f08e42299a8",
+        "at": "2026-12-26T05:52:27+00:00",
+        "responseHash": "c9d84958dc6e985037630fd3e367332bfa970acde2819f7ca9db39f77375c29c",
+        "stage": "home"
+      },
+      {
+        "requestHash": "1cf05dd4eaee493b903ce15cae5b38e2d01317a6014ada1898ac7047b9bb7ec0",
+        "at": "2026-12-26T06:33:44+00:00",
+        "responseHash": "aca08402cb9cab12102847f80590241f97587e867e773f9687f999725a495c9e",
+        "stage": "batch"
+      },
+      {
+        "requestHash": "45f64e9f316af1371bb910c42aa80ab45ce7b511229ed12f8ec286ceca77567a",
+        "at": "2026-12-26T06:33:50+00:00",
+        "responseHash": "cf65c16452a3519690163acc30c1956b331e50101c2931415858a9324fcc5896",
+        "stage": "detail"
+      },
+      {
+        "requestHash": "e1ede840943447b804b7d92651e998cd65864d251755158440da006084e9859b",
+        "at": "2026-12-26T06:33:55+00:00",
+        "responseHash": "e666ec151678434d919431c5856722d468a35bf0c13e08db79b3a5ee0a32abd8",
+        "stage": "category"
+      },
+      {
+        "requestHash": "db76277c69dadb8fe462a5023ebfc5543a14828ca0e970c2d408b1a3cd8dfb57",
+        "at": "2026-12-26T06:34:01+00:00",
+        "responseHash": "e2e92c4ce7b80d1bd0d3a2c10a91e4b873f98aeff33ee42f9e7f5d64b0448010",
+        "stage": "category"
+      }
+    ],
+    "singleDetailMatchesPrevious": true,
+    "previousDetail": {
+      "requestHash": "df08f6fd73ad1b8e71166ccc57b68a660b78cfed86b8332b9628310c806f47fb",
+      "at": "2026-12-26T05:52:33+00:00"
+    }
+  },
+  {
+    "status": "OK",
+    "checks": 4,
+    "notes": [
+      "METADATA_ONLY",
+      "FIRST_CATEGORY_EMPTY"
+    ],
+    "home": {
+      "status": "OK",
+      "count": 20,
+      "classes": 53
+    },
+    "batch": {
+      "status": "OK",
+      "count": 20,
+      "matched": 20,
+      "expected": 20,
+      "direct": 20
+    },
+    "detail": {
+      "status": "PREVIOUSLY_CHECKED"
+    },
+    "category": {
+      "status": "OK",
+      "attempts": [
+        0,
+        20
+      ],
+      "count": 20
+    },
+    "id": "L05-S051",
+    "hash": "39e3b3e0526a5870c62da89daa2659f004c8a3262f9489fd7ae297fc8ed39490",
+    "apiHash": "1639ff6282072f66c9d2d14e524a9a06da2e472d75f1b57f220c813ee6e5fd5d",
+    "at": "2026-12-26T06:34:17+00:00",
+    "requests": 3,
+    "cacheHits": 1,
+    "observations": [
+      {
+        "requestHash": "1639ff6282072f66c9d2d14e524a9a06da2e472d75f1b57f220c813ee6e5fd5d",
+        "at": "2026-12-26T05:52:25+00:00",
+        "responseHash": "efd2ce2a554dfc43280e32e059f4c738dcc0b4da97bebfca119a165ea598ae1d",
+        "stage": "home"
+      },
+      {
+        "requestHash": "be14c997793c864ee37b5f7cb595a6499c4ac9f553a00b6226a928a47d976576",
+        "at": "2026-12-26T06:34:07+00:00",
+        "responseHash": "daff74494c6368d4d4156bf3ee27e7996442362e2de17d6a7536f6fbf7f3c91f",
+        "stage": "batch"
+      },
+      {
+        "requestHash": "1fd2227dd4422f36a6bd5a042a9924fcd29d9a905dfb4258f0c3bc7187677418",
+        "at": "2026-12-26T06:34:12+00:00",
+        "responseHash": "e666ec151678434d919431c5856722d468a35bf0c13e08db79b3a5ee0a32abd8",
+        "stage": "category"
+      },
+      {
+        "requestHash": "d6633a0a04f4d4ef11558faa8a32432e5c40135b4cf2d3ffb8b9e831c2b9e1af",
+        "at": "2026-12-26T06:34:17+00:00",
+        "responseHash": "bf983cefec66c8f5306ff51def0d43ff3c0776dddb22b6e4784a72f04e98bcf7",
+        "stage": "category"
+      }
+    ],
+    "singleDetailMatchesPrevious": true,
+    "previousDetail": {
+      "requestHash": "51f3c5a3f5592f81c2846f24b6bcb5b11c07f1cd8a6efbce09e7261cc448d9a9",
+      "at": "2026-12-26T05:52:28+00:00"
+    }
+  }
+]

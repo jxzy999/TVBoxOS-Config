@@ -1,0 +1,159 @@
+{
+  "python": "3.8.20",
+  "requests": "2.32.4",
+  "loaderSha256": "d6ba9bd675752f890a7bffc928781dd68b5f7ba7d832c5205d66bf9aa514b257",
+  "pluginSha256": "9f3e6e974b2c9d6ae6978d2dacccaeca62ecd2d28ac6622075d643cd7d255f27",
+  "network": false,
+  "android": false,
+  "crypto_protocol_dh": "unused Android-only import stub",
+  "tests": [
+    {
+      "id": "L05-S010",
+      "mode": "file",
+      "configHash": "fcd088ddd53d133d603ee84e80cd3f16a7244fd9589927589e2fa71903107b60",
+      "type": 0,
+      "classes": 55,
+      "home": 20,
+      "recent": 20,
+      "category": 20,
+      "search": 0,
+      "searchStatus": "SEARCH_UNSUPPORTED",
+      "detail": 1,
+      "identityMatch": true,
+      "directCandidates": 1,
+      "mediaHash": [
+        "f1ca1af59fb7e08cbb21fe5a154a0812a3722b9a0416b2398e1e72ae7cbb0bf1"
+      ],
+      "matchesEvidence": true,
+      "cacheReads": [
+        {
+          "request": "5ae21dcb4b5630faf8f71ff7aa586a7a0effc8bb7f0f8feff7784512afd150b9",
+          "response": "398fc6c64e8ac7a858e77e10d014a278572ed4941f1cac03cec67178ee8e1593"
+        },
+        {
+          "request": "c82295040a2742f4495c3f294cc96d636051be0f2f7505be88020cb9d5777883",
+          "response": "5a75c29feb3d838c646b9cb2c3e5451993c9107bea52efd41556d9977a5228d0"
+        },
+        {
+          "request": "c843c8c66dc4510b04dad7ec8d465e7990787a3fa51ead99458c7ffbaea6b458",
+          "response": "168b027be8853eafa163f162fb3b74febab24bc9a82a979359aec52d371ebab6"
+        },
+        {
+          "request": "224b2795e63887064599c4e1ac31e76404ca6cd5cc2e2ef4e699e11467d31f47",
+          "response": "a9cfbd9155b5d002ea908aa829b2eefdf722dd55d453be1767ee5652db8513d6"
+        }
+      ]
+    },
+    {
+      "id": "L05-S013",
+      "mode": "file",
+      "configHash": "11746a5075eaeaf847d9447f180232ab2ef40f97db2213bd32db8f2511f6f436",
+      "type": 1,
+      "classes": 55,
+      "home": 20,
+      "recent": 20,
+      "category": 20,
+      "search": 0,
+      "searchStatus": "SEARCH_UNSUPPORTED",
+      "detail": 1,
+      "identityMatch": true,
+      "directCandidates": 1,
+      "mediaHash": [
+        "cf6d5e91b3f208b68d8547f4c7845bf9b397a9afdf46aa25258097e668e24acf"
+      ],
+      "matchesEvidence": true,
+      "cacheReads": [
+        {
+          "request": "662ecff9666ccdd64ba12d3190e8fbf1d99fda095871232f12f02f08e42299a8",
+          "response": "c9d84958dc6e985037630fd3e367332bfa970acde2819f7ca9db39f77375c29c"
+        },
+        {
+          "request": "046314d6afa714a7752a2df76d11cf421abe47d251577a6939e80f6a7d429c0d",
+          "response": "7eb871052ecea7dbba0ce0304f7a3e1fc6f09f3ad5930cce823599ba9829f640"
+        },
+        {
+          "request": "8184dcdc64d2f0e8fd7d330c0091cfcd0ddac6fe807eb753275fc3b4a4e1b661",
+          "response": "168b027be8853eafa163f162fb3b74febab24bc9a82a979359aec52d371ebab6"
+        },
+        {
+          "request": "df08f6fd73ad1b8e71166ccc57b68a660b78cfed86b8332b9628310c806f47fb",
+          "response": "cf65c16452a3519690163acc30c1956b331e50101c2931415858a9324fcc5896"
+        }
+      ]
+    },
+    {
+      "id": "L05-S010",
+      "mode": "mock-http",
+      "configHash": "fcd088ddd53d133d603ee84e80cd3f16a7244fd9589927589e2fa71903107b60",
+      "type": 0,
+      "classes": 55,
+      "home": 20,
+      "recent": 20,
+      "category": 20,
+      "search": 0,
+      "searchStatus": "SEARCH_UNSUPPORTED",
+      "detail": 1,
+      "identityMatch": true,
+      "directCandidates": 1,
+      "mediaHash": [
+        "f1ca1af59fb7e08cbb21fe5a154a0812a3722b9a0416b2398e1e72ae7cbb0bf1"
+      ],
+      "matchesEvidence": true,
+      "cacheReads": [
+        {
+          "request": "5ae21dcb4b5630faf8f71ff7aa586a7a0effc8bb7f0f8feff7784512afd150b9",
+          "response": "398fc6c64e8ac7a858e77e10d014a278572ed4941f1cac03cec67178ee8e1593"
+        },
+        {
+          "request": "c82295040a2742f4495c3f294cc96d636051be0f2f7505be88020cb9d5777883",
+          "response": "5a75c29feb3d838c646b9cb2c3e5451993c9107bea52efd41556d9977a5228d0"
+        },
+        {
+          "request": "c843c8c66dc4510b04dad7ec8d465e7990787a3fa51ead99458c7ffbaea6b458",
+          "response": "168b027be8853eafa163f162fb3b74febab24bc9a82a979359aec52d371ebab6"
+        },
+        {
+          "request": "224b2795e63887064599c4e1ac31e76404ca6cd5cc2e2ef4e699e11467d31f47",
+          "response": "a9cfbd9155b5d002ea908aa829b2eefdf722dd55d453be1767ee5652db8513d6"
+        }
+      ]
+    },
+    {
+      "id": "L05-S013",
+      "mode": "mock-http",
+      "configHash": "11746a5075eaeaf847d9447f180232ab2ef40f97db2213bd32db8f2511f6f436",
+      "type": 1,
+      "classes": 55,
+      "home": 20,
+      "recent": 20,
+      "category": 20,
+      "search": 0,
+      "searchStatus": "SEARCH_UNSUPPORTED",
+      "detail": 1,
+      "identityMatch": true,
+      "directCandidates": 1,
+      "mediaHash": [
+        "cf6d5e91b3f208b68d8547f4c7845bf9b397a9afdf46aa25258097e668e24acf"
+      ],
+      "matchesEvidence": true,
+      "cacheReads": [
+        {
+          "request": "662ecff9666ccdd64ba12d3190e8fbf1d99fda095871232f12f02f08e42299a8",
+          "response": "c9d84958dc6e985037630fd3e367332bfa970acde2819f7ca9db39f77375c29c"
+        },
+        {
+          "request": "046314d6afa714a7752a2df76d11cf421abe47d251577a6939e80f6a7d429c0d",
+          "response": "7eb871052ecea7dbba0ce0304f7a3e1fc6f09f3ad5930cce823599ba9829f640"
+        },
+        {
+          "request": "8184dcdc64d2f0e8fd7d330c0091cfcd0ddac6fe807eb753275fc3b4a4e1b661",
+          "response": "168b027be8853eafa163f162fb3b74febab24bc9a82a979359aec52d371ebab6"
+        },
+        {
+          "request": "df08f6fd73ad1b8e71166ccc57b68a660b78cfed86b8332b9628310c806f47fb",
+          "response": "cf65c16452a3519690163acc30c1956b331e50101c2931415858a9324fcc5896"
+        }
+      ]
+    }
+  ]
+}

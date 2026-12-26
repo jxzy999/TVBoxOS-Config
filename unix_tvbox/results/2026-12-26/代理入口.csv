@@ -1,0 +1,9 @@
+﻿编号,名称,适配,代理判定,依据,Python插件,解析,解码,配置指纹
+L05-L007,肥羊虎牙一起看,直播列表,入口代理,订阅入口经代理，媒体路径未确定,,SKIPPED,,6b10213903a66201d203b6b8c35e311c56d71c3ec12fed9cf5f973525ca8d9a7
+L05-L008,肥羊B站直播,直播列表,入口代理,订阅入口经代理，媒体路径未确定,,SKIPPED,,ae2dc5932368d1457c5664b871c768bd279f180f77b2da2ba06e0c5c5f82e9b5
+L05-L009,肥羊斗鱼一起看,直播列表,入口代理,订阅入口经代理，媒体路径未确定,,SKIPPED,,892d76ac449fdeb526dee82745b213cc53e364eeabc80fdd384871cc3c86721a
+L05-L010,肥羊YY轮播,直播列表,入口代理,订阅入口经代理，媒体路径未确定,,SKIPPED,,e0ac2df1c9a309b8c1d713b6194554f0588fed67de9d3c2d6e172fe0bcb13aa0
+L13-P003,自定：请先设置,解析器,入口代理,解析入口使用代理，未核验媒体,,RESTRICTED_ENDPOINT,,0b498d261ca44676e66454447b773945e2f52fe5cda388cb97366cd3b64f75fb
+L13-P004,布偶,解析器,入口代理,解析入口使用代理，未核验媒体,,RESTRICTED_ENDPOINT,,9bab8daf3f6224d6e7c1ae45a111d3c78d197d2eaa3d92653feb819d7ae27ef1
+L13-P005,虎斑AB,解析器,入口代理,解析入口使用代理，未核验媒体,,RESTRICTED_ENDPOINT,,8c299bea412c5d05aeafcfd67143fcb6048ab254335dcee673306c840eb36b44
+L13-P006,虎斑getSBSjx,解析器,入口代理,解析入口使用代理，未核验媒体,,RESTRICTED_ENDPOINT,,10d764b30218621cc83c2aa0e859c483c18b264227d3ab8c738a3086ca163f9c

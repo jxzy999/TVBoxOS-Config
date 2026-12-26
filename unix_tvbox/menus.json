@@ -1,0 +1,86 @@
+{
+  "L05-S005": {
+    "digest": "6bb23aab5e2542b79a5d7937847c3cbd6a097378610e70ed63bae2eaf00d4ccd",
+    "groups": 4,
+    "id": "L05-S005",
+    "status": "STATIC_HOME"
+  },
+  "L05-S016": {
+    "digest": "3527012aed2f6dcf7edd8a6073a2a5fd19bdf271cd9b177ac828f20dc9d504ba",
+    "groups": 7,
+    "id": "L05-S016",
+    "status": "STATIC_RULE"
+  },
+  "L05-S017": {
+    "digest": "3527012aed2f6dcf7edd8a6073a2a5fd19bdf271cd9b177ac828f20dc9d504ba",
+    "groups": 14,
+    "id": "L05-S017",
+    "status": "STATIC_RULE"
+  },
+  "L05-S018": {
+    "digest": "3527012aed2f6dcf7edd8a6073a2a5fd19bdf271cd9b177ac828f20dc9d504ba",
+    "groups": 7,
+    "id": "L05-S018",
+    "status": "STATIC_RULE"
+  },
+  "L05-S019": {
+    "digest": "3527012aed2f6dcf7edd8a6073a2a5fd19bdf271cd9b177ac828f20dc9d504ba",
+    "groups": 7,
+    "id": "L05-S019",
+    "status": "STATIC_RULE"
+  },
+  "L07-S033": {
+    "digest": "1fd5ecd4077f106dfd3952c208d7d0a25762ca90d1ae416dde996065e1507ab9",
+    "groups": 4,
+    "id": "L07-S033",
+    "status": "STATIC_RULE"
+  },
+  "L07-S034": {
+    "digest": "1fd5ecd4077f106dfd3952c208d7d0a25762ca90d1ae416dde996065e1507ab9",
+    "groups": 9,
+    "id": "L07-S034",
+    "status": "STATIC_RULE"
+  },
+  "L07-S043": {
+    "digest": "1fd5ecd4077f106dfd3952c208d7d0a25762ca90d1ae416dde996065e1507ab9",
+    "groups": 4,
+    "id": "L07-S043",
+    "status": "STATIC_RULE"
+  },
+  "L13-S100": {
+    "digest": "1833904468eacadbd36f7f50e55e79169ec2b8a9f8f2dbf46dd451959996348f",
+    "groups": 7,
+    "id": "L13-S100",
+    "status": "STATIC_RULE"
+  },
+  "L13-S101": {
+    "digest": "1833904468eacadbd36f7f50e55e79169ec2b8a9f8f2dbf46dd451959996348f",
+    "groups": 14,
+    "id": "L13-S101",
+    "status": "STATIC_RULE"
+  },
+  "L13-S102": {
+    "digest": "1833904468eacadbd36f7f50e55e79169ec2b8a9f8f2dbf46dd451959996348f",
+    "groups": 7,
+    "id": "L13-S102",
+    "status": "STATIC_RULE"
+  },
+  "L13-S103": {
+    "digest": "1833904468eacadbd36f7f50e55e79169ec2b8a9f8f2dbf46dd451959996348f",
+    "groups": 7,
+    "id": "L13-S103",
+    "status": "STATIC_RULE"
+  },
+  "L13-S108": {
+    "digest": "1833904468eacadbd36f7f50e55e79169ec2b8a9f8f2dbf46dd451959996348f",
+    "groups": 12,
+    "id": "L13-S108",
+    "status": "STATIC_RULE_ZLIB"
+  },
+  "L14-S092": {
+    "digest": "67f4f6b460db1ec7ef50585953ce826c5263ca91d72958490ef4702b4e154fe1",
+    "groups": 0,
+    "id": "L14-S092",
+    "status": "RULE_AST_ERROR"
+  }
+}

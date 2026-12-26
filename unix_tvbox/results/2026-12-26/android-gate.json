@@ -1,0 +1,134 @@
+[
+  {
+    "api": 23,
+    "app": "1.1.5",
+    "at": "2026-12-26T06:38:41.059+00:00",
+    "decoder": "OMX.google.h264.decoder",
+    "dropped": 0,
+    "errors": [],
+    "events": [
+      {
+        "at": "2026-12-26T06:37:32+00:00",
+        "bytes": 282,
+        "sha256": "b27c2aea0666696978ba1a4761bdf30b3a8ba4054cf73143796c92cc755b285d",
+        "stage": "config"
+      },
+      {
+        "at": "2026-12-26T06:37:34+00:00",
+        "bytes": 6675,
+        "sha256": "c9d84958dc6e985037630fd3e367332bfa970acde2819f7ca9db39f77375c29c",
+        "stage": "home"
+      },
+      {
+        "at": "2026-12-26T06:37:35+00:00",
+        "bytes": 210897,
+        "sha256": "aca08402cb9cab12102847f80590241f97587e867e773f9687f999725a495c9e",
+        "stage": "batch"
+      },
+      {
+        "at": "2026-12-26T06:38:01+00:00",
+        "bytes": 3141,
+        "sha256": "3078b6cbeefefe86730cefab465adf550820515836970552260949da73c594ef",
+        "stage": "detail"
+      },
+      {
+        "at": "2026-12-26T06:38:22+00:00",
+        "bytes": 109,
+        "sha256": "9d56f8734b374198e27b8ac9f94e7706d58949863ddee3ebba7a40f7ad93577b",
+        "stage": "playlist"
+      },
+      {
+        "at": "2026-12-26T06:38:23+00:00",
+        "bytes": 362464,
+        "sha256": "4164323a762345a2ff3f75f1e217cbe1e86ef25f47d4d55d4c9645a7498a9037",
+        "stage": "segment"
+      }
+    ],
+    "firstFrameMs": 5295,
+    "hash": "11746a5075eaeaf847d9447f180232ab2ef40f97db2213bd32db8f2511f6f436",
+    "id": "L05-S013",
+    "mediaHash": "cf6d5e91b3f208b68d8547f4c7845bf9b397a9afdf46aa25258097e668e24acf",
+    "positionMs": 9931,
+    "renderFps": 1.99,
+    "rendered": 19,
+    "ruleHash": "736506477a6a117bce5e95241841307b70306cce5982780036ac2c1b4197f2d2",
+    "scenario": "native-json-browse-hls-v1",
+    "siteHash": "c3bf1f3cec63256ae4d0e2893d8002cbcb0b63479de1dd4b2afb868a3751731c",
+    "stages": [
+      "config",
+      "home",
+      "batch",
+      "detail",
+      "playlist",
+      "segment"
+    ],
+    "startedAt": "2026-12-26T06:37:27.922+00:00",
+    "status": "PASS"
+  },
+  {
+    "api": 23,
+    "app": "1.1.5",
+    "at": "2026-12-26T06:40:01.742+00:00",
+    "decoder": "OMX.google.h264.decoder",
+    "dropped": 0,
+    "errors": [],
+    "events": [
+      {
+        "at": "2026-12-26T06:39:08+00:00",
+        "bytes": 268,
+        "sha256": "6db6aee8d04ecea29ab9929abb83fd1ddef281fb9372db846d5dc89c45f64b39",
+        "stage": "config"
+      },
+      {
+        "at": "2026-12-26T06:39:09+00:00",
+        "bytes": 7047,
+        "sha256": "efd2ce2a554dfc43280e32e059f4c738dcc0b4da97bebfca119a165ea598ae1d",
+        "stage": "home"
+      },
+      {
+        "at": "2026-12-26T06:39:09+00:00",
+        "bytes": 34123,
+        "sha256": "daff74494c6368d4d4156bf3ee27e7996442362e2de17d6a7536f6fbf7f3c91f",
+        "stage": "batch"
+      },
+      {
+        "at": "2026-12-26T06:39:26+00:00",
+        "bytes": 2444,
+        "sha256": "d67d831bb5e634c7bdc3e408cc5d6fae1c64c9416bd7e99fec14f286a95ee3fd",
+        "stage": "detail"
+      },
+      {
+        "at": "2026-12-26T06:39:46+00:00",
+        "bytes": 109,
+        "sha256": "9d56f8734b374198e27b8ac9f94e7706d58949863ddee3ebba7a40f7ad93577b",
+        "stage": "playlist"
+      },
+      {
+        "at": "2026-12-26T06:39:46+00:00",
+        "bytes": 400816,
+        "sha256": "fc0ea40fce8afe9d1751137599fe83cec248e6a6f92fdb6b724ef322321b0ad1",
+        "stage": "segment"
+      }
+    ],
+    "firstFrameMs": 8105,
+    "hash": "39e3b3e0526a5870c62da89daa2659f004c8a3262f9489fd7ae297fc8ed39490",
+    "id": "L05-S051",
+    "mediaHash": "d506412673c7b356f7e6c1294bc06f5413e0b9224b4f918e50b20cd7e2bf5588",
+    "positionMs": 7116,
+    "renderFps": 1.79,
+    "rendered": 11,
+    "ruleHash": "2051c4682bfe955677c67880ca19b29c894393d10bf85a54e53739763251c397",
+    "scenario": "native-json-browse-hls-v1",
+    "siteHash": "6e5932c47939c00bbdee40f0e2e09ffadfcfc7c22a897770d1908074328495f1",
+    "stages": [
+      "config",
+      "home",
+      "batch",
+      "detail",
+      "playlist",
+      "segment"
+    ],
+    "startedAt": "2026-12-26T06:39:00.765+00:00",
+    "status": "PASS"
+  }
+]

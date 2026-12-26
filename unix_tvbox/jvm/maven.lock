@@ -1,0 +1,15 @@
+fd2d5d9db4550e50ba3eb8904e3999277728ad257a60c781d2bccc1995e22bf6 translator de/femtopedia/dex2jar/dex-reader-api/2.4.39/dex-reader-api-2.4.39.jar
+57800591bc1a6ecd3276ddedc82ef87bac1c34b91df1cb39dba14a6cd4d1f482 translator de/femtopedia/dex2jar/dex-reader/2.4.39/dex-reader-2.4.39.jar
+0e325fcf65b576869db506d1b488d173b0ab7eb518db557e9d7eac4f7aa6cfc8 translator de/femtopedia/dex2jar/dex-ir/2.4.39/dex-ir-2.4.39.jar
+24e78646983b79e4f73ffda4379197d434cdf6047b71567dbcc503e41ab74166 translator de/femtopedia/dex2jar/d2j-base-cmd/2.4.39/d2j-base-cmd-2.4.39.jar
+56d60ce3202119c1929ccc4d884234669a227b9856088463d4379c1c525e3b25 translator de/femtopedia/dex2jar/d2j-external/2.4.39/d2j-external-2.4.39.jar
+f5a09e3aae94747d11175c07bed3d499ea1c3e23646c753e67ce29f6842679b6 translator de/femtopedia/dex2jar/dex-translator/2.4.39/dex-translator-2.4.39.jar
+2b15c3c1b288a9fad3bb2cd6d988ba9521554914ed1f2a2029141fa3f483154a translator org/ow2/asm/asm-tree/9.11.1/asm-tree-9.11.1.jar
+23fdffacdfc38f447cbd8b80e058f462451fa5d4709e437067d530fa6513579d translator org/ow2/asm/asm-util/9.11.1/asm-util-9.11.1.jar
+6a5095ec53726156a78b2cd2efd45bc4e877754eca7c234f61224a53d6bfa661 translator org/ow2/asm/asm-commons/9.11.1/asm-commons-9.11.1.jar
+3a91769287d0a186333d6e384e5d4eec37e4b8f705dcf920ff4aea4cc452fac2 translator org/ow2/asm/asm-analysis/9.11.1/asm-analysis-9.11.1.jar
+3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed libs org/json/json/20240303/json-20240303.jar
+4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593 libs com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+f54b33c552fa40ef1630686a1f6aa04f766bf85c9ffa0bd89d147b0b4e2caa38 libs org/jsoup/jsoup/1.14.1/jsoup-1.14.1.jar
+508234e024ef7e270ab1a6d5b356f5b98e786511239ca986d684fd1e2cf7bc82 libs com/squareup/okhttp3/okhttp/3.12.13/okhttp-3.12.13.jar
+19a7ff48d86d3cf4497f7f250fbf295f430c13a528dd5b7b203f821802b886ad libs com/squareup/okio/okio/1.17.5/okio-1.17.5.jar

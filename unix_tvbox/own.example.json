@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "name": "自采示例",
+      "endpoint": "https://demo.tvbox.invalid/api.php/provide/vod/",
+      "family": "cms.json",
+      "search": true
+    }
+  ]
+}

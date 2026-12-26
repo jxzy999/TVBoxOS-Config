@@ -1,0 +1,299 @@
+{
+  "scope": "云端 Android 6.0 模拟器，原生 CMS 入口和本地代理缓存回放。播放测试仅提供一个媒体分片，未在 Android 上运行 Python 插件，未直连原站或测试 X3 真机。",
+  "timeZone": "UTC+08:00",
+  "measurement": "每份日志只取最后一条 session 到文件结束。服务端事件按同一时间窗匹配。渲染和掉帧采用末次累计值，帧率取末个有效采样窗口。播放位置为播放器时钟值，不能当作实播片长。null 表示未观测或指标不可用。",
+  "sessions": [
+    {
+      "source": "L05-S013",
+      "input": "JSON 单条目录与单分片回放",
+      "sessionStart": "2026-12-26T14:22:50.832+08:00",
+      "lastObservation": "2026-12-26T14:24:15.707+08:00",
+      "appVersion": "1.1.5",
+      "apiLevel": 23,
+      "serviceResponses": [
+        {
+          "time": "2026-12-26T14:22:53+08:00",
+          "stage": "config",
+          "bytes": 189
+        },
+        {
+          "time": "2026-12-26T14:22:55+08:00",
+          "stage": "home",
+          "bytes": 2221
+        },
+        {
+          "time": "2026-12-26T14:22:55+08:00",
+          "stage": "detail",
+          "bytes": 2171
+        },
+        {
+          "time": "2026-12-26T14:23:25+08:00",
+          "stage": "detail",
+          "bytes": 2171
+        },
+        {
+          "time": "2026-12-26T14:24:03+08:00",
+          "stage": "playlist",
+          "bytes": 109
+        },
+        {
+          "time": "2026-12-26T14:24:03+08:00",
+          "stage": "segment",
+          "bytes": 362464
+        }
+      ],
+      "status": "FIRST_FRAME_AND_PROGRESS",
+      "note": "出现首帧且播放位置推进。仅观察短片段，未验证原站播放、长时流畅度或硬件解码。",
+      "playbackStart": "2026-12-26T14:24:02.806+08:00",
+      "firstFrameAt": "2026-12-26T14:24:08.951+08:00",
+      "firstFrameMs": 6140,
+      "bufferingMs": 7682,
+      "videoSampleCount": 5,
+      "decoderKind": "software",
+      "decoder": "OMX.google.h264.decoder",
+      "decoderInitMs": 243,
+      "mime": "video/avc",
+      "width": 1920,
+      "height": 800,
+      "sourceFps": null,
+      "lastPositionMs": 3974,
+      "rendered": 7,
+      "dropped": 0,
+      "skipped": 0,
+      "lastWindowRenderFps": 2.21,
+      "readySamples": [
+        {
+          "time": "2026-12-26T14:24:10.624+08:00",
+          "positionMs": 1706,
+          "rendered": 2,
+          "dropped": 0,
+          "sampleMs": 0,
+          "renderFps": null
+        },
+        {
+          "time": "2026-12-26T14:24:12.888+08:00",
+          "positionMs": 3974,
+          "rendered": 7,
+          "dropped": 0,
+          "sampleMs": 2263,
+          "renderFps": 2.21
+        }
+      ]
+    },
+    {
+      "source": "L05-S010",
+      "input": "XML 单条目录与单分片回放",
+      "sessionStart": "2026-12-26T14:24:37.624+08:00",
+      "lastObservation": "2026-12-26T14:25:53.001+08:00",
+      "appVersion": "1.1.5",
+      "apiLevel": 23,
+      "serviceResponses": [
+        {
+          "time": "2026-12-26T14:24:44+08:00",
+          "stage": "config",
+          "bytes": 189
+        },
+        {
+          "time": "2026-12-26T14:24:45+08:00",
+          "stage": "home",
+          "bytes": 541
+        },
+        {
+          "time": "2026-12-26T14:25:05+08:00",
+          "stage": "home",
+          "bytes": 541
+        },
+        {
+          "time": "2026-12-26T14:25:35+08:00",
+          "stage": "home",
+          "bytes": 541
+        }
+      ],
+      "status": "NO_DETAIL_OBSERVED",
+      "note": "未观察到详情请求。",
+      "playbackStart": null,
+      "firstFrameAt": null,
+      "firstFrameMs": null,
+      "bufferingMs": null,
+      "videoSampleCount": 0,
+      "decoderKind": null,
+      "decoder": null,
+      "decoderInitMs": null,
+      "mime": null,
+      "width": null,
+      "height": null,
+      "sourceFps": null,
+      "lastPositionMs": null,
+      "rendered": null,
+      "dropped": null,
+      "skipped": null,
+      "lastWindowRenderFps": null,
+      "readySamples": []
+    },
+    {
+      "source": "L05-S051",
+      "input": "JSON 单条目录与单分片回放",
+      "sessionStart": "2026-12-26T14:26:04.519+08:00",
+      "lastObservation": "2026-12-26T14:27:01.429+08:00",
+      "appVersion": "1.1.5",
+      "apiLevel": 23,
+      "serviceResponses": [
+        {
+          "time": "2026-12-26T14:26:07+08:00",
+          "stage": "config",
+          "bytes": 189
+        },
+        {
+          "time": "2026-12-26T14:26:08+08:00",
+          "stage": "home",
+          "bytes": 1856
+        },
+        {
+          "time": "2026-12-26T14:26:08+08:00",
+          "stage": "detail",
+          "bytes": 1806
+        },
+        {
+          "time": "2026-12-26T14:26:26+08:00",
+          "stage": "detail",
+          "bytes": 1806
+        },
+        {
+          "time": "2026-12-26T14:26:42+08:00",
+          "stage": "playlist",
+          "bytes": 109
+        },
+        {
+          "time": "2026-12-26T14:26:43+08:00",
+          "stage": "segment",
+          "bytes": 400816
+        }
+      ],
+      "status": "FIRST_FRAME_AND_PROGRESS",
+      "note": "出现首帧且播放位置推进。仅观察短片段，未验证原站播放、长时流畅度或硬件解码。",
+      "playbackStart": "2026-12-26T14:26:42.023+08:00",
+      "firstFrameAt": "2026-12-26T14:26:48.183+08:00",
+      "firstFrameMs": 6153,
+      "bufferingMs": 7081,
+      "videoSampleCount": 6,
+      "decoderKind": "software",
+      "decoder": "OMX.google.h264.decoder",
+      "decoderInitMs": 208,
+      "mime": "video/avc",
+      "width": 1080,
+      "height": 1920,
+      "sourceFps": null,
+      "lastPositionMs": 9085,
+      "rendered": 19,
+      "dropped": 0,
+      "skipped": 0,
+      "lastWindowRenderFps": 2.39,
+      "readySamples": [
+        {
+          "time": "2026-12-26T14:26:49.226+08:00",
+          "positionMs": 1052,
+          "rendered": 1,
+          "dropped": 0,
+          "sampleMs": 0,
+          "renderFps": null
+        },
+        {
+          "time": "2026-12-26T14:26:52.060+08:00",
+          "positionMs": 4066,
+          "rendered": 7,
+          "dropped": 0,
+          "sampleMs": 2834,
+          "renderFps": 2.12
+        },
+        {
+          "time": "2026-12-26T14:26:57.078+08:00",
+          "positionMs": 9085,
+          "rendered": 19,
+          "dropped": 0,
+          "sampleMs": 5018,
+          "renderFps": 2.39
+        }
+      ]
+    },
+    {
+      "source": "L05-S010",
+      "input": "XML 原始响应回放，测试夹具异常",
+      "sessionStart": "2026-12-26T14:27:15.983+08:00",
+      "lastObservation": "2026-12-26T14:27:32.157+08:00",
+      "appVersion": "1.1.5",
+      "apiLevel": 23,
+      "serviceResponses": [
+        {
+          "time": "2026-12-26T14:27:22+08:00",
+          "stage": "config",
+          "bytes": 177
+        },
+        {
+          "time": "2026-12-26T14:27:23+08:00",
+          "stage": "home",
+          "bytes": 18
+        }
+      ],
+      "status": "NO_DETAIL_OBSERVED",
+      "note": "回放程序误将 18 字节搜索响应送到首页，此轮不能用于判断 XML 兼容性。",
+      "playbackStart": null,
+      "firstFrameAt": null,
+      "firstFrameMs": null,
+      "bufferingMs": null,
+      "videoSampleCount": 0,
+      "decoderKind": null,
+      "decoder": null,
+      "decoderInitMs": null,
+      "mime": null,
+      "width": null,
+      "height": null,
+      "sourceFps": null,
+      "lastPositionMs": null,
+      "rendered": null,
+      "dropped": null,
+      "skipped": null,
+      "lastWindowRenderFps": null,
+      "readySamples": []
+    },
+    {
+      "source": "L05-S010",
+      "input": "分开首页和搜索后的 XML 原始响应回放",
+      "sessionStart": "2026-12-26T14:30:47.363+08:00",
+      "lastObservation": "2026-12-26T14:31:02.500+08:00",
+      "appVersion": "1.1.5",
+      "apiLevel": 23,
+      "serviceResponses": [
+        {
+          "time": "2026-12-26T14:30:50+08:00",
+          "stage": "config",
+          "bytes": 177
+        },
+        {
+          "time": "2026-12-26T14:30:51+08:00",
+          "stage": "home",
+          "bytes": 5799
+        }
+      ],
+      "status": "NO_DETAIL_OBSERVED",
+      "note": "首页已返回 5799 字节。观察窗口内未到详情，原因未确定。",
+      "playbackStart": null,
+      "firstFrameAt": null,
+      "firstFrameMs": null,
+      "bufferingMs": null,
+      "videoSampleCount": 0,
+      "decoderKind": null,
+      "decoder": null,
+      "decoderInitMs": null,
+      "mime": null,
+      "width": null,
+      "height": null,
+      "sourceFps": null,
+      "lastPositionMs": null,
+      "rendered": null,
+      "dropped": null,
+      "skipped": null,
+      "lastWindowRenderFps": null,
+      "readySamples": []
+    }
+  ]
+}

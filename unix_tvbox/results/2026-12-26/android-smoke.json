@@ -1,0 +1,67 @@
+{
+  "id": "TEST",
+  "hash": "4cd9c6a2f451ff00d59d8aed77dabdb4ce453b8d7657822971b236b5e02b266c",
+  "at": "2026-12-26T06:49:08.214+00:00",
+  "startedAt": "2026-12-26T06:48:16.899+00:00",
+  "app": "1.1.5",
+  "api": 23,
+  "scenario": "native-json-browse-hls-v1",
+  "ruleHash": "4cd9c6a2f451ff00d59d8aed77dabdb4ce453b8d7657822971b236b5e02b266c",
+  "siteHash": "ca040a2979a35f55ba7fd5edc1395ed27c8352f74c2b12853eb63fb227c1b7af",
+  "mediaHash": "99fcae3d9f24d0ce609f07bfd8288276470d3b905d17c6f764416246ce1b713d",
+  "status": "PASS",
+  "stages": [
+    "config",
+    "home",
+    "batch",
+    "detail",
+    "playlist",
+    "segment"
+  ],
+  "firstFrameMs": 2039,
+  "decoder": "OMX.google.h264.decoder",
+  "positionMs": 480,
+  "rendered": 12,
+  "dropped": 2,
+  "renderFps": -1.0,
+  "errors": [],
+  "events": [
+    {
+      "stage": "config",
+      "at": "2026-12-26T06:48:23+00:00",
+      "bytes": 272,
+      "sha256": "3c0ed40c4887a263ab8cc8f9f8194a88de62f435e69bcef2fb8939cd6de99b6c"
+    },
+    {
+      "stage": "home",
+      "at": "2026-12-26T06:48:24+00:00",
+      "bytes": 598,
+      "sha256": "7b4e4cef6068f572a45043beaff28cb24f9d5ff8563a16a3f30d955148ca1174"
+    },
+    {
+      "stage": "batch",
+      "at": "2026-12-26T06:48:25+00:00",
+      "bytes": 818,
+      "sha256": "b0c2d1ad36643a1d7d2e538659d81b5a82517fcae2f6d893a23bbac21c694e36"
+    },
+    {
+      "stage": "detail",
+      "at": "2026-12-26T06:48:42+00:00",
+      "bytes": 485,
+      "sha256": "5e5a57997e68d7f5e57e67feefb28aa1a5201fe14388f71d79a850e86f6cd8a1"
+    },
+    {
+      "stage": "playlist",
+      "at": "2026-12-26T06:48:54+00:00",
+      "bytes": 109,
+      "sha256": "9d56f8734b374198e27b8ac9f94e7706d58949863ddee3ebba7a40f7ad93577b"
+    },
+    {
+      "stage": "segment",
+      "at": "2026-12-26T06:48:54+00:00",
+      "bytes": 155852,
+      "sha256": "b60549387502144021a4b16cb6e6babf4fe063ef1b83c550bb9f066b0c1fccb1"
+    }
+  ],
+  "synthetic": true
+}

@@ -1,6 +1,13 @@
 # 坚果 X3 多仓核验与单线路发布
 
-[Unix 插件复核流程](Unix精选.md)使用 Python 3.11+ 和 lxml。运行 `PLUGINS=1 LIMIT=100 sh audit_tools/unix_run.sh --online "$HOME/x3-runs/$(date +%Y%m%d-%H%M%S)"` 生成逐站表和两档本地试用配置。检查 `plugins.tsv` 了解缺失阶段。网盘和疑似授权类单列，跳过调用和合并。 [最新逐站复核](recheck/README.md)保留 957 个条目，8 站通过清单双测，另 10 站可供试查目录。以下旧版预览与早期数据留作对照。
+**当前 X3 订阅** 已在 [publish 分支](https://github.com/jxzy999/TVBoxOS-Config/commit/d40f4ee13c7e623fbc9c19e02461c80e98ae3c05) 加入两条经 Android 6 模拟器缓存回放验证的原生 JSON 点播，保留 18 个直播列表。两条都不支持搜索。旧预览和旧计数见下文。
+
+[通用规则与日常运行](../unix_tvbox/自动化.md) · [逐站结果](../unix_tvbox/results/2026-12-26/README.md) · [资源总表](../audit/resources.csv) · [复验历史](../audit/复验历史.csv)
+
+## 历史流程与预览
+
+
+[Unix 插件复核流程](Unix精选.md)使用 Python 3.11+ 和 lxml。运行 `PLUGINS=1 LIMIT=100 sh audit_tools/unix_run.sh --online "$HOME/x3-runs/$(date +%Y%m%d-%H%M%S)"` 生成逐站表和两档本地试用配置。检查 `plugins.tsv` 了解缺失阶段。网盘和疑似授权类单列，跳过调用和合并。 [上轮逐站复核](recheck/README.md)保留 957 个条目，8 站通过清单双测，另 10 站可供试查目录。以下旧版预览与早期数据留作对照。
 
 **2026-12-26 快照**　联合预览含 16 个点播目录、11 份上游直播清单和 1 个自采「发现片库」。原版 X3 1.1.3 在 Android 6 云模拟器中成功导入。**本轮没有上游条目通过在线实播验收，未更新公开订阅。**
 
