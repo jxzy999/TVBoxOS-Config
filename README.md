@@ -24,5 +24,6 @@
 - [首发后登记的入口](multi/additions.csv)列出新增的上游文件和各自的获取时间。首发使用 [6,190 个起点](https://github.com/jxzy999/TVBoxOS-Config/blob/81e6ec4b970d677c6c7a1c0725adf6d9239ffad1/multi/seeds.txt)。登记只更新采集范围，下次成功刷新才会改变用户看到的线路。
 - [多仓贡献](feed/ledger/indexes.csv)、[来源明细](feed/ledger/sources.csv)、[父子引用](feed/ledger/links.csv)保留来路。[拉取结果](feed/ledger/attempts.csv)、[目录与搜索](feed/ledger/native.csv)、[直播抽样](feed/ledger/live.csv)保留本轮证据。各次变更可通过[历史](feed/ledger/history.jsonl)和 Git 追溯。
 - [首轮清单对照](multi/initial-live.csv)将公开仓库文件和订阅地址的检查分开记录。仓库文件有内容、订阅地址可达和频道可播是三个不同的判断。
+- [首发核对](multi/acceptance/README.md)记录了 GitHub 下载、离线重建、X3 读取和三天间隔的测试结果。
 - 采集器在 Linux 临时目录读取[上游起点](multi/seeds.txt)及其新增子线路，生成静态文件。相同文档一轮只取一次，异常降幅会阻止覆盖。无需常驻服务器。
 - 三天一次的刷新逻辑见[运行与交接说明](multi/README.md)。[GitHub Actions 样例](multi/examples/refresh.yml.example)在当前路径不会运行。启用时需要默认分支上的工作流，输出只写回 `tvbox-multi` 的 `feed/`。

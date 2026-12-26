@@ -13,7 +13,7 @@ from unittest import TestCase, mock
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
-from multi import bootstrap, catalog, discover, documents
+from multi import bootstrap, catalog, delivery, discover, documents
 from multi.assemble import ROOT, order
 from multi.crawl import collect, read_seeds
 from multi.fetch import Archive, CyclePauses, GatewayOutage, Pull, digest
@@ -749,6 +749,55 @@ class MultiFiles(TestCase):
         live.write_bytes(b(dict(content, prior=[dict(at=stamp + 1, status="GATEWAY_ERROR")])))
         with self.assertRaisesRegex(ValueError, "inconsistent probe times"):
             check(self.out)
+
+    def test_publication_receipt_only_checks_our_own_files(self):
+        self.build()
+        receipt = self.dir / "delivery.json"
+        count = len([p for p in self.out.rglob("*") if p.is_file()])
+        with (
+            mock.patch("multi.delivery.urllib.request.build_opener") as factory,
+            mock.patch("multi.delivery.time.sleep"),
+        ):
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                delivery.inspect(self.out, receipt)
+            factory.assert_not_called()
+
+            def download(req, timeout):
+                self.assertTrue(req.full_url.startswith(ROOT))
+                body = (self.out / req.full_url[len(ROOT) :]).read_bytes()
+                response = mock.MagicMock()
+                response.__enter__.return_value = response
+                response.status = 200
+                response.read.return_value = body
+                return response
+
+            send = factory.return_value.open
+            send.side_effect = download
+            self.assertEqual(delivery.inspect(self.out, receipt, download=True), count)
+            self.assertEqual(delivery.inspect(self.out, receipt), count)
+            self.assertEqual(delivery.inspect(self.out, receipt, download=True), count)
+            self.assertEqual(send.call_count, count)
+            proof = json.loads(receipt.read_bytes())
+            del proof["duo.json"]
+            receipt.write_bytes(b(proof))
+
+            def stale(req, timeout):
+                response = download(req, timeout)
+                response.read.return_value = b"stale"
+                return response
+
+            send.side_effect = stale
+            with self.assertRaisesRegex(ValueError, "mismatch"):
+                delivery.inspect(self.out, receipt, download=True)
+            self.assertEqual(json.loads(receipt.read_bytes()), proof)
+            send.side_effect = download
+            self.assertEqual(delivery.inspect(self.out, receipt, download=True), count)
+            self.assertEqual(send.call_count, count + 2)
+            proof["all.json"]["url"] = "https://example.org/wrong"
+            receipt.write_bytes(b(proof))
+            with self.assertRaisesRegex(ValueError, "receipt does not match"):
+                delivery.inspect(self.out, receipt, download=True)
+            self.assertEqual(send.call_count, count + 2)
 
     def test_streams_are_never_fetched(self):
         url = BASE + "public.m3u"
