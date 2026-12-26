@@ -1,0 +1,101 @@
+{
+  "batch": "167-mp4-prefix",
+  "entries": [
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T14:55:35Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T14:52:30Z",
+          "status": "RANGE_HTTP_206",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:52:38Z",
+          "status": "RANGE_HTTP_206",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:52:46Z",
+          "status": "RANGE_HTTP_206",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:52:54Z",
+          "status": "RANGE_HTTP_206",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:53:02Z",
+          "status": "RANGE_HTTP_503",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:53:22Z",
+          "status": "RANGE_HTTP_206",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:53:26Z",
+          "status": "RANGE_HTTP_206",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T14:55:16Z",
+          "status": "RANGE_HTTP_206",
+          "target": "b0e77d39ae770ff069d047331ee763be9adcdcb4ec0992999bf597f4855ce026"
+        },
+        {
+          "at": "2026-12-26T14:55:35Z",
+          "status": "RANGE_HTTP_503",
+          "target": "a6787783efd9c321b85cd2cb0dbe4ab620238e52638765624ce6c061aa3789f0"
+        }
+      ],
+      "hash": "d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b",
+      "id": "L12-S097",
+      "mode": "Linux 联网",
+      "planHash": "cbf603051cd1b365c643aeae8cfec6b18bbdb29ddafff9a426e0112efb20df90",
+      "reason": "首条按分段续取完成，第二条独立解析并渲染五秒，第三条503，未认定稳定播放",
+      "route": "样本直连出帧",
+      "stages": {
+        "detail": {
+          "groups": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 54,
+          "status": "OK"
+        },
+        "manifest": {
+          "bytes": 2097152,
+          "status": "DIRECT"
+        },
+        "play": {
+          "dropped": 1,
+          "firstFrameMs": 42,
+          "frames": 112,
+          "height": 720,
+          "light": 112,
+          "movement": 54,
+          "positionMs": 4958,
+          "rendered": 119,
+          "status": "RENDERED",
+          "width": 1280
+        },
+        "resolve": {
+          "status": "DIRECT_CANDIDATE"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      },
+      "supplement": true
+    }
+  ],
+  "version": 1
+}

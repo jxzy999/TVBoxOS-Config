@@ -132,14 +132,27 @@ def _resolve(
         s.destroy()
 
 
-def display(link, client, *, seconds, approved=(), show=False):
+def display(link, client, *, seconds, approved=(), show=False, mp4_range=False):
     if not allowed(link) or urlsplit(link).scheme != "https" or channels.AUDIO.search(link):
         raise Failure("RESTRICTED")
     host = urlsplit(link).hostname
     if getattr(client, "online", False) and host not in player.VIDEO_HOSTS and origin(link) not in approved:
         raise Failure("MEDIA_ORIGIN_REQUIRED")
     cdn = player.CDN.get(host, set())
-    info, video = media.preview(link, client.scoped({origin(link), *cdn}), seconds, cdn=cdn)
+    scope = {origin(link), *cdn}
+    fetch = client.scoped(scope)
+    prefix = mp4_range and link.lower().endswith(".mp4")
+    if prefix:
+
+        def read_part(url, limit):
+            if url != link:
+                raise Failure("RESTRICTED")
+            return client.mp4_prefix(url, scope, min(limit, 2 * 1024 * 1024))
+
+        fetch = read_part
+    info, video = media.preview(link, fetch, seconds, cdn=cdn)
+    if prefix:
+        info["sample"] = "MP4_PREFIX"
     result = browser_video.render(video, seconds)
     if show:
         if not shutil.which("ffplay"):
@@ -165,7 +178,7 @@ def display(link, client, *, seconds, approved=(), show=False):
     return dict(manifest=info, play=result, mediaHash=sha(link.encode()))
 
 
-def play(source, client, *, seconds=3, approved=(), show=False, **choice):
+def play(source, client, *, seconds=3, approved=(), show=False, mp4_range=False, **choice):
     stages = {}
     result = dict(
         id=source.id,
@@ -192,7 +205,9 @@ def play(source, client, *, seconds=3, approved=(), show=False, **choice):
             link = pick(links, 1, "DOM_MEDIA")
         else:
             stages["resolve"] = dict(status="DIRECT_CANDIDATE")
-        obs = display(link, client, seconds=seconds, approved=declared | set(approved), show=show)
+        obs = display(
+            link, client, seconds=seconds, approved=declared | set(approved), show=show, mp4_range=mp4_range
+        )
         result["mediaHash"] = obs.pop("mediaHash")
         stages.update(obs)
         status = stages["play"]["status"]
@@ -226,6 +241,11 @@ def main(argv=None):
     p.add_argument("--online", action="store_true")
     p.add_argument("--allow-origin", action="append", default=[])
     p.add_argument("--show", action="store_true")
+    p.add_argument(
+        "--mp4-range",
+        action="store_true",
+        help="Use a separately cached first 2 MiB for a direct MP4 preview only",
+    )
     p.add_argument("--seconds", type=int, choices=range(1, media.MAX_SECONDS + 1), default=3)
     p.add_argument("--channel")
     sel = p.add_mutually_exclusive_group()
@@ -269,6 +289,7 @@ def main(argv=None):
                 seconds=args.seconds,
                 approved=args.allow_origin,
                 show=args.show,
+                mp4_range=args.mp4_range,
                 channel=args.channel,
                 keyword=args.search,
                 category=args.category,

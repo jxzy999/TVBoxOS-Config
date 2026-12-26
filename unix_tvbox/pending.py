@@ -41,10 +41,10 @@ class Offline(Client):
         super().__init__(folders[0])
         self.extra = [Client(p) for p in folders[1:]]
 
-    def _get(self, url, limit, delay):
+    def _get(self, url, limit, delay, *, prefix=False):
         for read in [super()._get, *(cache._get for cache in self.extra)]:
             try:
-                return read(url, limit, delay)
+                return read(url, limit, delay, prefix=prefix)
             except Failure as exc:
                 if exc.status != "OFFLINE_MISS":
                     raise

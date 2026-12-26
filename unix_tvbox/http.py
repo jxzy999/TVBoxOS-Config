@@ -72,9 +72,10 @@ class Client:
         with self.mutex:
             self.stats[key] += 1
 
-    def _get(self, url, limit, delay):
+    def _get(self, url, limit, delay, *, prefix=False):
         host = urlsplit(url).hostname
-        key = sha(url.encode())
+        # A preview is never a complete response, even if it happened to fit.
+        key = sha((f"mp4-prefix-v1/{limit}/" + url if prefix else url).encode())
         meta = self.cache / (key + ".json")
         body = self.cache / (key + ".bin")
         if meta.exists():
@@ -119,16 +120,22 @@ class Client:
         self.last[host] = time.monotonic()
         status = "OK"
         data = b""
+        code = None
         try:
             self.add("requests")
             if self.dns is public_dns and self.transport is _request:
                 from .request import bounded
 
-                code, _, data = bounded(url, self.timeout, limit)
+                code, _, data = bounded(url, self.timeout, limit, prefix=prefix)
             else:
                 self.dns(host)
-                code, _, data = self.transport(url, self.timeout, limit)
-            if code != 200:
+                if prefix:
+                    from .request import read_prefix
+
+                    code, _, data = read_prefix(self.transport, url, self.timeout, limit)
+                else:
+                    code, _, data = self.transport(url, self.timeout, limit)
+            if code != 200 and not (prefix and code == 206):
                 status = "HTTP_" + str(code)
             if code in (401, 429, 451):
                 self.limited.add(host)
@@ -151,6 +158,8 @@ class Client:
             with self.mutex:
                 self.stats["bytes"] += len(data)
         info = dict(at=timestamp(), limit=limit, status=status, size=len(data), sha256=sha(data))
+        if prefix:
+            info.update(requestedPrefix=limit, httpStatus=code, mediaHash=sha(url.encode()))
         tmp = meta.with_suffix(".tmp")
         tmp.write_text(json.dumps(info))
         tmp.replace(meta)
@@ -202,6 +211,23 @@ class Client:
             return self.get(url, limit=limit, web=web)
 
         return fetch
+
+    def mp4_prefix(self, url, origins, limit):
+        """Read a private, independently cached preview for an approved clear MP4."""
+        from . import media
+
+        if not allowed(url) or not url.startswith("https://") or not url.lower().endswith(".mp4"):
+            raise Failure("RESTRICTED")
+        if type(limit) is not int or not 1 <= limit <= media.MEDIA:
+            raise Failure("SIZE_LIMIT")
+        origin, url = _address(media._safe(url))
+        if origin not in origins:
+            raise Failure("RESTRICTED")
+        with self.locks[urlsplit(url).hostname]:
+            data = self._get(url, limit, self.delay, prefix=True)
+        if media._kind(data) != "MP4":
+            raise Failure("INVALID_MP4")
+        return data
 
     def parser_request(self, item, sample, url):
         from .parsers import request_url
