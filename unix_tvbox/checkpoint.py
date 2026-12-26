@@ -172,6 +172,17 @@ def _record(folder, batch, rows):
             or (pair in state and history._date(state[pair]["at"]) > history._date(r["at"]))
         ):
             raise ValueError("Invalid or older observation")
+        stage = "适配/" + r["adapter"]
+        for n, e in enumerate(r["attempts"], 1):
+            events.append(_event(r, batch, e["at"], "Linux 联网", e["status"], stage + "/请求" + str(n)))
+        events.append(_event(r, batch, r["at"], r["mode"], r["reason"], stage))
+        if r.get("supplement"):
+            # A secondary implementation may fail earlier than the recorded one.
+            # Retain its evidence without replacing the selected adaptation.
+            if pair not in state or r["supplement"] is not True:
+                raise ValueError("Supplement requires a previous adaptation")
+            changes.append(decisions[pair])
+            continue
         measured = r["mode"] in {"Linux 联网", "Linux 隔离", "Android 模拟器", "Android 离线接口"}
         entry = _progress(r, batch)
         state[pair] = entry
@@ -189,10 +200,6 @@ def _record(folder, batch, rows):
         if measured:
             d["checkedAt"] = r["at"]
         changes.append(d)
-        stage = "适配/" + r["adapter"]
-        for n, e in enumerate(r["attempts"], 1):
-            events.append(_event(r, batch, e["at"], "Linux 联网", e["status"], stage + "/请求" + str(n)))
-        events.append(_event(r, batch, r["at"], r["mode"], r["reason"], stage))
     summary = history._update(folder, events, changes, partial=True)
     history._write(folder / pending.QUEUE, queue_fields, queue)
     history._write(folder / PROGRESS, FIELDS, [state[p] for p in sorted(state)])
