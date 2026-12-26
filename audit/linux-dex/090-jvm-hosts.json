@@ -1,0 +1,166 @@
+{
+  "batch": "090-jvm-hosts",
+  "entries": [
+    {
+      "at": "2026-12-26T13:55:22Z",
+      "attempts": [],
+      "dep": "b2755622dc43d9181b9d1a4bd9e11251fea15048fa2f82b91adafc57f1771551",
+      "hash": "002acbbe004154add61e1a4a0702db7e990c0fd93aa3897c7f28b26366675a06",
+      "id": "L05-S056",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 415,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:21Z"
+    },
+    {
+      "at": "2026-12-26T13:55:22Z",
+      "attempts": [],
+      "dep": "b2755622dc43d9181b9d1a4bd9e11251fea15048fa2f82b91adafc57f1771551",
+      "hash": "548624c80b8124e31d3757ae09d029ccd5f2e1acb3e270f317dc40177524b063",
+      "id": "L05-S057",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 434,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:21Z"
+    },
+    {
+      "at": "2026-12-26T13:55:22Z",
+      "attempts": [],
+      "dep": "b2755622dc43d9181b9d1a4bd9e11251fea15048fa2f82b91adafc57f1771551",
+      "hash": "bcaf7325288af413c3878c818542a0c69b72406acd2fb56be297b9dda818a798",
+      "id": "L05-S058",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 353,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:22Z"
+    },
+    {
+      "at": "2026-12-26T13:55:22Z",
+      "attempts": [],
+      "dep": "b2755622dc43d9181b9d1a4bd9e11251fea15048fa2f82b91adafc57f1771551",
+      "hash": "45c101f8ec9838ecd859ac72cd74a0f02ecb5a654df8327a98528c37c8f96f5c",
+      "id": "L05-S059",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 374,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:22Z"
+    },
+    {
+      "at": "2026-12-26T13:55:22Z",
+      "attempts": [],
+      "dep": "b2755622dc43d9181b9d1a4bd9e11251fea15048fa2f82b91adafc57f1771551",
+      "hash": "cc76ac300f92fa0862d8512a49275a5d34e7b2f2c24ee2457c877ab3f603ff41",
+      "id": "L05-S060",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 388,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:22Z"
+    },
+    {
+      "at": "2026-12-26T13:55:24Z",
+      "attempts": [],
+      "dep": "b2755622dc43d9181b9d1a4bd9e11251fea15048fa2f82b91adafc57f1771551",
+      "hash": "56f9f4b22bb8431d830dd8c0080aaf6df09cfd532a84718270a9a3fe552f626f",
+      "id": "L05-S061",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1610,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:22Z"
+    },
+    {
+      "at": "2026-12-26T13:55:24Z",
+      "attempts": [],
+      "dep": "b2755622dc43d9181b9d1a4bd9e11251fea15048fa2f82b91adafc57f1771551",
+      "hash": "5daefa4292a372f1e1b9f457747c404538ba45214f477a8dee17d89b28242c01",
+      "id": "L05-S062",
+      "jvm": {
+        "component": "PROVIDER_CLASS",
+        "error": "ExceptionInInitializerError",
+        "package": "NullPointerException",
+        "packageComponent": "UNRESOLVED"
+      },
+      "ms": 1635,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:22Z"
+    },
+    {
+      "at": "2026-12-26T13:55:24Z",
+      "attempts": [],
+      "dep": "d42b5410353f3543c75ff5cbe71b8d44d462c0aa3370beac94a28504d41ea169",
+      "hash": "a8c38f3dfa4f390b4ac2ce9f00fa75bd130292c70ed30e1d315820fdd04f3eec",
+      "id": "L07-S001",
+      "jvm": {
+        "component": "NATIVE_LINK",
+        "error": "UnsatisfiedLinkError",
+        "package": "UnsatisfiedLinkError",
+        "packageComponent": "NATIVE_LINK"
+      },
+      "ms": 1568,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:22Z"
+    },
+    {
+      "at": "2026-12-26T13:55:24Z",
+      "attempts": [],
+      "dep": "d42b5410353f3543c75ff5cbe71b8d44d462c0aa3370beac94a28504d41ea169",
+      "hash": "cc4cb79ab939174884f23c2229c10f8c938481557d9ba36ef37026f5387a43f8",
+      "id": "L07-S004",
+      "jvm": {
+        "component": "NATIVE_LINK",
+        "error": "UnsatisfiedLinkError",
+        "package": "UnsatisfiedLinkError",
+        "packageComponent": "NATIVE_LINK"
+      },
+      "ms": 1513,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:22Z"
+    },
+    {
+      "at": "2026-12-26T13:55:25Z",
+      "attempts": [],
+      "dep": "d42b5410353f3543c75ff5cbe71b8d44d462c0aa3370beac94a28504d41ea169",
+      "hash": "80d0368f1f33b497d205e2ea2df380b5a99b5bc74551de494e0259865ed03fd4",
+      "id": "L07-S005",
+      "jvm": {
+        "component": "NATIVE_LINK",
+        "error": "UnsatisfiedLinkError",
+        "package": "UnsatisfiedLinkError",
+        "packageComponent": "NATIVE_LINK"
+      },
+      "ms": 1172,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:55:24Z"
+    }
+  ],
+  "version": 1
+}
