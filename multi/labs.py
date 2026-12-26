@@ -47,9 +47,9 @@ class Client:
             if time.time() < until:
                 raise Paused(f"cooldown until {until} (Unix time)")
 
-    def stop(self, seconds=""):
+    def stop(self, seconds="", *, minimum=3600):
         seconds = str(seconds)
-        delay = 3600
+        delay = minimum
         if seconds.isdigit() and len(seconds) < 12:
             delay = max(delay, int(seconds))
         elif seconds:
@@ -74,7 +74,11 @@ class Client:
                 self.stop(exc.headers.get("Retry-After", ""))
             if exc.code == 404:
                 return None
+            if 500 <= exc.code <= 599:
+                self.stop(minimum=180)
             raise
+        except OSError:
+            self.stop(minimum=180)
         if len(raw) > CAP:
             raise ValueError("oversized API page")
         rows = json.loads(raw)
@@ -189,7 +193,7 @@ class Client:
             ):
                 self.stop(reader.retry_after.get(self.host, ""))
             if stats["GATEWAY_ERROR"] >= 5:
-                break
+                self.stop(minimum=180)
         return dict(stats)
 
 

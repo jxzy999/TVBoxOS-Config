@@ -9,6 +9,7 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase, mock
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
 from multi import catalog, documents
@@ -349,6 +350,23 @@ class PublicLabs(TestCase):
         stats = inventory(self.work, [BASE + "config.json"], self.work / "review")
         self.assertEqual(stats["project_aliases_redacted"], 1)
         self.assertNotIn("org/private", (self.work / "review/upstreams.csv").read_text())
+
+    def test_discovery_transient_errors_do_not_consume_candidates(self):
+        for code, headers, seconds in [(503, {}, 180), (429, {"Retry-After": "7500"}, 7500)]:
+            with TemporaryDirectory() as work:
+                api = Client("jihulab.com", Path(work))
+                failure = HTTPError("https://jihulab.com/", code, "paused", headers, None)
+                with (
+                    mock.patch("multi.labs.time.sleep"),
+                    mock.patch("multi.labs.time.time", return_value=65000),
+                    mock.patch.object(api.opener, "open", side_effect=failure) as get,
+                ):
+                    for _ in range(2):
+                        with self.assertRaises(Paused):
+                            api.scan(1, 10)
+                    get.assert_called_once()
+                    self.assertEqual(json.loads(api.pause.read_bytes())["until"], 65000 + seconds)
+                    self.assertFalse((Path(work) / "jihulab.json").exists())
 
 
 class MultiFiles(TestCase):
