@@ -34,11 +34,15 @@ class Paused(Exception):
 
 
 class Client:
-    def __init__(self, host, work):
+    def __init__(self, host, work, *, interval=0):
         if host not in LABS:
             raise ValueError("unsupported host")
+        if type(interval) is not int or not 0 <= interval <= 300:
+            raise ValueError("request interval must be an integer from 0 to 300 seconds")
         self.host = host
         self.work = work
+        self.interval = interval
+        self.last_start = None
         self.pause = work / (LABS[host] + "-pause.json")
         self.folder = work / (LABS[host] + "-trees")
         self.folder.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -62,9 +66,18 @@ class Client:
         delay = self.save_pause(reason, seconds, minimum=minimum)
         raise Paused(f"{reason}, stopped for at least {delay} seconds", response=reason)
 
-    def page(self, suffix):
+    def before_request(self, minimum_wait=0):
         self.ready()
-        time.sleep(2.0)
+        wait = minimum_wait
+        if self.interval and self.last_start is not None:
+            wait = max(wait, self.last_start + self.interval - time.monotonic())
+        if wait > 0:
+            time.sleep(wait)
+            self.ready()
+        self.last_start = time.monotonic()
+
+    def page(self, suffix):
+        self.before_request(minimum_wait=2)
         url = "https://" + self.host + "/api/v4/projects" + suffix
         req = urllib.request.Request(url, headers={"User-Agent": _AGENT, "Accept": "application/json"})
         try:
@@ -252,7 +265,7 @@ class Client:
                 break
             if action not in ("NEW", "RETRY"):
                 continue
-            self.ready()
+            self.before_request()
             state, body = reader.read(url)
             # Raw downloads only. Never follow sign-in redirects or retrieve a plug-in.
             if state == "REDIRECT":
@@ -279,14 +292,19 @@ def main():
     ap.add_argument("work", type=Path)
     ap.add_argument("--pages", type=int, default=1)
     ap.add_argument("--limit", type=int, default=50)
+    ap.add_argument(
+        "--interval", type=int, default=0, help="additional minimum seconds between request starts"
+    )
     ap.add_argument("--new-content", action="store_true", help="skip file copies already read on other hosts")
     args = ap.parse_args()
     if not (1 <= args.pages <= 10 and 1 <= args.limit <= 1000):
         ap.error("request budget out of range")
+    if not 0 <= args.interval <= 300:
+        ap.error("request interval must be from 0 to 300 seconds")
     if args.work.resolve().is_relative_to(HERE.parent):
         ap.error("place the private work directory outside the project")
     os.umask(0o077)
-    client = Client(args.host, args.work)
+    client = Client(args.host, args.work, interval=args.interval)
     try:
         if args.mode == "scan":
             print(client.scan(args.pages, args.limit), "additional project directories")

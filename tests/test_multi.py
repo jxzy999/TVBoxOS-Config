@@ -391,6 +391,27 @@ class PublicLabs(TestCase):
             self.assertEqual(bootstrap.fetch(items, folder, workers=1), {"CACHED": 6})
             self.assertEqual(service.open.call_count, 10)
 
+    def test_request_spacing_can_only_slow_down_discovery(self):
+        with self.assertRaises(ValueError):
+            Client("gitlab.com", self.work, interval=-1)
+        api = Client("gitlab.com", self.work, interval=65)
+        with mock.patch("multi.labs.time.monotonic") as clock, mock.patch("multi.labs.time.sleep") as delay:
+            clock.return_value = 100
+            api.before_request()
+            delay.assert_not_called()
+            clock.return_value = 107
+            api.before_request()
+            delay.assert_called_once_with(58)
+            delay.reset_mock()
+            clock.return_value = 212
+            api.before_request(minimum_wait=2)
+            delay.assert_called_once_with(2)
+            clock.return_value = 220
+            delay.side_effect = lambda _: api.save_pause("QUOTA_LOW")
+            with self.assertRaises(Paused):
+                api.before_request()
+            self.assertEqual(api.last_start, 212)
+
     def test_lab_cooldown_survives_invocations(self):
         with self.assertRaises(ValueError):
             Client("unlisted.example.org", self.work)
