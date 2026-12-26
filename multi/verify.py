@@ -10,7 +10,7 @@ from pathlib import Path
 
 from discovery.public_urls import public_entry
 
-from .assemble import GROUPS, PAGE, ROOT, original_entry
+from .assemble import GROUPS, PAGE, ROOT, group_name, original_entry
 from .documents import label, x3_shape
 from .ledger import project, read_lines, source_id
 from .live import playlist, ready, shortlist
@@ -82,6 +82,7 @@ def check(folder: Path, *, summary=None):
         src[r["id"]] = r
     require(src and len(src) >= summary["fresh_sites"] > 0, "missing source ledger")
     wanted = {}
+    confirmed = {}
     for r in read_lines(ledger / "native.jsonl"):
         s = r["site"]
         c = r["catalog"]
@@ -99,11 +100,12 @@ def check(folder: Path, *, summary=None):
                     "missing search evidence",
                 )
             wanted[key] = published_site(s, c)
+            confirmed[key] = r
     duo = links(folder, "duo.json")
     require(duo and len(duo) == summary["native_groups"], "empty or inconsistent multi index")
     expected = {"duo.json", "live.json", "all.json", "storehouse.json"} | {n + ".json" for n in GROUPS}
     published = set()
-    for row in duo:
+    for index, row in enumerate(duo, 1):
         require(row["url"].startswith(ROOT), "third-party URL in local index")
         path = row["url"][len(ROOT) :]
         expected.add(path)
@@ -120,6 +122,8 @@ def check(folder: Path, *, summary=None):
             require(key in wanted and key not in published, "unconfirmed or duplicate site")
             require(s == dict(wanted[key], name=f"{num:02d} {wanted[key]['name']}"), "native site altered")
             published.add(key)
+        group = [confirmed[s["key"]] for s in obj["sites"]]
+        require(row["name"] == group_name(index, group), "unsubstantiated search badge")
     require(
         published == wanted.keys() and len(published) == summary["catalogue_sites"],
         "catalogue count mismatch",
@@ -177,7 +181,7 @@ def check(folder: Path, *, summary=None):
         set(live) == {"lives"} and len(live["lives"]) == summary["live_subscriptions"], "live count mismatch"
     )
     unique = set()
-    for entry in live["lives"]:
+    for rank, entry in enumerate(live["lives"], 1):
         u = entry["url"]
         require(
             set(entry) == {"name", "url", "type"}
@@ -185,6 +189,7 @@ def check(folder: Path, *, summary=None):
             and u
             and u == playlist(u)
             and u not in unique
+            and entry["name"].startswith(f"{rank:04d} ")
             and label(entry["name"], width=100) == entry["name"],
             "unsafe live entry",
         )

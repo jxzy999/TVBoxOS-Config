@@ -507,6 +507,26 @@ class MultiFiles(TestCase):
         with self.assertRaises(ValueError):
             ListReader(folder).read(BASE + "video.mp4")
 
+    def test_identical_live_names_and_search_labels(self):
+        self.a.save(
+            BASE + "third.json", "OK", b(dict(sites=[SITE], lives=[dict(name="直播", url="./other.m3u")]))
+        )
+        with mock.patch.object(
+            Pull, "read", return_value=("OK", b"A,https://cdn.example.org/1\nB,https://cdn.example.org/2")
+        ):
+            sample_lists([BASE + "public.m3u", BASE + "other.m3u"], self.work / "live-samples", network=True)
+        self.build()
+        full = json.loads((self.out / "live.json").read_bytes())["lives"]
+        self.assertEqual([r["name"] for r in full], ["0001 直播", "0002 直播"])
+        self.assertEqual(json.loads((self.out / "live-lite.json").read_bytes())["lives"], full)
+        path = self.out / "duo.json"
+        content = json.loads(path.read_bytes())
+        self.assertIn("搜索命中0", content["urls"][0]["name"])
+        content["urls"][0]["name"] = "01 · 1站 · 搜索命中1"
+        path.write_bytes(b(content))
+        with self.assertRaisesRegex(ValueError, "search badge"):
+            check(self.out)
+
     def test_upstream_outage_stops_and_resume_keeps_history(self):
         client = Pull(self.work / "work")
         base = "https://raw.githubusercontent.com/owner/repo/main/"

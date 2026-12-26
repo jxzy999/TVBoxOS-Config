@@ -33,7 +33,9 @@ def group_name(num, group):
             names.append(short)
         if len(names) == 2:
             break
-    return f"{num:02d} 目录 · {len(group)} 站" + (" · " + " / ".join(names) if names else "")
+    hits = sum(r["catalog"]["search"]["status"] == "MATCH" for r in group)
+    title = f"{num:02d} · {len(group)}站 · 搜索命中{hits}"
+    return title + (" · " + " / ".join(names) if names else "")
 
 
 def original_entry(s, num):
@@ -163,18 +165,21 @@ def build(folder, inventory, results, records, edges, stats, started_at, *, list
             houses.append(dict(sourceName=f"{title} {i:02d} · {len(part)} 条", sourceUrl=ROOT + path))
     write(folder / "all.json", dict(urls=full))
     write(folder / "storehouse.json", dict(storeHouse=houses))
+    ranked_lists = sorted(
+        inventory.live.items(),
+        key=lambda x: (
+            not ready(lists[x[0]]),
+            not x[0].startswith("https://"),
+            -len(x[1]),
+            -lists[x[0]]["sample"],
+            x[0],
+        ),
+    )
+    # X3 shows the upstream name alone in its remote-control menu. Identical
+    # labels must be distinguishable in both the long list and the shortlist.
     lives = [
-        dict(type=0, name=min(by_id.values(), key=lambda x: (len(x), x)), url=url)
-        for url, by_id in sorted(
-            inventory.live.items(),
-            key=lambda x: (
-                not ready(lists[x[0]]),
-                not x[0].startswith("https://"),
-                -len(x[1]),
-                -lists[x[0]]["sample"],
-                x[0],
-            ),
-        )
+        dict(type=0, name=f"{num:04d} " + min(by_id.values(), key=lambda x: (len(x), x)), url=url)
+        for num, (url, by_id) in enumerate(ranked_lists, 1)
     ]
     write(folder / "live.json", dict(lives=lives))
     short = shortlist(lives, lists)
