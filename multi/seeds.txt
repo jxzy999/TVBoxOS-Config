@@ -6194,11 +6194,17 @@ https://ztha.top/TVBox/GYCK.json
 # 本批新增的公开入口
 https://gitlab.com/cen15/tvbox/-/raw/main/TVBOX-0628.json
 https://gitlab.com/cen15/tvbox/-/raw/main/aowu-config.json
+https://gitlab.com/cuijw123/PizazzGY-TVBox/-/raw/main/api.json
+https://gitlab.com/dokiss1/tvbox/-/raw/master/doki-Dx.json
+https://gitlab.com/htsa66/tvbox/-/raw/master/doki-Dc.json
+https://gitlab.com/jhzone/tvbox/-/raw/main/tvbox.json
 https://gitlab.com/lsf425/tvbox/-/raw/main/tvbox1.json
 https://gitlab.com/lsf425/tvbox/-/raw/main/tvboxmuti.json
 https://gitlab.com/minshuoemail/tvbox/-/raw/main/tvboxmuti.json
 https://gitlab.com/nyy6/xd/-/raw/master/source.json
+https://gitlab.com/tvbox8255613/tvbox/-/raw/main/iTV_dc.json
 https://gitlab.com/xiec1999/tvbox/-/raw/main/tvboxmuti.json
+https://gitlab.com/ylede1/tvbox/-/raw/master/DC.json
 https://raw.githubusercontent.com/01DengC/tvbox/main/dengcheng.txt
 https://raw.githubusercontent.com/01DengC/tvbox/main/m.json
 https://raw.githubusercontent.com/0215liyou/Tvwowoduo/main/multiple_source_tvbox.json
