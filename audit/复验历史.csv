@@ -8766,3 +8766,13 @@ L09-S041,89945eca3265e2f5c8ac33338600c5d7281ee6d9b84dea93be564cfba75353a5,2026-1
 L09-S043,870d0608d86fa18ff1f327c2f1075d416d07b75f81e31408448f5425e75800f5,2026-12-26T13:24:39Z,Linux 隔离,到达首页 / EMPTY / NumberFormatException / 未执行 / 未执行,插件逐项检查,018-linux-dex
 L09-S044,37d3abc607d8ded99532b5fb201a746009d703aeacfc739eb74b19382b275556,2026-12-26T13:24:39Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / DISABLED / 未执行 / 未执行,插件逐项检查,018-linux-dex
 L09-S042,9a2f34f88dd63ea0b599e00170ca70d55be6ce4e8e9be6856b19d0e2080c61b9,2026-12-26T13:24:44Z,Linux 隔离,入口中断 / TIMEOUT / 未执行 / 未执行 / 未执行,插件逐项检查,018-linux-dex
+L09-S045,1dfca7506819bf83e85279a50045b8ab10d1ba229b8b9ae113356baf6fd38a74,2026-12-26T13:24:39Z,Linux 隔离,到达首页 / EMPTY / JSONException / 未执行 / 未执行,插件逐项检查,019-linux-dex
+L09-S046,1763f90499559ed1b450b438bae38b6dfebe417183b9434c71ced42ab1290078,2026-12-26T13:24:40Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / DISABLED / 未执行 / 未执行,插件逐项检查,019-linux-dex
+L09-S047,c790b0ec221a185a1f305d791a9ff69ca849bee7c954591d0c98e9235125c004,2026-12-26T13:24:40Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / NumberFormatException / 未执行 / 未执行,插件逐项检查,019-linux-dex
+L09-S048,615705ecf5ab61612e71145c7e77dd1e697cc44749209c016575e20334988bc1,2026-12-26T13:24:40Z,Linux 隔离,到达首页 / EMPTY / DISABLED / 未执行 / 未执行,插件逐项检查,019-linux-dex
+L09-S049,3b8fe5d41feeaab4a990bb183280d99241daeed59aeca4315979c01d5f071b73,2026-12-26T13:24:40Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行,插件逐项检查,019-linux-dex
+L10-S001,c55d723db6da6dadbc69ed3145f153bf30d0c794dc024e34c82b0e98af4bf7c2,2026-12-26T13:24:40Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行,插件逐项检查,019-linux-dex
+L10-S002,6197c56a4b73b362f14e1ce547ca4d0affc22ad98e2f3754f784c483507316ae,2026-12-26T13:24:40Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行,插件逐项检查,019-linux-dex
+L10-S021,1335889e2bd264d4d9fa7b2198f1c2ff4beddf7338a510b6d36f7518f36f48f6,2026-12-26T13:24:40Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行,插件逐项检查,019-linux-dex
+L10-S022,d23aba3b0241039e00a6533f8b326a432a47f3ed5643580227df734748b20ac3,2026-12-26T13:24:41Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行,插件逐项检查,019-linux-dex
+L10-S023,105a367fd1b3f5c2d5cd1e4291fc97f4a83b2f0c8dcf024bd3a70b7987c478fa,2026-12-26T13:24:41Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行,插件逐项检查,019-linux-dex
