@@ -12,7 +12,7 @@ from unittest import TestCase, mock
 from urllib.parse import urlsplit
 
 from multi import catalog, documents
-from multi.assemble import ROOT
+from multi.assemble import ROOT, order
 from multi.crawl import collect, read_seeds
 from multi.fetch import Archive, Pull, digest
 from multi.inventory import inventory
@@ -37,6 +37,20 @@ def b(obj):
 
 
 class MultiData(TestCase):
+    def test_search_evidence_before_host_diversity(self):
+        def row(host, key, status):
+            site = dict(SITE, key=key, api=f"https://{host}.example.org/api.php", searchable=1)
+            result = dict(categories=1, items=1, search=dict(status=status))
+            return dict(site=site, catalog=result, sources=["upstream"])
+
+        sites = [
+            row("a", "1", "MATCH"),
+            row("a", "2", "MATCH"),
+            row("b", "3", "NO_MATCH"),
+            row("c", "4", "MATCH"),
+        ]
+        self.assertEqual([r["site"]["key"] for r in order(sites)], ["1", "4", "2", "3"])
+
     def test_public_data(self):
         self.assertEqual(canon("../folder/mine.json", BASE), "https://tvbox.example.org/folder/mine.json")
         self.assertFalse(canon("https://" + ("abcd" * 8) + ".example.org/api.php/provide/vod/"))
@@ -246,6 +260,20 @@ class MultiData(TestCase):
         ]
         self.assertEqual(list(repositories(projects)), [dict(repo="o/p", branch="main")])
 
+    def test_daily_scheduler_over_leap_year_and_missed_run(self):
+        start = datetime(2027, 1, 1, 2, 17, tzinfo=UTC).timestamp()
+        previous = None
+        days = []
+        for day in range(731):
+            tick = start + day * 86400
+            if due(previous, tick, by_day=True):
+                if day == 60:  # A failed fetch must not advance the success record.
+                    continue
+                days.append(day)
+                finish = datetime.fromtimestamp(tick + 600 + day % 91 * 60, UTC)
+                previous = {"completed_at": finish.isoformat()}
+        self.assertEqual(days, list(range(0, 60, 3)) + list(range(61, 731, 3)))
+
     def test_inactive_example(self):
         raw = (Path(__file__).parents[1] / "multi/examples/refresh.yml.example").read_text()
         self.assertIn("17 2 * * *", raw)
@@ -436,6 +464,30 @@ class MultiFiles(TestCase):
             main(["--if-due", "--output", str(self.out)])
             action.assert_not_called()
         self.assertIn("Skipped", text.getvalue())
+
+    def test_calendar_cli_no_upstream_on_first_two_days(self):
+        state = self.out / "ledger/current.json"
+        state.parent.mkdir(parents=True)
+        before = b({"completed_at": "2026-12-30T20:00:00Z"})
+        state.write_bytes(before)
+        opts = ["--by-day", "--output", str(self.out), "--seeds", str(self.dir / "not-needed")]
+        with (
+            mock.patch("multi.refresh.update") as update_job,
+            mock.patch("multi.refresh.read_seeds") as seeds,
+        ):
+            for day, expected in [("2026-12-31", "false"), ("2027-01-01", "false"), ("2027-01-02", "true")]:
+                tick = datetime.fromisoformat(day + "T02:17:00Z").timestamp()
+                with (
+                    mock.patch("multi.refresh.time.time", return_value=tick),
+                    redirect_stdout(StringIO()) as out,
+                ):
+                    main(["--check-due", *opts])
+                    self.assertEqual(out.getvalue().strip(), expected)
+                    if expected == "false":
+                        main(["--if-due", *opts])
+            update_job.assert_not_called()
+            seeds.assert_not_called()
+        self.assertEqual(state.read_bytes(), before)
 
     def test_no_empty_or_tampered_publish(self):
         self.result.write_bytes(b({"at": 1, "url": API, "1": dict(status="EMPTY", categories=0, items=0)}))

@@ -63,9 +63,13 @@ def order(sites):
     rows = []
     for entry in sorted(sites, key=priority):
         host = urlsplit(entry["site"]["api"]).hostname
-        rows.append((counts[host], priority(entry), entry))
-        counts[host] += 1
-    return [x for _, _, x in sorted(rows)]
+        rank = priority(entry)
+        # Do not bury confirmed searches behind a group of untested hosts.
+        # Still spread origins within each level of search evidence.
+        bucket = (rank[0], host)
+        rows.append((rank[0], counts[bucket], rank, entry))
+        counts[bucket] += 1
+    return [x for _, _, _, x in sorted(rows)]
 
 
 def build(folder, inventory, results, records, edges, stats, started_at, *, lists, batch=BATCH):

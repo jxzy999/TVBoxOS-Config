@@ -10,7 +10,7 @@ from pathlib import Path
 
 from discovery.public_urls import public_entry
 
-from .assemble import GROUPS, PAGE, ROOT, group_name, original_entry
+from .assemble import GROUPS, PAGE, ROOT, group_name, order, original_entry
 from .documents import label, x3_shape
 from .ledger import project, read_lines, source_id
 from .live import playlist, ready, shortlist
@@ -105,6 +105,7 @@ def check(folder: Path, *, summary=None):
     require(duo and len(duo) == summary["native_groups"], "empty or inconsistent multi index")
     expected = {"duo.json", "live.json", "all.json", "storehouse.json"} | {n + ".json" for n in GROUPS}
     published = set()
+    sequence = []
     for index, row in enumerate(duo, 1):
         require(row["url"].startswith(ROOT), "third-party URL in local index")
         path = row["url"][len(ROOT) :]
@@ -122,12 +123,14 @@ def check(folder: Path, *, summary=None):
             require(key in wanted and key not in published, "unconfirmed or duplicate site")
             require(s == dict(wanted[key], name=f"{num:02d} {wanted[key]['name']}"), "native site altered")
             published.add(key)
+            sequence.append(key)
         group = [confirmed[s["key"]] for s in obj["sites"]]
         require(row["name"] == group_name(index, group), "unsubstantiated search badge")
     require(
         published == wanted.keys() and len(published) == summary["catalogue_sites"],
         "catalogue count mismatch",
     )
+    require(sequence == [r["site"]["key"] for r in order(confirmed.values())], "incorrect group priority")
     general = links(folder, "all.json")
     by_category = {}
     for name in GROUPS:
