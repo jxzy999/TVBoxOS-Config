@@ -562,6 +562,32 @@ class MultiFiles(TestCase):
             io.assert_called_once()
         self.assertEqual(self.a.record(url)["prior"][0]["status"], "GATEWAY_ERROR")
 
+    def test_shared_gateway_cooldown(self):
+        worker = Pull(self.work / "work")
+        gateway = ("GATEWAY_ERROR", b"")
+        with mock.patch("multi.fetch.time.monotonic", return_value=1000) as tick:
+            for _ in range(24):
+                worker.observe("one.example.org", gateway)
+            self.assertEqual(worker.gateway_pauses, 0)
+            worker.observe("other.example.org", ("HTTP_404", b""))
+            for i in range(12):
+                worker.observe(f"{i}.example.org", gateway)
+            self.assertEqual(worker.gateway_pauses, 1)
+            with (
+                mock.patch("multi.fetch.time.sleep") as pause,
+                mock.patch.object(worker, "http", return_value=("OK", b"")),
+            ):
+                worker.read("https://codeberg.org/a/b/raw/branch/main/duo.json")
+                pause.assert_called_once_with(180)
+            tick.return_value = 1200
+            for i in range(12):
+                worker.observe(f"{i}.example.org", gateway)
+            tick.return_value = 1400
+            with self.assertRaises(ConnectionError):
+                for i in range(12):
+                    worker.observe(f"{i}.example.org", gateway)
+            self.assertTrue(worker.outage.is_set())
+
     def test_search_minimal_retention_and_reuse(self):
         site = native(SITE)
         key = site["key"]

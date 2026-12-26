@@ -130,6 +130,9 @@ class Pull:
         self.count = Counter()
         self.errors = Counter()
         self.outage = threading.Event()
+        self.unreachable = set()
+        self.gateway_until = 0.0
+        self.gateway_pauses = 0
         self.workers = workers
         self.timeout = timeout
         self.local = threading.local()
@@ -143,6 +146,26 @@ class Pull:
                 self.dns[host] = "DNS_ERROR"
         return self.dns[host]
 
+    def observe(self, host, response):
+        # One unreachable origin is normal. The same proxy connection failure
+        # across many unrelated origins means this runner needs to back off.
+        with self.guard:
+            if response[0] == "GATEWAY_ERROR":
+                self.unreachable.add(host)
+                if len(self.unreachable) >= 12 and time.monotonic() >= self.gateway_until:
+                    if self.gateway_pauses >= 2:
+                        self.outage.set()
+                        raise ConnectionError("persistent runner gateway outage; previous feed preserved")
+                    self.gateway_pauses += 1
+                    self.gateway_until = time.monotonic() + 180
+                    self.unreachable.clear()
+                    print("Cloud gateway unavailable across hosts. Pausing this batch for 180 s.", flush=True)
+            elif response[0] not in ("REQUEST_FAILED", "TIMEOUT"):
+                self.unreachable.clear()
+                if time.monotonic() >= self.gateway_until:
+                    self.gateway_pauses = 0
+        return response
+
     def read(self, url):
         host = urlsplit(url).hostname
         with self.guard:
@@ -154,6 +177,13 @@ class Pull:
                 raise ConnectionError("public file service unavailable; resume with the same work directory")
             if host in self.stop:
                 return "HOST_PAUSED", b""
+            if host != "raw.githubusercontent.com":
+                with self.guard:
+                    remaining = self.gateway_until - time.monotonic()
+                if remaining > 0:
+                    time.sleep(remaining)
+                if self.outage.is_set():
+                    raise ConnectionError("gateway outage; resume with the same work directory")
             if not common:
                 reason = self.approved(host)
                 if reason:
@@ -167,18 +197,19 @@ class Pull:
                 time.sleep(wait)
             self.last[host] = time.monotonic()
             if not common:
-                return self.http(url, host)
+                return self.observe(host, self.http(url, host))
         response = self.http(url, host)
-        if host == "raw.githubusercontent.com":
-            with self.guard:
-                self.errors[host] = (
-                    self.errors[host] + 1
-                    if response[0] in {"GATEWAY_ERROR", "HTTP_503", "HTTP_502", "HTTP_504"}
-                    else 0
-                )
-                if self.errors[host] >= 8:
-                    self.outage.set()
-                    raise ConnectionError("repeated GitHub Raw gateway failures; no publication")
+        if host != "raw.githubusercontent.com":
+            return self.observe(host, response)
+        with self.guard:
+            self.errors[host] = (
+                self.errors[host] + 1
+                if response[0] in {"GATEWAY_ERROR", "HTTP_503", "HTTP_502", "HTTP_504"}
+                else 0
+            )
+            if self.errors[host] >= 8:
+                self.outage.set()
+                raise ConnectionError("repeated GitHub Raw gateway failures; no publication")
         return response
 
     def http(self, url, host):
