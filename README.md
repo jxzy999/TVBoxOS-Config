@@ -1,5 +1,7 @@
 # TVBoxOS-Config
 
+[开发交接与待适配清单](HANDOFF.md) · 先运行 `python3 -m unix_tvbox.pending` 核对当前表格。
+
 **当前 X3 订阅** 已在 [publish 分支](https://github.com/jxzy999/TVBoxOS-Config/commit/d40f4ee13c7e623fbc9c19e02461c80e98ae3c05) 加入两条经 Android 6 模拟器缓存回放验证的原生 JSON 点播，保留 18 个直播列表。两条都不支持搜索。旧预览和旧计数见下文。
 
 [通用规则与日常运行](unix_tvbox/自动化.md) · [逐站结果](unix_tvbox/results/2026-12-26/README.md) · [资源总表](audit/resources.csv) · [复验历史](audit/复验历史.csv)

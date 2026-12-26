@@ -1,5 +1,7 @@
 # 给小毛的任务说明
 
+[开发交接与待适配清单](HANDOFF.md) · 先运行 `python3 -m unix_tvbox.pending` 核对当前表格。
+
 ## 当前 X3 任务
 
 使用本项目根目录和同一持久化 X3_HOME。只运行用户安排的模式。日常增量用 `sh unix_tvbox/x3.sh publish`，单独巡检用 `sh unix_tvbox/x3.sh patrol`，需要两步连续执行时用 `sh unix_tvbox/x3.sh cycle`。新站需要指定已准备的专用 X3_EMULATOR。没有模拟器时，只发布仍具有有效验收记录的站点。详见[操作说明](unix_tvbox/自动化.md)。
