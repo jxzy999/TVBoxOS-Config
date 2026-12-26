@@ -1,0 +1,273 @@
+{
+  "feed": "ef4168de0627e3f59255b9e83aa544ee39faaae906bf7dd7fc5dcd6dda33387f",
+  "tests": [
+    {
+      "id": "L01-S001",
+      "hash": "30ba13ce09df7b264e80c48ee0977ba8d9a6d05a23f0d15596fbe17e53591efc",
+      "at": "2026-12-26T13:15:42+00:00",
+      "stages": {
+        "home": {
+          "status": "OK",
+          "count": 20,
+          "classes": 55
+        },
+        "item": 6,
+        "detail": {
+          "status": "OK",
+          "groups": 1
+        },
+        "episode": {
+          "status": "OK",
+          "count": 1
+        },
+        "resolve": {
+          "status": "DIRECT_CANDIDATE"
+        },
+        "manifest": {
+          "status": "OK",
+          "kind": "HLS",
+          "count": 2675,
+          "variants": 1,
+          "segments": 1,
+          "bytes": 362464
+        },
+        "play": {
+          "status": "RENDERED",
+          "positionMs": 2000,
+          "firstFrameMs": 38,
+          "rendered": 48,
+          "dropped": 0,
+          "frames": 47,
+          "light": 40,
+          "movement": 42,
+          "width": 1282,
+          "height": 534
+        }
+      },
+      "mode": "offline",
+      "seconds": 3,
+      "mediaHash": "cf6d5e91b3f208b68d8547f4c7845bf9b397a9afdf46aa25258097e668e24acf",
+      "status": "RENDERED",
+      "endedAt": "2026-12-26T13:15:47+00:00",
+      "source": "L05-S013"
+    },
+    {
+      "id": "L01-S002",
+      "hash": "3114b86205f20714e8eba3b207da901854dcf6b961b31fdecb9b35ef5c95659c",
+      "at": "2026-12-26T13:15:47+00:00",
+      "stages": {
+        "home": {
+          "status": "OK",
+          "count": 20,
+          "classes": 53
+        },
+        "item": 1,
+        "detail": {
+          "status": "OK",
+          "groups": 1
+        },
+        "episode": {
+          "status": "OK",
+          "count": 1
+        },
+        "resolve": {
+          "status": "DIRECT_CANDIDATE"
+        },
+        "manifest": {
+          "status": "OK",
+          "kind": "HLS",
+          "count": 3179,
+          "variants": 1,
+          "segments": 1,
+          "bytes": 400816
+        },
+        "play": {
+          "status": "RENDERED",
+          "positionMs": 2000,
+          "firstFrameMs": 27,
+          "rendered": 48,
+          "dropped": 0,
+          "frames": 47,
+          "light": 47,
+          "movement": 38,
+          "width": 406,
+          "height": 722
+        }
+      },
+      "mode": "offline",
+      "seconds": 3,
+      "mediaHash": "d506412673c7b356f7e6c1294bc06f5413e0b9224b4f918e50b20cd7e2bf5588",
+      "status": "RENDERED",
+      "endedAt": "2026-12-26T13:15:51+00:00",
+      "source": "L05-S051"
+    },
+    {
+      "id": "L13-S013",
+      "hash": "345d829825a63ac4b8dfb583d3beb33e79d6cf9b2e30656ca4c1eda01bcad49a",
+      "at": "2026-12-26T13:15:51+00:00",
+      "stages": {
+        "home": {
+          "status": "OK",
+          "groups": 4,
+          "count": 953
+        },
+        "diagnostic": true,
+        "resolve": {
+          "status": "DIRECT_CANDIDATE"
+        },
+        "manifest": {
+          "status": "OK",
+          "kind": "HLS",
+          "count": 14,
+          "variants": 0,
+          "segments": 1,
+          "bytes": 1124240
+        },
+        "play": {
+          "status": "STATIC_FRAMES",
+          "positionMs": 3000,
+          "firstFrameMs": 36,
+          "rendered": 72,
+          "dropped": 0,
+          "frames": 70,
+          "light": 70,
+          "movement": 0,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      "mode": "offline",
+      "seconds": 3,
+      "mediaHash": "3718c5011ce3e559b3a5b7d81c649be56f66a92a931259c057679ab03b772583",
+      "status": "STATIC_FRAMES",
+      "endedAt": "2026-12-26T13:15:58+00:00",
+      "source": "OTT4K-SDR-AVC"
+    },
+    {
+      "id": "L13-S013",
+      "hash": "345d829825a63ac4b8dfb583d3beb33e79d6cf9b2e30656ca4c1eda01bcad49a",
+      "at": "2026-12-26T13:15:58+00:00",
+      "stages": {
+        "home": {
+          "status": "OK",
+          "groups": 4,
+          "count": 953
+        },
+        "diagnostic": true,
+        "resolve": {
+          "status": "DIRECT_CANDIDATE"
+        },
+        "manifest": {
+          "status": "OK",
+          "kind": "HLS",
+          "count": 14,
+          "variants": 0,
+          "segments": 1,
+          "bytes": 1605332
+        },
+        "play": {
+          "status": "STATIC_FRAMES",
+          "positionMs": 3000,
+          "firstFrameMs": 52,
+          "rendered": 72,
+          "dropped": 0,
+          "frames": 70,
+          "light": 70,
+          "movement": 0,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      "mode": "offline",
+      "seconds": 3,
+      "mediaHash": "8981f8d635c2e13cff5001577a2615ed457a1de4813d6aa7806c0b2587961750",
+      "status": "STATIC_FRAMES",
+      "endedAt": "2026-12-26T13:16:07+00:00",
+      "source": "OTT4K-HLG-HEVC"
+    },
+    {
+      "id": "L13-S013",
+      "hash": "345d829825a63ac4b8dfb583d3beb33e79d6cf9b2e30656ca4c1eda01bcad49a",
+      "at": "2026-12-26T13:16:16+00:00",
+      "stages": {
+        "home": {
+          "status": "OK",
+          "groups": 4,
+          "count": 953
+        },
+        "diagnostic": true,
+        "resolve": {
+          "status": "DIRECT_CANDIDATE"
+        },
+        "manifest": {
+          "status": "OK",
+          "kind": "HLS",
+          "count": 14,
+          "variants": 0,
+          "segments": 1,
+          "bytes": 1124240
+        },
+        "play": {
+          "status": "STATIC_FRAMES",
+          "positionMs": 10000,
+          "firstFrameMs": 35,
+          "rendered": 240,
+          "dropped": 0,
+          "frames": 235,
+          "light": 235,
+          "movement": 0,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      "mode": "offline",
+      "seconds": 10,
+      "mediaHash": "3718c5011ce3e559b3a5b7d81c649be56f66a92a931259c057679ab03b772583",
+      "status": "STATIC_FRAMES",
+      "endedAt": "2026-12-26T13:16:36+00:00",
+      "source": "OTT4K-SDR-AVC"
+    },
+    {
+      "id": "L13-S013",
+      "hash": "345d829825a63ac4b8dfb583d3beb33e79d6cf9b2e30656ca4c1eda01bcad49a",
+      "at": "2026-12-26T13:16:36+00:00",
+      "stages": {
+        "home": {
+          "status": "OK",
+          "groups": 4,
+          "count": 953
+        },
+        "diagnostic": true,
+        "resolve": {
+          "status": "DIRECT_CANDIDATE"
+        },
+        "manifest": {
+          "status": "OK",
+          "kind": "HLS",
+          "count": 14,
+          "variants": 0,
+          "segments": 1,
+          "bytes": 1605332
+        },
+        "play": {
+          "status": "STATIC_FRAMES",
+          "positionMs": 10000,
+          "firstFrameMs": 38,
+          "rendered": 240,
+          "dropped": 0,
+          "frames": 234,
+          "light": 234,
+          "movement": 0,
+          "width": 1280,
+          "height": 720
+        }
+      },
+      "mode": "offline",
+      "seconds": 10,
+      "mediaHash": "8981f8d635c2e13cff5001577a2615ed457a1de4813d6aa7806c0b2587961750",
+      "status": "STATIC_FRAMES",
+      "endedAt": "2026-12-26T13:17:02+00:00",
+      "source": "OTT4K-HLG-HEVC"
+    }
+  ]
+}

@@ -140,17 +140,18 @@ def _kind(data):
     raise _Stop("UNSUPPORTED_MEDIA")
 
 
-def _tool(tool, args, source, timeout):
+def _tool(tool, args, source, timeout, *, binary_output=False):
     # A seekable anonymous descriptor works even when the MP4 moov atom is last.
     # No project, user directory or writable host path is mounted in the child.
     binary = shutil.which(tool)
     if not binary or not shutil.which("bwrap") or not shutil.which("prlimit"):
         raise _Stop("TOOLS_MISSING")
+    capacity = MEDIA if binary_output else 524288
     command = [
         "prlimit",
         "--as=1073741824",
         "--nofile=64",
-        "--fsize=524288",
+        f"--fsize={capacity}",
         "--core=0",
         f"--cpu={timeout}",
         "--",
@@ -201,14 +202,15 @@ def _tool(tool, args, source, timeout):
                 command, stdin=source, stdout=out, stderr=subprocess.DEVNULL, timeout=timeout, check=True
             )
             out.seek(0)
-            return out.read(524288).decode("ascii")
+            data = out.read(capacity)
+            return data if binary_output else data.decode("ascii")
     except subprocess.TimeoutExpired:
         raise _Stop("TOOL_TIMEOUT") from None
     except (OSError, subprocess.CalledProcessError, UnicodeError):
         raise _Stop("PROBE_FAILED" if tool == "ffprobe" else "DECODE_FAILED") from None
 
 
-def _decode(data, kind, seconds):
+def _input(kind):
     options = [
         "-protocol_whitelist",
         "fd",
@@ -229,7 +231,11 @@ def _decode(data, kind, seconds):
         options += ["-f", "mpegts"]
     else:
         raise _Stop("UNSUPPORTED_MEDIA")
-    options += ["-i", "fd:"]
+    return [*options, "-i", "fd:"]
+
+
+def _decode(data, kind, seconds):
+    options = _input(kind)
     with tempfile.TemporaryFile() as source:
         source.write(data)
         probe = _tool(
@@ -333,7 +339,7 @@ def decode_bytes(data: bytes, seconds: int = 5) -> dict:
         return {"status": "INVALID_VIDEO", "frames": 0}
 
 
-def _sample(entries, independent, seconds, fetch):
+def _parts(entries, independent, seconds, fetch):
     parts = []
     remaining = MEDIA
     duration = 0.0
@@ -348,7 +354,99 @@ def _sample(entries, independent, seconds, fetch):
         parts.append(data)
         duration += length
         remaining -= len(data)
-    return dict(decode_bytes(b"".join(parts), seconds), segments=len(parts))
+    return b"".join(parts), len(parts)
+
+
+def _sample(entries, independent, seconds, fetch):
+    data, count = _parts(entries, independent, seconds, fetch)
+    return dict(decode_bytes(data, seconds), segments=count)
+
+
+def _video(url, fetch, decode, cdn):
+    _safe(url)
+    path = urlsplit(url).path.lower()
+    if not decode and path.endswith((".mp4", ".ts")):
+        raise _Stop("NOT_HLS")
+    data = _read(fetch, url, PLAYLIST if not decode or path.endswith(".m3u8") else MEDIA)
+    kind = _kind(data)
+    if kind != "HLS":
+        if not decode:
+            raise _Stop("NOT_HLS")
+        return dict(status="DIRECT", kind=kind), data, [], False
+    master, entries, independent = _playlist(data, url, cdn)
+    variants = len(entries) if master else 0
+    if master:
+        _, child = min(entries, key=lambda item: item[0])
+        if urlsplit(child).path.lower().endswith((".ts", ".mp4")):
+            raise _Stop("INVALID_HLS")
+        nested, entries, child_independent = _playlist(_read(fetch, child, PLAYLIST), child, cdn)
+        if nested:
+            raise _Stop("UNSUPPORTED_HLS")
+        independent = independent or child_independent
+    return dict(status="OK", kind="HLS", count=len(entries), variants=variants), b"", entries, independent
+
+
+def preview(url, fetch, seconds=5, *, cdn=()):
+    """Decode into a short muted 720p-or-smaller MP4 for the display test.
+
+    The caller owns the short-lived output. Raw media never reaches the
+    browser or the repository. Rendering is measured separately from decode.
+    """
+    _duration(seconds)
+    info, data, entries, independent = _video(url, fetch, True, cdn)
+    if entries:
+        data, info["segments"] = _parts(entries, independent, seconds, fetch)
+    kind = _kind(data)
+    info.update(bytes=len(data))
+    with tempfile.TemporaryFile() as source:
+        source.write(data)
+        args = [
+            "-nostdin",
+            "-xerror",
+            *_input(kind),
+            "-map",
+            "0:V:0",
+            "-an",
+            "-sn",
+            "-dn",
+            "-map_metadata",
+            "-1",
+            "-map_chapters",
+            "-1",
+            "-t",
+            str(seconds),
+            "-filter_threads",
+            "1",
+            "-vf",
+            "fps=24,scale=w=min(1280\\,iw):h=min(720\\,ih):force_original_aspect_ratio=decrease:force_divisible_by=2:flags=fast_bilinear,format=yuv420p",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "1",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "22",
+            "-g",
+            "24",
+            "-bf",
+            "0",
+            "-maxrate",
+            "3000k",
+            "-bufsize",
+            "3000k",
+            "-frames:v",
+            str(24 * seconds),
+            "-movflags",
+            "+frag_keyframe+empty_moov+default_base_moof",
+            "-f",
+            "mp4",
+            "pipe:1",
+        ]
+        raw = _tool("ffmpeg", args, source, 40, binary_output=True)
+    if _kind(raw) != "MP4":
+        raise _Stop("BAD_RENDER_INPUT")
+    return info, raw
 
 
 def check(url: str, fetch, seconds: int = 5, decode: bool = False, *, cdn=()) -> dict:
@@ -360,33 +458,11 @@ def check(url: str, fetch, seconds: int = 5, decode: bool = False, *, cdn=()) ->
         _duration(seconds)
         if type(decode) is not bool:
             raise _Stop("INVALID_MODE")
-        _safe(url)
-        path = urlsplit(url).path.lower()
-        if not decode and path.endswith((".mp4", ".ts")):
-            raise _Stop("NOT_HLS")
-        data = _read(fetch, url, PLAYLIST if not decode or path.endswith(".m3u8") else MEDIA)
-        kind = _kind(data)
-        if kind != "HLS":
-            if not decode:
-                raise _Stop("NOT_HLS")
-            manifest.update(status="DIRECT", kind=kind)
-            manifest["ms"] = round((monotonic() - started) * 1000)
-            play = decode_bytes(data, seconds)
-        else:
-            master, entries, independent = _playlist(data, url, cdn)
-            variants = len(entries) if master else 0
-            if master:
-                _, child = min(entries, key=lambda item: item[0])
-                if urlsplit(child).path.lower().endswith((".ts", ".mp4")):
-                    raise _Stop("INVALID_HLS")
-                nested, entries, child_independent = _playlist(_read(fetch, child, PLAYLIST), child, cdn)
-                if nested:
-                    raise _Stop("UNSUPPORTED_HLS")
-                independent = independent or child_independent
-            manifest.update(status="OK", kind="HLS", count=len(entries), variants=variants)
-            manifest["ms"] = round((monotonic() - started) * 1000)
-            if decode:
-                play = _sample(entries, independent, seconds, fetch)
+        info, data, entries, independent = _video(url, fetch, decode, cdn)
+        manifest.update(info)
+        manifest["ms"] = round((monotonic() - started) * 1000)
+        if decode:
+            play = _sample(entries, independent, seconds, fetch) if entries else decode_bytes(data, seconds)
     except _Stop as exc:
         if manifest["status"] == "OK":
             play["status"] = str(exc)
