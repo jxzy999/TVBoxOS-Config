@@ -151,6 +151,31 @@ def summary(rows, selected):
     }
 
 
+def select_rows(rows, selected, entries=(), groups=()):
+    """Select exact unresolved identities, without revisiting accepted rows."""
+    summary(rows, selected)
+    available = {r["id"]: r for r in rows}
+    if set(entries) - available.keys():
+        raise ValueError("指定条目不是当前待适配表中的编号")
+    if set(groups) - {r["adapter"] for r in rows}:
+        raise ValueError("指定分组不存在")
+    chosen = {
+        sid: digest for sid, digest in selected.items()
+        if (not entries or sid in entries)
+        and (not groups or available[sid]["adapter"] in groups)
+    }
+    if not chosen:
+        raise ValueError("没有匹配的待适配条目")
+    return chosen
+
+
+def merge_rows(prior, selected, fresh):
+    """Replace only the selected identical fingerprints; preserve all other rows."""
+    summary(fresh, selected)
+    by_id = {r["id"]: r for r in fresh}
+    return [by_id.get(r["id"], r) for r in prior]
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--ledger", type=Path, default=Path("audit"))
@@ -158,18 +183,29 @@ def main(argv=None):
     p.add_argument("--cache", action="append", default=[], type=Path, help="额外 HTTP 缓存，可重复")
     p.add_argument("--out", type=Path, help="新的 CSV 文件")
     p.add_argument("--record", action="store_true", help="将本次离线操作追加到复验历史")
+    p.add_argument("--entry", action="append", default=[], help="只复验指定待适配编号，可重复")
+    p.add_argument("--group", action="append", default=[], help="只复验已登记分组，可重复")
     a = p.parse_args(argv)
-    if bool(a.run) != bool(a.out) or not a.run and (a.cache or a.record):
+    if bool(a.run) != bool(a.out) or not a.run and (a.cache or a.record or a.entry or a.group):
         p.error("--run 和 --out 应同时指定；无参数时只核对现有交接表")
     selected = pending(a.ledger)
     if a.run:
         if a.out.exists():
             p.error("请指定新输出文件")
-        rows = replay(a.run, a.cache, selected)
+        if a.entry or a.group:
+            fields, prior = history._read(a.ledger / QUEUE)
+            if fields != list(FIELDS):
+                raise ValueError("交接表缺失或表头不匹配")
+            chosen = select_rows(prior, selected, a.entry, a.group)
+            fresh = replay(a.run, a.cache, chosen)
+            rows = merge_rows(prior, chosen, fresh)
+        else:
+            fresh = rows = replay(a.run, a.cache, selected)
         report = summary(rows, selected)
+        report["本次复验条目"] = len(fresh)
         history._write(a.out, FIELDS, rows)
         if a.record:
-            report["历史"] = history.update(a.ledger, list(events(rows)), [])
+            report["历史"] = history.update(a.ledger, list(events(fresh)), [])
     else:
         fields, rows = history._read(a.ledger / QUEUE)
         if fields != list(FIELDS):

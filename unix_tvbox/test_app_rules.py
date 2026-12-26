@@ -61,3 +61,44 @@ class AppRulesTest(unittest.TestCase):
         client = Mock(online=False)
         client.get.side_effect = Failure("OFFLINE_MISS")
         self.assertEqual(app_rules.probe(rule, client)[0]["home"]["status"], "OFFLINE_MISS")
+
+    def test_explicit_native_cms_full_offline_probe(self):
+        from urllib.parse import urlsplit, parse_qs
+        api = "https://catalog.example.org/api.php/provide/vod/"
+        src = source(api)
+        rule = app_rules.compile_rule(src)
+        self.assertEqual(rule["family"], "app.cms_cache")
+        item = {"vod_id": 42, "vod_name": "自然测试片", "type_name": "纪录片"}
+        detail = dict(item, vod_play_from="direct", vod_play_url="第一集$https://catalog.example.org/owned-silent.mp4")
+        catalogue = {"list": [item], "class": [{"type_id": "1", "type_name": "纪录片"}]}
+        client = Mock(online=False)
+        def get(url, **kw):
+            self.assertEqual(urlsplit(url).hostname, "catalog.example.org")
+            self.assertEqual(urlsplit(url).path, "/api.php/provide/vod/")
+            query = parse_qs(urlsplit(url).query)
+            body = {"list": [detail]} if "ids" in query else catalogue
+            return json.dumps(body).encode()
+        client.get.side_effect = get
+        stages, urls = app_rules.probe(rule, client, "自然")
+        self.assertEqual(stages["home"]["classes"], 1)
+        self.assertEqual(stages["search"]["matched"], 1)
+        self.assertEqual(stages["detail"]["episodes"], 1)
+        self.assertEqual(stages["episode"]["status"], "OK")
+        self.assertEqual(stages["resolve"]["status"], "DIRECT_UNVERIFIED")
+        self.assertTrue(all(v["offline"] for v in stages.values()))
+        self.assertEqual(urls, [])
+        self.assertEqual(client.get.call_count, 4)
+
+    def test_explicit_cms_does_not_follow_bootstrap_or_opaque_fields(self):
+        api = "https://catalog.example.org/api.php/provide/vod/"
+        for ext in ({"url": api, "token": "private"}, {"url": api, "proxy": True}):
+            self.assertEqual(app_rules.compile_rule(source(ext))["family"], "app.cache")
+        client = Mock(online=False)
+        client.get.return_value = b'{"url":"https://another.example.org/api.php/provide/vod/"}'
+        rule = app_rules.compile_rule(source(api))
+        stages, urls = app_rules.probe(rule, client, "自然")
+        self.assertEqual(stages["home"]["status"], "BOOTSTRAP_JSON")
+        self.assertEqual(client.get.call_count, 1)
+        self.assertFalse(urls)
+        with self.assertRaises(ValueError):
+            app_rules.probe(dict(rule, endpoint="https://catalog.example.org/"), client)

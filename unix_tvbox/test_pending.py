@@ -65,3 +65,23 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(history.update(self.path, events, [])["added"], 1)
         self.assertEqual(history.update(self.path, events, [])["added"], 0)
         self.assertFalse((self.path / history.TABLE).exists())
+
+    def test_targeted_replay_preserves_prior_rows_and_records_only_fresh(self):
+        def row(sid, h, group, at=""):
+            result = dict.fromkeys(pending.FIELDS, "")
+            result.update(id=sid, hash=h * 64, adapter=group, at=at)
+            return result
+
+        prior = [
+            row("S1", "a", "App", "2026-12-25T00:00:00Z"),
+            row("S2", "b", "网页", "2026-12-25T00:00:00Z"),
+        ]
+        chosen = pending.select_rows(prior, {"S1": "a"*64, "S2": "b"*64}, ["S1"], ["App"])
+        self.assertEqual(chosen, {"S1": "a"*64})
+        fresh = [row("S1", "a", "App", "2026-12-26T00:00:00Z")]
+        self.assertEqual(pending.merge_rows(prior, chosen, fresh), [fresh[0], prior[1]])
+        self.assertEqual([e["id"] for e in pending.events(fresh)], ["S1"])
+        with self.assertRaises(ValueError):
+            pending.select_rows(prior, {"S1": "a"*64, "S2": "b"*64}, ["passed"], [])
+        with self.assertRaises(ValueError):
+            pending.merge_rows(prior, chosen, [row("S1", "c", "App")])
