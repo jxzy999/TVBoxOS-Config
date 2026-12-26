@@ -9366,3 +9366,9 @@ L19-S026,12da1292756c21d11eaaafcc46ab7b200d8a0c676fd0e385bbebb5b822dd5bf7,2026-1
 L19-S027,39e1b476be6955efaf50fe0c74f7afd6052dfe1773bbf3234fd49ac689133908,2026-12-26T13:27:22Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行,插件逐项检查,078-linux-dex
 L19-S028,8f9145685664f4d78136fd74b5f6dc8bf40729249ea9997c49ea09f6eea528ca,2026-12-26T13:27:22Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行,插件逐项检查,078-linux-dex
 L19-S029,d9e1e914fba017f4ed9899ee3b232a5b5d2cff1bc27b474fb93985d5d1ebd656,2026-12-26T13:27:22Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行,插件逐项检查,078-linux-dex
+L19-S030,88317e1a3d803858abe12cdc51199e561d221f960a82c8b7135422979fec8000,2026-12-26T13:27:23Z,Linux 隔离,入口中断 / ExceptionInInitializerError / 未执行 / 未执行 / 未执行,插件逐项检查,079-linux-dex
+L19-S031,ca7adf762bb880e5cb0ed93a22f5de1dfb760b1fd6df1ac2266b6fd2894158ee,2026-12-26T13:27:23Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,079-linux-dex
+L19-S034,9ee3e1f965394dca871e9803d63a50ee59e2ac4fca082c70f3e6200f52d35bba,2026-12-26T13:27:23Z,Linux 隔离,入口中断 / ClassNotFoundException / 未执行 / 未执行 / 未执行,插件逐项检查,079-linux-dex
+L19-S035,b2c4f272c7e1cdcf3b8fa4a6b89bcbdace0097ef1b139db9f664ba9fe6213302,2026-12-26T13:27:23Z,Linux 隔离,入口中断 / ClassNotFoundException / 未执行 / 未执行 / 未执行,插件逐项检查,079-linux-dex
+L19-S036,064cf564e2b3598573bf4b0b581db6a92a22ad74dd5dd7751379cefa3fb05383,2026-12-26T13:27:23Z,Linux 隔离,入口中断 / ClassNotFoundException / 未执行 / 未执行 / 未执行,插件逐项检查,079-linux-dex
+L19-S037,72f279d59dc6985ad39f089732e21386a56312e857a0327505e80aa3c065d500,2026-12-26T13:27:24Z,Linux 隔离,入口中断 / ClassNotFoundException / 未执行 / 未执行 / 未执行,插件逐项检查,079-linux-dex
