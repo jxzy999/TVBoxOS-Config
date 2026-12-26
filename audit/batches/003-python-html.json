@@ -1,0 +1,432 @@
+{
+  "batch": "003-python-html",
+  "entries": [
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T13:12:02Z",
+      "attempts": [],
+      "hash": "acdcb85565931d0baa032a17bf3f2cc0e3b1295410d8a53352a8d4a3f971e42b",
+      "id": "L07-S043",
+      "mode": "离线重放",
+      "planHash": "cbf603051cd1b365c643aeae8cfec6b18bbdb29ddafff9a426e0112efb20df90",
+      "reason": "复用同站故事分类和首条样本，公开详情给出视频链接，共用媒体返回503",
+      "route": "直连候选",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 54,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 54,
+          "status": "OK"
+        },
+        "manifest": {
+          "status": "HTTP_503"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "direct": 1,
+          "status": "DIRECT_CANDIDATE"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T13:12:02Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T12:51:44Z",
+          "status": "DNS_ERROR",
+          "target": "e0091512d7d151e32021c67990cbe3f4e871eb3eac34371987a2908fbd554ef5"
+        },
+        {
+          "at": "2026-12-26T13:10:35Z",
+          "status": "ROBOTS_DNS_ERROR",
+          "target": "bb1c16492b973f172fa70ef99bfd9df2c01cc80eed24a8cac58b640fb0a2bf0f"
+        }
+      ],
+      "hash": "f50e62b774e7c485ceafc36ca8709abd4381a89ff075a5acd2ea8f70f0cee05c",
+      "id": "L12-S056",
+      "mode": "Linux 联网",
+      "planHash": "30ae1fa00843d59f283d8c18ed82d4a5c8906357f750b13afde931c6fb5600f6",
+      "reason": "已从缓存提取首页列表，复用同站失败记录，站点访问规则域名解析失败",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "status": "OFFLINE_MISS"
+        },
+        "detail": {
+          "status": "OFFLINE_MISS"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 1,
+          "count": 98,
+          "status": "OK"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "status": "SKIPPED"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T13:12:02Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T12:51:49Z",
+          "status": "OK",
+          "target": "6099ed91cddc72c874fee9958d34afd794f0250894c18897b87a16652e541ecc"
+        },
+        {
+          "at": "2026-12-26T12:51:49Z",
+          "status": "OK",
+          "target": "2f18991a894ae0b889b82a5e56eb988aa522450726d347ee6f00e45509853955"
+        },
+        {
+          "at": "2026-12-26T12:51:56Z",
+          "status": "OK",
+          "target": "dec84f8ea8c8da427557453f2915759a54f137c9479afa748e03248bebcf8508"
+        }
+      ],
+      "hash": "e47c9e25ea70ccb133ddb82e3eb62520147786da9eda890cac33f6c4a90f1900",
+      "id": "L12-S057",
+      "mode": "Linux 隔离",
+      "planHash": "d8bb0b900daea1e0dba0c57c6e7f96cc3de0b54a7f7a1c2521153a59ffcc8f36",
+      "reason": "浏览器离线执行播放页，未发现可用视频元素地址，未加载外部脚本",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 24,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 29,
+          "status": "OK"
+        },
+        "manifest": {
+          "status": "OFFLINE_DOM_NO_MEDIA"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "direct": 0,
+          "status": "BROWSER_REQUIRED"
+        },
+        "search": {
+          "count": 10,
+          "matched": 10,
+          "status": "OK"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T13:12:02Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T12:52:23Z",
+          "status": "OK",
+          "target": "4b80def7b6882366ffb01ac633f5882585b014858f99c3f1f1d726698fd0bce5"
+        },
+        {
+          "at": "2026-12-26T12:53:02Z",
+          "status": "HTTP_503",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        },
+        {
+          "at": "2026-12-26T12:53:58Z",
+          "status": "TIMEOUT",
+          "target": "b0e77d39ae770ff069d047331ee763be9adcdcb4ec0992999bf597f4855ce026"
+        },
+        {
+          "at": "2026-12-26T12:54:11Z",
+          "status": "HTTP_503",
+          "target": "a6787783efd9c321b85cd2cb0dbe4ab620238e52638765624ce6c061aa3789f0"
+        },
+        {
+          "at": "2026-12-26T13:10:40Z",
+          "status": "HTTP_503",
+          "target": "4df7597e371f7f7de467f9b30de70d4388f59c0cc8da6d5fb0d312c08ec65072"
+        }
+      ],
+      "hash": "d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b",
+      "id": "L12-S097",
+      "mode": "Linux 联网",
+      "planHash": "cbf603051cd1b365c643aeae8cfec6b18bbdb29ddafff9a426e0112efb20df90",
+      "reason": "故事分类可解析，三个免费样本返回503或超时，首条复验仍为503",
+      "route": "直连候选",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 54,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 54,
+          "status": "OK"
+        },
+        "manifest": {
+          "status": "HTTP_503"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "direct": 1,
+          "status": "DIRECT_CANDIDATE"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T13:12:02Z",
+      "attempts": [],
+      "hash": "32fcf92f7edb4717a1adabeac1006d679f98119f2afdc49da930821442489e50",
+      "id": "L13-S065",
+      "mode": "离线重放",
+      "planHash": "30ae1fa00843d59f283d8c18ed82d4a5c8906357f750b13afde931c6fb5600f6",
+      "reason": "已从缓存提取首页列表，复用同站失败记录，站点访问规则域名解析失败",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "status": "OFFLINE_MISS"
+        },
+        "detail": {
+          "status": "OFFLINE_MISS"
+        },
+        "episode": {
+          "status": "SKIPPED"
+        },
+        "home": {
+          "classes": 1,
+          "count": 98,
+          "status": "OK"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "status": "SKIPPED"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T13:12:03Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T12:51:58Z",
+          "status": "OK",
+          "target": "5b080edee4800b14fabb147cb4279020ea492129cf36e6e0a2032e34276ea755"
+        },
+        {
+          "at": "2026-12-26T12:52:04Z",
+          "status": "OK",
+          "target": "09e6bea165678c506ebea2423ad8bdd158e65886e763d83092c53c2f82990c8d"
+        }
+      ],
+      "hash": "eb0a074300da5d8d0a12401d30c7dcc10a2667258a3c2d30625dd4fa784812d8",
+      "id": "L14-S090",
+      "mode": "Linux 隔离",
+      "planHash": "03d81e62d629714039643d6bd559aa28c29a444d1f15a9eb88c467516ca3a434",
+      "reason": "浏览器离线执行播放页，未发现可用视频元素地址，未加载外部脚本",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 39,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 42,
+          "status": "OK"
+        },
+        "manifest": {
+          "status": "OFFLINE_DOM_NO_MEDIA"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "direct": 0,
+          "status": "BROWSER_REQUIRED"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T13:12:03Z",
+      "attempts": [],
+      "hash": "607e51e25532b038f28794342f833dad888e7ced777dd233b1471b455a7fd32a",
+      "id": "L15-S002",
+      "mode": "离线重放",
+      "planHash": "cbf603051cd1b365c643aeae8cfec6b18bbdb29ddafff9a426e0112efb20df90",
+      "reason": "复用同站故事分类和首条样本，公开详情给出视频链接，共用媒体返回503",
+      "route": "直连候选",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 54,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 54,
+          "status": "OK"
+        },
+        "manifest": {
+          "status": "HTTP_503"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "direct": 1,
+          "status": "DIRECT_CANDIDATE"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "html.public",
+      "at": "2026-12-26T13:12:03Z",
+      "attempts": [],
+      "hash": "258a50e6430f724f5239640576ce46a4501211e324567f164b77a15613cb6701",
+      "id": "L15-S003",
+      "mode": "离线重放",
+      "planHash": "cbf603051cd1b365c643aeae8cfec6b18bbdb29ddafff9a426e0112efb20df90",
+      "reason": "复用同站故事分类和首条样本，公开详情给出视频链接，共用媒体返回503",
+      "route": "直连候选",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "count": 54,
+          "status": "OK"
+        },
+        "detail": {
+          "count": 1,
+          "episodes": 1,
+          "status": "OK"
+        },
+        "episode": {
+          "count": 1,
+          "status": "OK"
+        },
+        "home": {
+          "classes": 1,
+          "count": 54,
+          "status": "OK"
+        },
+        "manifest": {
+          "status": "HTTP_503"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "resolve": {
+          "direct": 1,
+          "status": "DIRECT_CANDIDATE"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    }
+  ],
+  "version": 1
+}
