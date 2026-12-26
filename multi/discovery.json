@@ -1,5 +1,5 @@
 {
-  "date_utc": "2026-12-26T18:51:59Z",
+  "date_utc": "2026-12-26T19:05:18Z",
   "scope": "公开项目搜索。只统计候选目录，不代表配置有效或视频可播。",
   "projects": 9497,
   "platforms": {
@@ -28,13 +28,13 @@
       "candidate_projects": 584,
       "directory_status": {
         "HTTP_404": 4,
-        "OK": 305,
-        "PENDING": 275
+        "OK": 499,
+        "PENDING": 81
       },
-      "candidate_files_found_in": 299
+      "candidate_files_found_in": 489
     }
   },
-  "seed_documents": 8648,
-  "seed_projects_or_hosts": 2857,
+  "seed_documents": 9661,
+  "seed_projects_or_hosts": 3213,
   "project_aliases_redacted": 36
 }
