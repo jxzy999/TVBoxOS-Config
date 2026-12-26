@@ -189,8 +189,10 @@ def _wait(bundle, offset, stage, timeout):
     raise TimeoutError("WAIT_" + stage.upper())
 
 
-def run(bundle, serial):
-    """Replay one cached sample and return only the last new X3 process session."""
+def run(bundle, serial, *, observation_seconds=45):
+    """Keep the HTTP replay alive through startup and any player handoff."""
+    if type(observation_seconds) is not int or not 17 <= observation_seconds <= 120:
+        raise ValueError("INVALID_OBSERVATION_WINDOW")
     if (
         bundle.base != _BASE
         or not isinstance(bundle.title, str)
@@ -255,6 +257,8 @@ def run(bundle, serial):
         _tap(serial, bundle.title.strip())
         _tap(serial)
         _wait(bundle, offset, "segment", 55)
-        sleep(17)
+        # ARM software decoding may take over 20 s to produce a first frame.
+        # Closing the server at 17 s turns later retries into artificial I/O errors.
+        sleep(observation_seconds)
         _offline(serial)
         return _session(_records(serial), previous)

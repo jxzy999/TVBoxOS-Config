@@ -135,6 +135,15 @@ class DriverTest(unittest.TestCase):
             if not expected:
                 h.send_error.assert_called_once_with(403)
 
+    def test_replay_window_covers_late_startup(self):
+        for seconds in (0, 16, 121, True, 2.5):
+            with self.assertRaisesRegex(ValueError, "INVALID_OBSERVATION_WINDOW"):
+                driver.run(self.bundle, SERIAL, observation_seconds=seconds)
+        self.adb.assert_not_called()
+        before = self.now
+        self.assertEqual(driver.run(self.bundle, SERIAL, observation_seconds=60), NEW)
+        self.assertGreaterEqual(self.now - before, 60)
+
     def test_refuses_unsafe_targets_before_adb(self):
         for value in (None, "5558", "emulator-12345", "emulator-5558\n", "emulator-１２３４"):
             with self.assertRaisesRegex(ValueError, "EMULATOR_REQUIRED"):

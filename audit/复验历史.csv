@@ -10325,3 +10325,13 @@ L08-S030,939055e1a5b6660a2638c863851dda52947b7bd371e0d12a97e0b0e1e381513a,2026-1
 L12-S060,ba75fd707ce75a4c8939aeb5b98c41f08cfa4c1c1d11d5f175c1830dd35dc0de,2026-12-26T14:18:49Z,Linux 联网,原插件与草稿均有十一个分类，按公开目录构造推荐分类和搜索，两次域名解析失败,适配/public.catalog,164-public-catalog
 L12-S063,82729edcd35e5dfac84d0e2eb9e6c21fdbbee5a8c7716fd8d6f6e43edf59b0cc,2026-12-26T14:18:49Z,Linux 联网,六个本地分类，原插件的推荐分类和搜索均指向同一主机，访问规则禁止，未访问内容,适配/public.catalog,164-public-catalog
 L12-S108,b5bda9567df1d96143fd69692a59fa502061ae011061be8cad3bd933dd083297,2026-12-26T14:18:49Z,Linux 联网,八个急救分类与原插件一致，公开目录的访问规则两次域名解析失败，尚未取得列表,适配/public.catalog,164-public-catalog
+L05-S013,11746a5075eaeaf847d9447f180232ab2ef40f97db2213bd32db8f2511f6f436,2026-12-26T14:27:52.414000Z,Android 模拟器,REPLAY_RENDERED,既有 CMS 对照/实际渲染,165-android-contrast
+L05-S051,39e3b3e0526a5870c62da89daa2659f004c8a3262f9489fd7ae297fc8ed39490,2026-12-26T14:29:59.555000Z,Android 模拟器,INCOMPLETE,既有 CMS 对照/取得分片,165-android-contrast
+L05-S051,39e3b3e0526a5870c62da89daa2659f004c8a3262f9489fd7ae297fc8ed39490,2026-12-26T14:33:43.571000Z,Android 模拟器,REPLAY_RENDERED,既有 CMS 对照/实际渲染,165-android-contrast
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:34:31Z,Android 模拟器,PYTHON_INIT_INTERRUPTED,Python 冷启动/初始化,165-android-contrast
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:37:52Z,Android 模拟器,PYTHON_INIT_INTERRUPTED,Python 冷启动/初始化,165-android-contrast
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T14:39:18Z,Android 模拟器,TIMEOUT,Python 转换草稿/媒体请求,165-android-contrast
+L07-S017,25fb976d863130aeddc9fb9297fd86c2839d6430f5809d2efd1e7e1ba6453f76,2026-12-26T14:41:58.479000Z,Android 模拟器,ISOLATED_HOME_ERROR,上游原始安卓插件/首页,165-android-contrast
+L07-S017,25fb976d863130aeddc9fb9297fd86c2839d6430f5809d2efd1e7e1ba6453f76,2026-12-26T14:43:24.330000Z,Android 模拟器,ISOLATED_EMPTY,上游原始安卓插件/搜索,165-android-contrast
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:44:28Z,Android 模拟器,PYTHON_INIT_INTERRUPTED,Python 冷启动/初始化,165-android-contrast
+L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:45:28Z,Android 模拟器,HTTP_404,Python 转换草稿/媒体请求,165-android-contrast
