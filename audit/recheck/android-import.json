@@ -1,0 +1,35 @@
+{
+  "app": "TVBox X3",
+  "versionName": "1.1.5",
+  "versionCode": 7,
+  "apkSHA256": "59c5da534477a33339373095e1c1f8d9233d1a8319746dbb72afbac3ec5a13c4",
+  "api": 23,
+  "abi": "armeabi-v7a",
+  "test": "Import both addresses through Settings dialog, press Confirm then Back, check Home and compare app private cached configuration JSON to supplied files with relative live path resolved",
+  "externalRoutes": "No IPv4/IPv6 routes before installation or during test. Local loopback only over adb reverse and forward.",
+  "onlinePlaybackTested": false,
+  "results": [
+    {
+      "edition": "expanded",
+      "siteCount": 18,
+      "requestUTC": "2026-12-26T05:26:11+00:00",
+      "serverFileBytes": 4493,
+      "serverFileSHA256": "0ea7830f6b6a81829113e7cbb2925c16c7f2022709d9afe05960f08b8b839f25",
+      "privateCacheSHA256": "43760610de6d673bdb3294e181599ce472d18e33021002b7b62141016ff8db73",
+      "cacheExactlyMatchesResolvedConfig": true,
+      "liveRelativeAddressResolved": true,
+      "homepageShowsFirstSourceName": true
+    },
+    {
+      "edition": "strict",
+      "siteCount": 8,
+      "requestUTC": "2026-12-26T05:26:55+00:00",
+      "serverFileBytes": 2070,
+      "serverFileSHA256": "9a2cc94d907d8f1845960f8942c3235fda92b75bcb61c831c0dd0d1e10324cd8",
+      "privateCacheSHA256": "1e45e9fbf2a71b97e2711655e637ebc4aa4dab3917a5bef7d75e6bbd028b5f74",
+      "cacheExactlyMatchesResolvedConfig": true,
+      "liveRelativeAddressResolved": true,
+      "homepageShowsFirstSourceName": true
+    }
+  ]
+}

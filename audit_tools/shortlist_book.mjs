@@ -55,7 +55,19 @@ const workbook = Workbook.create();
 const font = (color, bold=false, size=10) => ({name:"Arial",size,color,bold});
 const muted = "#4A6376";
 const ink = "#142F46";
-const definitions = [
+// Re-use the same layout and escaping for the per-site recheck ledger.
+const recheck = process.argv.includes("--recheck");
+const definitions = recheck ? [
+    ["picks","点播试用","X3 点播候选","#135665",
+        "按站点分开记录播放清单与目录检查。两档都没有经过真机连续播放验收，直播频道另外计数。",
+        [["清单两测通过","入选分级","清单两测通过"],["仅目录与直链","入选分级","仅目录与直链"]]],
+    ["sites","逐站复核","非网盘条目","#174569",
+        "横向查看原站、Unix 规则与安卓离线结果。空白表示未到该步或不适用。用时含共享加载与排队。",
+        [["安卓插件","接入方式","安卓插件"],["原站有响应","原站核验","原站有响应"],["调用超时","本轮执行结果","调用超时"]]],
+    ["drive","网盘单列","网盘与疑似授权入口","#854820",
+        "按名称、服务域名、接口和配置参数归类。保留每个上游编号，跳过运行、推荐和合并。",
+        [["疑似网盘聚合","判定依据","疑似网盘聚合（待复核）"]]],
+] : [
     ["picks","优先候选","X3 线路精筛","#174569",
         "目录至少两轮成功，HLS 清单两次均可解析。按顺序复核首帧、连续播放和错误日志。",
         [["点播站点","类型","点播站点"],["直播频道","类型","直播频道"]]],
@@ -82,6 +94,7 @@ function width(key, data) {
     const minimum = Math.max(98,measure(key)+47);
     if (/指纹|SHA256/i.test(key)) return Math.max(minimum, 320);
     if (/条目ID|编号/.test(key)) return Math.max(minimum, 132);
+    if (recheck && /本轮执行结果|原站核验/.test(key)) return Math.max(minimum,225);
     if (/名称/.test(key)) return Math.max(minimum, 225);
     if (key==="判定依据") return Math.max(minimum,270);
     if (key==="实播状态") return Math.max(minimum,132);
@@ -92,6 +105,7 @@ function typed(key, value) {
     if (!value) return null;
     if (key==="目录成功" && /^[0-3]\/3$/.test(value)) return Number(value[0]);
     if (/^(?:URL|API|网址|原始地址|播放地址|口令|密钥|凭据)$/i.test(key)) return "[已隐藏]";
+    if (/分类数$/.test(key) && /^\d+$/.test(value)) return Number(value);
     if (!/ID|指纹|编号|SHA|名称|分组|去重组|分类|标签|画质|网址|状态/i.test(key)
         && /^\d{1,12}(?:\.\d+)?$/.test(value)) return Number(value);
     return clean(value);
@@ -144,6 +158,7 @@ function build(sheet, def, keys, data) {
         sheet.getCell(1,target).format.font=font(muted,true);
         cell.formulas=[["=COUNTIFS("+col+(heading+1)+":"+col+end+","+criteria+")"]];
         cell.format.font=font(accent,true,14);
+        cell.format.horizontalAlignment="center";
         cell.setNumberFormat("#,##0");
         tests.push([cell,expected,file+" "+label]);
     }
@@ -157,6 +172,7 @@ function build(sheet, def, keys, data) {
     else sheet.getRange("B5").values=[[0]];
     sheet.getRange("B5").setNumberFormat('#,##0" 条"');
     sheet.getRange("B5").format.font=font(accent,true,11);
+    sheet.getRange("B5").format.horizontalAlignment="center";
     if (keys.length>=3) {
         sheet.getRange("C5").values=[["未实播"]];
         sheet.getRange("C5").format.font=font("#90431E",true);
@@ -185,7 +201,7 @@ function build(sheet, def, keys, data) {
             const numeric=data.some(r=>typeof r[j]==="number");
             if(numeric) {
                 cells.setNumberFormat(key==="目录成功"?'0"/3"':data.some(r=>typeof r[j]==="number"&&!Number.isInteger(r[j]))?"#,##0.00":"#,##0");
-                cells.format.horizontalAlignment="right";
+                cells.format.horizontalAlignment="center";
             } else {
                 cells.setNumberFormat("@");
                 cells.format.horizontalAlignment="left";
@@ -229,6 +245,19 @@ for (const def of definitions) {
 }
 // Reconcile the shortlist with evidence IDs, not with display names. One
 // playlist may contribute several channels, so compare frequencies per ID.
+if (recheck) {
+    const [picks,sites,drive] = loaded.map(({keys,data})=>
+        data.map(row=>Object.fromEntries(keys.map((k,j)=>[k,row[j]]))));
+    const byId = new Map(sites.map(r=>[r.条目ID,r]));
+    assert.equal(new Set([...sites,...drive].map(r=>r.条目ID)).size,sites.length+drive.length);
+    assert.equal(new Set(picks.map(r=>r.条目ID)).size,picks.length);
+    assert.deepEqual(new Set(picks.map(r=>r.条目ID)),new Set(sites.filter(r=>
+        ["清单两测通过","仅目录与直链"].includes(r.入选分级)).map(r=>r.条目ID)));
+    for(const r of picks) {
+        assert.equal(byId.get(r.条目ID).入选分级,r.入选分级);
+        if (r.入选分级==="清单两测通过") assert(r.清单两测通过 > 0);
+    }
+} else {
 const [picks,drive,sites,metadata] = loaded.map(({keys,data})=>
     data.map(row=>Object.fromEntries(keys.map((k,j)=>[k,row[j]]))));
 const excluded = new Set(drive.map(row=>row.条目ID));
@@ -255,6 +284,7 @@ if (picks.length) {
         assert.equal(tests[0][0].values[0][0],tests[0][1]+(value==="点播站点"?-1:1));
         sample.values=[[value]];
     }
+}
 }
 workbook.recalculate();
 for (const [cell,expected,label] of tests) assert.equal(cell.values[0][0],expected,label);

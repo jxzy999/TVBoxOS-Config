@@ -1,0 +1,19 @@
+{
+  "checked": 24,
+  "derived": 5,
+  "detailMatches": 39,
+  "details": 40,
+  "expanded": {
+    "channels": 47,
+    "self": 2,
+    "vod": 18
+  },
+  "merged": 2,
+  "newSamples": 18,
+  "newTwice": 15,
+  "strict": {
+    "channels": 47,
+    "self": 2,
+    "vod": 8
+  }
+}

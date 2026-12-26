@@ -42,6 +42,8 @@ def drive_class(item):
         return "网盘入口或盘搜标识"
     if re.search(r'(?i)"(?:cloud[-_]?drive|quark|baidupan|alipan|aliyundrive|ucdrive|yunpan)"\s*:', detail):
         return "配置含网盘依赖（含混合线路）"
+    if re.search(r'(?i)[?&]type=(?:dquark|quark|baidupan|alipan)(?=[&#"\s]|$)', detail):
+        return "疑似网盘参数（待复核）"
     if REVIEW_API.search(api):
         return "疑似网盘聚合（待复核）"
     return ""

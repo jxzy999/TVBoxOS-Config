@@ -19,6 +19,7 @@ import java.util.concurrent.*;
 /** No permissions, no accounts, disposable offline emulator only. */
 public class Check extends Activity {
     TextView view;
+    int budgetMs;
     ClassLoader host;
     final ExecutorService pool = Executors.newCachedThreadPool();
     private void status(String text) { runOnUiThread(() -> view.setText("X3    ·    API 23    /    Offline QA\n\n" + text)); }
@@ -45,9 +46,15 @@ public class Check extends Activity {
         }
     }
 
+    // A cancelled task can still return. Snapshot and mutate its JSON under the
+    // same lock, without holding it while an untrusted invocation is running.
+    static void field(JSONObject obj,String k,Object v) throws JSONException {
+        synchronized (obj) { obj.put(k,v); }
+    }
+
     void record(JSONObject obj) throws Exception {
         try (OutputStream stream = openFileOutput("events", MODE_APPEND)) {
-            stream.write((obj.toString()+"\n").getBytes("UTF-8"));
+            synchronized (obj) { stream.write((obj.toString()+"\n").getBytes("UTF-8")); }
         }
     }
 
@@ -133,18 +140,53 @@ public class Check extends Activity {
         Class<?> base=host.loadClass("com.github.catvod.crawler.Spider");
         String api=site.getString("api").substring(4);
         Object spider=base.cast(loader.loadClass("com.github.catvod.spider."+api).newInstance());
-        result.put("entry","OK");
+        field(result,"entry","OK");
         try {base.getField("siteKey").set(spider,site.optString("key"));} catch(NoSuchFieldException ignored) {}
         Class<?> apiClass=host.loadClass("com.github.catvod.crawler.SpiderApi");
         try { base.getMethod("initApi",apiClass).invoke(spider,apiClass.newInstance()); }
         catch (NoSuchMethodException ignored) {}
         base.getMethod("init",Context.class,String.class).invoke(spider,getApplicationContext(),site.optString("ext"));
-        result.put("init","OK");
-        try {result.put("home",data(base.getMethod("homeContent",boolean.class).invoke(spider,true)));}
-        catch(Throwable e){ result.put("home",reason(e)); }
-        try {result.put("search",data(base.getMethod("searchContent",String.class,boolean.class).invoke(spider,"自然",false)));}
-        catch(Throwable e){ result.put("search",reason(e)); }
-        try {base.getMethod("destroy").invoke(spider);} catch(Throwable ignored) {}
+        field(result,"init","OK");
+        try {
+            JSONObject home=query(base,spider,result,"home","homeContent",new Class[]{boolean.class},true);
+            JSONObject recent=query(base,spider,result,"recent","homeVideoContent",new Class[]{});
+            JSONObject search=query(base,spider,result,"search","searchContent",new Class[]{String.class,boolean.class},"自然",false);
+            String category=first(home,"class","type_id");
+            JSONObject page=null;
+            if (!category.isEmpty()) {
+                page=query(base,spider,result,"category","categoryContent",
+                        new Class[]{String.class,String.class,boolean.class,HashMap.class},category,"1",false,new HashMap<String,String>());
+            }
+            for (JSONObject source:new JSONObject[]{home,recent,page,search}) {
+                String id=first(source,"list","vod_id");
+                if (id.isEmpty()) continue;
+                JSONObject detail=query(base,spider,result,"detail","detailContent",new Class[]{List.class},Collections.singletonList(id));
+                field(result,"hasEpisodes",!first(detail,"list","vod_play_url").isEmpty());
+                break;
+            }
+        } finally {
+            try {base.getMethod("destroy").invoke(spider);} catch(Throwable ignored) {}
+        }
+    }
+
+    // Pass only real returned IDs to the next stage. Never export titles, ids or media URLs.
+    static String first(JSONObject doc,String array,String field) {
+        JSONArray rows=doc==null?null:doc.optJSONArray(array);
+        JSONObject row=rows==null?null:rows.optJSONObject(0);
+        return row==null||row.isNull(field)?"":row.optString(field,"").trim();
+    }
+
+    static JSONObject query(Class<?> base,Object spider,JSONObject result,String key,String method,
+                            Class<?>[] types,Object... args) throws Exception {
+        try {
+            Object raw=base.getMethod(method,types).invoke(spider,args);
+            String status=data(raw);
+            field(result,key,status);
+            if ("ROWS".equals(status)) return new JSONObject(raw.toString());
+        } catch (Throwable e) {
+            field(result,key,reason(e));
+        }
+        return null;
     }
 
     // Keep a small, bounded set of independent spiders in flight. No media or network calls.
@@ -154,7 +196,7 @@ public class Check extends Activity {
         long now=SystemClock.elapsedRealtime();
         for (JSONObject row:rows) {
             String id=row.getString("id");
-            JSONObject r=new JSONObject().put("id",id).put("phase","runtime")
+            JSONObject r=new JSONObject().put("id",id).put("phase","runtime").put("budgetMs",budgetMs)
                     .put("hash",row.getString("hash")).put("dep",row.getString("dep"));
             if (results.isEmpty() && loaded.has("packageInit"))
                 r.put("packageInit",loaded.getString("packageInit"));
@@ -162,16 +204,20 @@ public class Check extends Activity {
             results.add(r);
             tasks.add(pool.submit(() -> {
                 try {runSite(loader,row.getJSONObject("data"),r);}
-                catch(Throwable e){try {r.put("error",reason(e));} catch(Exception ignored) {}}
+                catch(Throwable e){try {field(r,"error",reason(e));} catch(Exception ignored) {}}
             }));
         }
         for (int i=0;i<tasks.size();i++) {
             Future<?> task=tasks.get(i);
             JSONObject r=results.get(i);
-            try {task.get(Math.max(1,3000+now-SystemClock.elapsedRealtime()),TimeUnit.MILLISECONDS);}
+            try {task.get(Math.max(1,budgetMs+now-SystemClock.elapsedRealtime()),TimeUnit.MILLISECONDS);}
             catch (TimeoutException e) {
                 task.cancel(true);
-                r.put("error","TIMEOUT");
+                synchronized(r) {
+                    r.put("error","TIMEOUT");
+                    record(r.put("ms",SystemClock.elapsedRealtime()-(i==0?firstStart:now)));
+                }
+                continue;
             }
             record(r.put("ms",SystemClock.elapsedRealtime()-(i==0?firstStart:now)));
         }
@@ -181,6 +227,10 @@ public class Check extends Activity {
         String group=getIntent().getStringExtra("group");
         boolean runtime=group!=null;
         int offset=getIntent().getIntExtra("offset",0), ix=0;
+        budgetMs=Math.min(30000,Math.max(1000,getIntent().getIntExtra("budget",3000)));
+        String filter=getIntent().getStringExtra("only");
+        Set<String> only=new HashSet<>();
+        if (filter!=null) only.addAll(Arrays.asList(filter.split(",")));
         int width=Math.min(8,Math.max(1,getIntent().getIntExtra("batch",1)));
         List<JSONObject> pending=new ArrayList<>();
         JSONObject loaded=new JSONObject();
@@ -192,7 +242,8 @@ public class Check extends Activity {
         }
         for (String line:read("items").split("\n")) {
             JSONObject row=new JSONObject(line);
-            if (runtime && !group.equals(row.optString("dep"))) continue;
+            if (runtime && (!"DEX".equals(row.optString("state")) || !group.equals(row.optString("dep")))) continue;
+            if (runtime && !only.isEmpty() && !only.contains(row.getString("id"))) continue;
             if (ix++ < offset) continue;
             String id=row.getString("id");
             if(runtime && width>1) {
@@ -219,17 +270,17 @@ public class Check extends Activity {
             } else {
                 status("Plugin   "+ix+"     "+id);
                 record(new JSONObject().put("id",id).put("phase","start"));
-                result.put("phase","runtime").put("dep",group);
+                result.put("phase","runtime").put("budgetMs",budgetMs).put("dep",group);
                 if (loader==null) loader=load(group,result);
                 final ClassLoader cl=loader;
                 Future<?> f=pool.submit(() -> {
                     try {runSite(cl,row.getJSONObject("data"),result);}
-                    catch(Throwable e){try {result.put("error",reason(e));} catch (Exception ignored) {}}
+                    catch(Throwable e){try {field(result,"error",reason(e));} catch (Exception ignored) {}}
                 });
-                try {f.get(3,TimeUnit.SECONDS);}
+                try {f.get(budgetMs,TimeUnit.MILLISECONDS);}
                 catch (TimeoutException e) {
                     f.cancel(true);
-                    record(result.put("error","TIMEOUT").put("ms",SystemClock.elapsedRealtime()-start));
+                    synchronized(result) { record(result.put("error","TIMEOUT").put("ms",SystemClock.elapsedRealtime()-start)); }
                     status("TIMEOUT   "+id);
                     return;
                 }

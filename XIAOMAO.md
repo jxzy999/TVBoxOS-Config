@@ -1,6 +1,6 @@
 # 给小毛的任务说明
 
-[Unix 并行精筛与网盘分类](audit/Unix精筛.md)适用于日常筛选。用 `LIMIT=100 sh audit_tools/unix_run.sh --online "$HOME/x3-runs/$(date +%Y%m%d-%H%M%S)"` 在新目录生成候选表和预览。网盘授权类单独归档，不测速、不推荐、不合并。完整的历史隔离结果保留备查。
+[Unix 插件复核流程](audit/Unix精选.md)使用 Python 3.11+ 和 lxml。运行 `PLUGINS=1 LIMIT=100 sh audit_tools/unix_run.sh --online "$HOME/x3-runs/$(date +%Y%m%d-%H%M%S)"` 生成逐站表和两档本地试用配置。检查 `plugins.tsv` 了解缺失阶段。网盘和疑似授权类单列，跳过调用和合并。 分别汇报能还原菜单、能查详情、清单两测通过、实播通过的数量。空白和访问受限不能当作通过。
 
 ## X3 任务
 

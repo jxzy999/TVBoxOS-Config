@@ -1,6 +1,6 @@
 # TVBoxOS-Config
 
-[Unix 并行精筛与网盘分类](audit/Unix精筛.md)适用于日常筛选。用 `LIMIT=100 sh audit_tools/unix_run.sh --online "$HOME/x3-runs/$(date +%Y%m%d-%H%M%S)"` 在新目录生成候选表和预览。网盘授权类单独归档，不测速、不推荐、不合并。完整的历史隔离结果保留备查。
+[Unix 插件复核流程](audit/Unix精选.md)使用 Python 3.11+ 和 lxml。运行 `PLUGINS=1 LIMIT=100 sh audit_tools/unix_run.sh --online "$HOME/x3-runs/$(date +%Y%m%d-%H%M%S)"` 生成逐站表和两档本地试用配置。检查 `plugins.tsv` 了解缺失阶段。网盘和疑似授权类单列，跳过调用和合并。 [最新逐站复核](audit/recheck/README.md)保留 957 个条目，8 站通过清单双测，另 10 站可供试查目录。以下旧版预览与早期数据留作对照。
 
 自动发现视频，读取 [ouomj/my_tvbox](https://github.com/ouomj/my_tvbox) 公布的多仓入口，检查并合并点播站点、直播列表和解析器。支持 GitHub 静态订阅和局域网服务两种用法。
 

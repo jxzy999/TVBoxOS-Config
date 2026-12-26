@@ -1,0 +1,174 @@
+{
+  "checked": 798,
+  "dependencyCount": 19,
+  "dexDistinctSettings": 707,
+  "dexReturned": 760,
+  "dexStarted": 762,
+  "dexStatus": {
+    "入口加载失败": 128,
+    "初始化异常": 222,
+    "初始化成功，未返回列表": 227,
+    "启动后中断": 2,
+    "离线返回分类或列表": 74,
+    "调用超时": 109
+  },
+  "diagnostics": {
+    "DIAGNOSTIC_ONLY": 12
+  },
+  "drive": 159,
+  "entriesFound": 754,
+  "firstStatuses": {
+    "入口加载失败": 128,
+    "初始化异常": 211,
+    "初始化成功，未返回列表": 179,
+    "启动后中断": 2,
+    "离线返回分类或列表": 35,
+    "调用超时": 207
+  },
+  "interrupted": [
+    "L05-S054",
+    "L05-S055"
+  ],
+  "kinds": {
+    "安卓插件": 762,
+    "直接接口": 18,
+    "缺少依赖": 3,
+    "脚本": 15
+  },
+  "listing": {
+    "rows": 111,
+    "sites": 10,
+    "status": {
+      "LISTING": 2,
+      "NO_LISTING": 2,
+      "REQUEST_FAILED": 1,
+      "RESTRICTED": 1,
+      "ROBOTS_DENIED": 1,
+      "ROBOTS_HTTP_409": 1,
+      "ROBOTS_UNREADABLE": 2
+    }
+  },
+  "nonDriveDistinctSettings": 743,
+  "onlinePlaybackConfirmed": 0,
+  "repeated": 207,
+  "scriptStatus": {
+    "AST_PARSED": 1,
+    "HTTP_302": 1,
+    "HTTP_404": 1,
+    "HTTP_POLICY": 1,
+    "IMPORT_UNRESOLVED": 1,
+    "LOAD_ERROR": 12,
+    "OFFLINE_CLASSES": 1
+  },
+  "tiers": {
+    "仅目录与直链": 10,
+    "暂不收录": 2,
+    "未收录": 774,
+    "清单两测通过": 8,
+    "相同入口或响应": 3,
+    "缺少直链复核": 1
+  },
+  "timeoutsFirst": 207,
+  "timeoutsRecovered": 98,
+  "total": 957,
+  "unixBili": {
+    "groups": 1835,
+    "listing": {
+      "POLICY_EXCLUDED": 52
+    },
+    "sites": 108,
+    "status": {
+      "HOME_CATEGORIES": 64,
+      "HTTP_302": 5,
+      "HTTP_404": 1,
+      "NON_JSON": 1,
+      "NO_PUBLIC_CATEGORY_DOC": 37
+    },
+    "uniqueIds": 504
+  },
+  "unixDexCompared": 762,
+  "unixScripts": {
+    "countsVsAndroid": {
+      "match": 13
+    },
+    "groups": 103,
+    "sites": 15,
+    "status": {
+      "PYTHON_SKIPPED": 1,
+      "RULE_AST_ERROR": 1,
+      "STATIC_HOME": 1,
+      "STATIC_RULE": 11,
+      "STATIC_RULE_ZLIB": 1
+    }
+  },
+  "unixTemplate": {
+    "detailRows": 2,
+    "direct": 0,
+    "episodes": 34,
+    "rows": 181,
+    "sites": 15
+  },
+  "web": {
+    "configuration": {
+      "JSON": 75,
+      "NON_JSON": 1,
+      "REQUEST_FAILED": 1
+    },
+    "online": true,
+    "planDigest": "b7ee6303f232274e44dfaf4f6184dc9639e2dcbf4d23f956260e8a3bf08feb7c",
+    "plannedSites": 132,
+    "plannedUrls": 96,
+    "requests": {
+      "DNS_RESTRICTED": 1,
+      "HTTP_301": 6,
+      "HTTP_302": 5,
+      "HTTP_307": 4,
+      "HTTP_400": 1,
+      "HTTP_403": 7,
+      "HTTP_404": 3,
+      "HTTP_500": 1,
+      "HTTP_502": 3,
+      "HTTP_503": 5,
+      "HTTP_522": 2,
+      "HTTP_523": 1,
+      "REQUEST_FAILED": 21,
+      "RESPONSE": 36
+    },
+    "reused": 71,
+    "sites": 780,
+    "status": {
+      "NOT_REQUESTED": 648,
+      "NO_RESPONSE_CONFIRMED": 96,
+      "RESPONSE": 36
+    },
+    "tags": {
+      "API": 1,
+      "BASE": 149,
+      "CATEGORY": 3,
+      "CATEGORY_TEMPLATE": 7,
+      "CMS_HANDOFF": 6,
+      "CONFIG_REFERENCE": 150,
+      "DEPENDENCY_REFERENCE": 17,
+      "DEX_BASE": 83,
+      "DEX_OTHER_REFERENCES": 83,
+      "DEX_REFERENCES": 114,
+      "EXT": 32,
+      "EXTERNAL_BASE": 9,
+      "FIELD": 30,
+      "INLINE_JSON": 4,
+      "LIVE_PLAYLIST": 3,
+      "NON_ROOT_REFERENCE": 6,
+      "NO_EXPLICIT_SITE": 255,
+      "OPAQUE_EXT": 123,
+      "OTHER_CONTENT": 124,
+      "OTHER_REFERENCES": 31,
+      "OTHER_SCRIPT_REFERENCES": 15,
+      "RESTRICTED": 86,
+      "REVIEW_ONLY": 5,
+      "SCRIPT_BASE": 2,
+      "SCRIPT_TEXT": 15,
+      "SCRIPT_UNAVAILABLE": 2,
+      "TEMPLATE_BASE": 4
+    }
+  }
+}

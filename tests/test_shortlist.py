@@ -17,6 +17,8 @@ class Selection(unittest.TestCase):
             {"ext": {"Cloud-drive": {}}},
             {"api": "csp_Quark"},
             {"api": "csp_MyDriveGuard"},
+            {"api": "https://example.org/vod?type=dquark"},
+            {"ext": "https://example.org/vod?x=1&type=Quark&pg=2"},
             {"ext": "https%3A%2F%2Fpan.quark.cn%2Fs%2Fexample"},
             {"api": "https://pan.baidu.com/s/test"},
             {"name": "百度资源", "ext": {"url": "https://www.alipan.com/s/test"}},
