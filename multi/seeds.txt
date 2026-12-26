@@ -6208,6 +6208,7 @@ https://gitlab.com/htsa66/xiaoyang-tvbox/-/raw/main/tvbox%E5%A4%9A%E4%BB%93%E6%8
 https://gitlab.com/jhzone/tvbox/-/raw/main/tvbox.json
 https://gitlab.com/jhzone1/tvbox/-/raw/main/tvbox.json
 https://gitlab.com/kjrzxu/TVBox/-/raw/main/tvbox.json
+https://gitlab.com/liu673cn/box/-/raw/main/README.md
 https://gitlab.com/liu673cn/box/-/raw/main/dc.json
 https://gitlab.com/lsf425/tvbox/-/raw/main/tvbox1.json
 https://gitlab.com/lsf425/tvbox/-/raw/main/tvboxmuti.json
@@ -6220,6 +6221,7 @@ https://gitlab.com/mullvip1/tvbox/-/raw/main/%E8%87%AA%E7%94%A8%E4%BB%93%E5%BA%9
 https://gitlab.com/nyy6/xd/-/raw/master/source.json
 https://gitlab.com/oupangpang/tvbox/-/raw/main/config.json
 https://gitlab.com/oupangpang/tvbox/-/raw/main/config1.json
+https://gitlab.com/pedro5863407/tvbox_mirror/-/raw/master/README.md
 https://gitlab.com/pengguozhen/tvbox/-/raw/main/%E5%A4%9A%E4%BB%93.json
 https://gitlab.com/qq475624729/my-tvbox/-/raw/main/tvbox.txt
 https://gitlab.com/qq925067429/box/-/raw/main/dc.json

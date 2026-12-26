@@ -1,5 +1,5 @@
 {
-  "date_utc": "2026-12-26T22:44:39Z",
+  "date_utc": "2026-12-26T23:44:36Z",
   "scope": "按平台和 Git 文件编号去重。文件取得记录不代表可用线路。跨平台同内容副本未据此判为可达。",
   "platforms": {
     "github.com": {
@@ -26,28 +26,28 @@
       "unique_objects": 829,
       "results": {
         "DUPLICATE_CONTENT": 305,
-        "NEW": 387,
-        "OK": 135,
+        "NEW": 334,
+        "OK": 188,
         "RETRY": 1,
         "TOO_LARGE": 1
       },
-      "unread_or_deferred": 388
+      "unread_or_deferred": 335
     },
     "jihulab.com": {
       "projects": 584,
-      "directories_pending": 80,
+      "directories_pending": 72,
       "per_project_limit": 24,
-      "unique_objects": 1484,
+      "unique_objects": 1499,
       "results": {
-        "DUPLICATE_CONTENT": 286,
+        "DUPLICATE_CONTENT": 287,
         "HTTP_403": 1,
-        "NEW": 793,
+        "NEW": 807,
         "NOT_TEXT": 1,
         "OK": 394,
         "RETRY": 2,
         "TOO_LARGE": 7
       },
-      "unread_or_deferred": 795
+      "unread_or_deferred": 809
     }
   }
 }
