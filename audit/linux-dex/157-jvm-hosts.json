@@ -1,0 +1,507 @@
+{
+  "batch": "157-jvm-hosts",
+  "entries": [
+    {
+      "at": "2026-12-26T13:59:02Z",
+      "attempts": [],
+      "dep": "8721d3f12da63cf6bf261f0ea8546fdb079ef91476a892799c6a823561814308",
+      "hash": "6125c3d6934cc80f155e57c74a706cf13d4ca281c87faa4cd6838cfd33f9db3d",
+      "id": "L18-S013",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 105,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 2,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 16,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1437,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:59:00Z"
+    },
+    {
+      "at": "2026-12-26T13:59:04Z",
+      "attempts": [
+        {
+          "count": 2,
+          "hostHash": "1c15d950f7f1136263431540fe4b7b5ffcf74947467044551affd8ea76265f26",
+          "stage": "home",
+          "via": "http"
+        },
+        {
+          "count": 1,
+          "hostHash": "1c15d950f7f1136263431540fe4b7b5ffcf74947467044551affd8ea76265f26",
+          "stage": "search",
+          "via": "http"
+        }
+      ],
+      "dep": "8721d3f12da63cf6bf261f0ea8546fdb079ef91476a892799c6a823561814308",
+      "hash": "15c18a0a4746b741460991cf9609f3449dd2babfd8a7272da9bac7ea85c7e2b5",
+      "id": "L18-S014",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 1514,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 8,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 2668,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:59:01Z"
+    },
+    {
+      "at": "2026-12-26T13:59:04Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "2676dec2e4dfc07d65512c33b7eac7b9d56bbf1ba571238f27e4b53778b8a6a7",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "2676dec2e4dfc07d65512c33b7eac7b9d56bbf1ba571238f27e4b53778b8a6a7",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "2676dec2e4dfc07d65512c33b7eac7b9d56bbf1ba571238f27e4b53778b8a6a7",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "2676dec2e4dfc07d65512c33b7eac7b9d56bbf1ba571238f27e4b53778b8a6a7",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "8721d3f12da63cf6bf261f0ea8546fdb079ef91476a892799c6a823561814308",
+      "hash": "b7be4aa3bae61ed5dca65b0dfad8044f12d6860f1e244df52b74611487487f80",
+      "id": "L18-S015",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 1112,
+          "status": "JSONException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 150,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 2707,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:59:01Z"
+    },
+    {
+      "at": "2026-12-26T13:59:06Z",
+      "attempts": [
+        {
+          "count": 3,
+          "hostHash": "050c2fc4f19e8e022e205a33c6e9b9d3bb682fca1e1c1123a62bee42f649d2af",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 3,
+          "hostHash": "050c2fc4f19e8e022e205a33c6e9b9d3bb682fca1e1c1123a62bee42f649d2af",
+          "stage": "search",
+          "via": "https"
+        }
+      ],
+      "dep": "8721d3f12da63cf6bf261f0ea8546fdb079ef91476a892799c6a823561814308",
+      "hash": "a06595e2d50de094e36011c9ffa27c13cb4dd614b3bd902d7e1fc647410c0502",
+      "id": "L18-S016",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "ms": 1636,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "ms": 1507,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 4452,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:59:02Z"
+    },
+    {
+      "at": "2026-12-26T13:59:04Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "6e0bfe0dfa56867ccb17c15950f87e49c211c3735c494e1184d8c6b9f88d6fc0",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "6e0bfe0dfa56867ccb17c15950f87e49c211c3735c494e1184d8c6b9f88d6fc0",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "6e0bfe0dfa56867ccb17c15950f87e49c211c3735c494e1184d8c6b9f88d6fc0",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "6e0bfe0dfa56867ccb17c15950f87e49c211c3735c494e1184d8c6b9f88d6fc0",
+          "stage": "search",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "6e0bfe0dfa56867ccb17c15950f87e49c211c3735c494e1184d8c6b9f88d6fc0",
+          "stage": "category",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "6e0bfe0dfa56867ccb17c15950f87e49c211c3735c494e1184d8c6b9f88d6fc0",
+          "stage": "category",
+          "via": "dns"
+        }
+      ],
+      "dep": "8721d3f12da63cf6bf261f0ea8546fdb079ef91476a892799c6a823561814308",
+      "hash": "11852a966e3b88b4ac21d5eb601c0342adfadf246de1219bde2beab667984f3b",
+      "id": "L18-S017",
+      "jvm": {
+        "category": {
+          "count": 0,
+          "groups": 0,
+          "ms": 3,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 7,
+          "ms": 356,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 4,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 1481,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:59:03Z"
+    },
+    {
+      "at": "2026-12-26T13:59:04Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "c89b624dd7dac9548cac0a8536960d8ebbdf2016d4a5101c1de0bba89967980c",
+          "stage": "init",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "c89b624dd7dac9548cac0a8536960d8ebbdf2016d4a5101c1de0bba89967980c",
+          "stage": "init",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "c89b624dd7dac9548cac0a8536960d8ebbdf2016d4a5101c1de0bba89967980c",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "c89b624dd7dac9548cac0a8536960d8ebbdf2016d4a5101c1de0bba89967980c",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 2,
+          "hostHash": "c89b624dd7dac9548cac0a8536960d8ebbdf2016d4a5101c1de0bba89967980c",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 2,
+          "hostHash": "c89b624dd7dac9548cac0a8536960d8ebbdf2016d4a5101c1de0bba89967980c",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "8721d3f12da63cf6bf261f0ea8546fdb079ef91476a892799c6a823561814308",
+      "hash": "c518c55770db75c521d65fffc6e682844c2a66e29855d760ef82c72fdcefb904",
+      "id": "L18-S018",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 19,
+          "status": "GUEST_ERROR"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 4,
+          "status": "GUEST_ERROR"
+        }
+      },
+      "ms": 872,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:59:04Z"
+    },
+    {
+      "at": "2026-12-26T13:59:05Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "76ef11078013de214db731edeaf50045b2f9202165fdc9e73f62e50dd6144f62",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "76ef11078013de214db731edeaf50045b2f9202165fdc9e73f62e50dd6144f62",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "76ef11078013de214db731edeaf50045b2f9202165fdc9e73f62e50dd6144f62",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "76ef11078013de214db731edeaf50045b2f9202165fdc9e73f62e50dd6144f62",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "8721d3f12da63cf6bf261f0ea8546fdb079ef91476a892799c6a823561814308",
+      "hash": "68eee437177290895d79bbf416b93c517a16235fb4143e55a5b267ef1bbf4dce",
+      "id": "L18-S019",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 432,
+          "status": "JSONException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 7,
+          "status": "JSONException"
+        }
+      },
+      "ms": 979,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:59:04Z"
+    },
+    {
+      "at": "2026-12-26T13:59:05Z",
+      "attempts": [
+        {
+          "count": 1,
+          "hostHash": "71d58ce3464124582b78bd2fed9de8975576411e1436b2403a5b1166bf528f05",
+          "stage": "home",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "71d58ce3464124582b78bd2fed9de8975576411e1436b2403a5b1166bf528f05",
+          "stage": "home",
+          "via": "dns"
+        },
+        {
+          "count": 1,
+          "hostHash": "71d58ce3464124582b78bd2fed9de8975576411e1436b2403a5b1166bf528f05",
+          "stage": "search",
+          "via": "https"
+        },
+        {
+          "count": 1,
+          "hostHash": "71d58ce3464124582b78bd2fed9de8975576411e1436b2403a5b1166bf528f05",
+          "stage": "search",
+          "via": "dns"
+        }
+      ],
+      "dep": "8721d3f12da63cf6bf261f0ea8546fdb079ef91476a892799c6a823561814308",
+      "hash": "c8ea04788bf523a4f26ffa5d3558f964c6acadbb625f37219189c5afcd318106",
+      "id": "L18-S020",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 363,
+          "status": "JSONException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 11,
+          "status": "JSONException"
+        }
+      },
+      "ms": 956,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:59:04Z"
+    },
+    {
+      "at": "2026-12-26T13:59:05Z",
+      "attempts": [],
+      "dep": "8721d3f12da63cf6bf261f0ea8546fdb079ef91476a892799c6a823561814308",
+      "hash": "bd5598a746dc9c6d1f366bf3da425a571c88d8fdef0b11b720605bcbda55d421",
+      "id": "L18-S021",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 37,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 799,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:59:04Z"
+    },
+    {
+      "at": "2026-12-26T13:59:06Z",
+      "attempts": [],
+      "dep": "8721d3f12da63cf6bf261f0ea8546fdb079ef91476a892799c6a823561814308",
+      "hash": "2299316ea8969b4efe8ee2e13bb7eedbad423d6b949180b9ae36d1c31b1ceaf4",
+      "id": "L18-S022",
+      "jvm": {
+        "detail": {
+          "count": 0,
+          "episodes": 0,
+          "groups": 0,
+          "ms": 2,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 1,
+          "groups": 0,
+          "ms": 457,
+          "status": "ROWS"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "count": 0,
+          "groups": 0,
+          "ms": 2,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 10,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 914,
+      "profile": "9e1c1481fb930a0015a56a5f10dcaa174d61ffba84c6953a36ae6dc2e8ae5fa8",
+      "start": "2026-12-26T13:59:05Z"
+    }
+  ],
+  "version": 1
+}
