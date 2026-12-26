@@ -1,5 +1,5 @@
 {
-  "date_utc": "2026-12-26T20:25:42Z",
+  "date_utc": "2026-12-26T21:05:01Z",
   "scope": "按平台和 Git 文件编号去重。文件取得记录不代表可用线路。跨平台同内容副本未据此判为可达。",
   "platforms": {
     "github.com": {
@@ -40,13 +40,13 @@
       "results": {
         "DUPLICATE_CONTENT": 282,
         "HTTP_403": 1,
-        "NEW": 818,
+        "NEW": 797,
         "NOT_TEXT": 1,
-        "OK": 374,
-        "RETRY": 1,
+        "OK": 394,
+        "RETRY": 2,
         "TOO_LARGE": 7
       },
-      "unread_or_deferred": 819
+      "unread_or_deferred": 799
     }
   }
 }
