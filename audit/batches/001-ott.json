@@ -1,0 +1,168 @@
+{
+  "batch": "001-ott",
+  "entries": [
+    {
+      "adapter": "live.m3u",
+      "at": "2026-12-26T12:43:51Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T12:42:09Z",
+          "status": "OK",
+          "target": "ab938de16e0d3d1c5cddc187c1e6131b2304f8f956191797fcf6d2b15b8a5de3"
+        },
+        {
+          "at": "2026-12-26T12:43:00Z",
+          "status": "HTTP_302",
+          "target": "4856955716cea06fe14ab644a83a3a2a5505d58097cb271e30c9e4a5507ffd08"
+        },
+        {
+          "at": "2026-12-26T12:43:51Z",
+          "status": "HTTP_302",
+          "target": "4856955716cea06fe14ab644a83a3a2a5505d58097cb271e30c9e4a5507ffd08"
+        }
+      ],
+      "hash": "345d829825a63ac4b8dfb583d3beb33e79d6cf9b2e30656ca4c1eda01bcad49a",
+      "id": "L13-S013",
+      "mode": "Linux 联网",
+      "planHash": "06ad18f9aa4ee236136f3b21414e1328ba983ba8e61466c5f7f05eefb7221c5d",
+      "reason": "直播目录953项，频道抽样跳转含临时参数，共用4K测试片未通过安卓出画验证",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "SHARED_SAMPLE_ONLY"
+        },
+        "category": {
+          "count": 4,
+          "status": "OK"
+        },
+        "detail": {
+          "status": "NOT_APPLICABLE"
+        },
+        "home": {
+          "count": 953,
+          "status": "OK"
+        },
+        "play": {
+          "status": "NOT_VERIFIED"
+        },
+        "resolve": {
+          "count": 965,
+          "status": "REDIRECT_HTTP_PARAMS",
+          "tests": 2
+        },
+        "search": {
+          "status": "NOT_APPLICABLE"
+        }
+      }
+    },
+    {
+      "adapter": "live.m3u",
+      "at": "2026-12-26T12:43:58Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T12:42:14Z",
+          "status": "OK",
+          "target": "b42d6380e935f40e7f0567e4cf65c0033c09eceb22468737cfbf137c3e7e68b9"
+        },
+        {
+          "at": "2026-12-26T12:43:07Z",
+          "status": "HTTP_302",
+          "target": "3b68a26ba9f69c6957df8f783908ce49ec11d4bb4342736dbe1f71d965c858eb"
+        },
+        {
+          "at": "2026-12-26T12:43:58Z",
+          "status": "HTTP_302",
+          "target": "3b68a26ba9f69c6957df8f783908ce49ec11d4bb4342736dbe1f71d965c858eb"
+        }
+      ],
+      "hash": "39b22add423a8922b1a8385244af0dbb72cb000d7f68b86fe7deef950b6a0748",
+      "id": "L13-S014",
+      "mode": "Linux 联网",
+      "planHash": "152c629f339b1a95d955ac7b3e0815baa7478294d2ea92017fcc2b338fc62a77",
+      "reason": "直播目录923项，频道抽样跳转含临时参数，共用4K测试片未通过安卓出画验证",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "SHARED_SAMPLE_ONLY"
+        },
+        "category": {
+          "count": 4,
+          "status": "OK"
+        },
+        "detail": {
+          "status": "NOT_APPLICABLE"
+        },
+        "home": {
+          "count": 923,
+          "status": "OK"
+        },
+        "play": {
+          "status": "NOT_VERIFIED"
+        },
+        "resolve": {
+          "count": 917,
+          "status": "REDIRECT_HTTP_PARAMS",
+          "tests": 3
+        },
+        "search": {
+          "status": "NOT_APPLICABLE"
+        }
+      }
+    },
+    {
+      "adapter": "live.m3u",
+      "at": "2026-12-26T12:43:59Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T12:42:20Z",
+          "status": "OK",
+          "target": "a80070047d71f47a6c7c8a415286db0b27f4d8ff0cf06cde11107fcaa08cebee"
+        },
+        {
+          "at": "2026-12-26T12:43:09Z",
+          "status": "HTTP_302",
+          "target": "f9af66c74739ef3caef826d0cb5f1a97e8abb1c71c1ae4b04a57f1079abca50b"
+        },
+        {
+          "at": "2026-12-26T12:43:59Z",
+          "status": "HTTP_302",
+          "target": "f9af66c74739ef3caef826d0cb5f1a97e8abb1c71c1ae4b04a57f1079abca50b"
+        }
+      ],
+      "hash": "5bbd9608404842bd6b7ef269e5508cf5bc27c18ef5ff3f07f69f380860b03b10",
+      "id": "L13-S015",
+      "mode": "Linux 联网",
+      "planHash": "fcfbf3cc7181c9c948af53f690c4f60e1138d21d92a2a989613e236d59166e77",
+      "reason": "直播目录461项，频道抽样跳转含临时参数，共用4K测试片未通过安卓出画验证",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "SHARED_SAMPLE_ONLY"
+        },
+        "category": {
+          "count": 4,
+          "status": "OK"
+        },
+        "detail": {
+          "status": "NOT_APPLICABLE"
+        },
+        "home": {
+          "count": 461,
+          "status": "OK"
+        },
+        "play": {
+          "status": "NOT_VERIFIED"
+        },
+        "resolve": {
+          "count": 539,
+          "status": "REDIRECT_PARAMS",
+          "tests": 2
+        },
+        "search": {
+          "status": "NOT_APPLICABLE"
+        }
+      }
+    }
+  ],
+  "version": 1
+}

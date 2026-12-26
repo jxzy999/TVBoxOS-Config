@@ -1,0 +1,175 @@
+[
+  {
+    "testOnly": true,
+    "profile": "SDR-AVC",
+    "linux": {
+      "mediaHash": "3718c5011ce3e559b3a5b7d81c649be56f66a92a931259c057679ab03b772583",
+      "at": "2026-12-26T12:44:26+00:00",
+      "manifest": {
+        "status": "OK",
+        "count": 14,
+        "kind": "HLS",
+        "variants": 0,
+        "ms": 2
+      },
+      "play": {
+        "status": "OK",
+        "frames": 300,
+        "distinctFrames": 258,
+        "ptsAdvanced": true,
+        "firstPtsUs": 0,
+        "lastPtsUs": 4983333,
+        "ptsFps": 60.0,
+        "width": 3840,
+        "height": 2160,
+        "fps": 60.0,
+        "elapsedMs": 3633,
+        "decodeFps": 82.58,
+        "bytes": 1124240,
+        "segments": 1,
+        "ms": 4407
+      }
+    },
+    "android": {
+      "app": "1.1.5",
+      "api": 23,
+      "at": "2026-12-26T12:45:35.372+00:00",
+      "until": "2026-12-26T12:47:00.879+00:00",
+      "status": "INCOMPLETE",
+      "firstFrames": 0,
+      "maxRendered": 0,
+      "maxPositionMs": 0,
+      "ijkPositionMs": 14051,
+      "ijkMaxOutputFps": 0.0,
+      "errors": [
+        {
+          "type": "release_error",
+          "code": 1003
+        }
+      ],
+      "rgbaSnapshotAllBlack": true,
+      "requests": [
+        {
+          "at": "2026-12-26T12:45:37+00:00",
+          "path": "/config0.json",
+          "bytes": 189,
+          "sha256": "6d69991a5e7c5cf3324b47862e2d6ce302091f17a7c6258acd8d4a5cd941c5ac"
+        },
+        {
+          "at": "2026-12-26T12:46:16+00:00",
+          "path": "/list0.m3u",
+          "bytes": 96,
+          "sha256": "88a003333e0b1ff194d84e1b4ef20fea5c2377357e9db4613f1cb2dbd00850b9"
+        },
+        {
+          "at": "2026-12-26T12:46:17+00:00",
+          "path": "/0.m3u8",
+          "bytes": 108,
+          "sha256": "3f3a36f9c7bc6392482b99d0c21d2cc922276826d8eacdf517e10c041b1229af"
+        },
+        {
+          "at": "2026-12-26T12:46:18+00:00",
+          "path": "/0.ts",
+          "bytes": 1124240,
+          "sha256": "e0b4b05a95562d61a2bab0c2e72f44c8ea66a3ab8fcf29ccfcfe22af00a0e949"
+        },
+        {
+          "at": "2026-12-26T12:46:29+00:00",
+          "path": "/0.m3u8",
+          "bytes": 108,
+          "sha256": "3f3a36f9c7bc6392482b99d0c21d2cc922276826d8eacdf517e10c041b1229af"
+        },
+        {
+          "at": "2026-12-26T12:46:30+00:00",
+          "path": "/0.ts",
+          "bytes": 1124240,
+          "sha256": "e0b4b05a95562d61a2bab0c2e72f44c8ea66a3ab8fcf29ccfcfe22af00a0e949"
+        }
+      ]
+    }
+  },
+  {
+    "testOnly": true,
+    "profile": "HLG-HEVC",
+    "linux": {
+      "mediaHash": "8981f8d635c2e13cff5001577a2615ed457a1de4813d6aa7806c0b2587961750",
+      "at": "2026-12-26T12:44:41+00:00",
+      "manifest": {
+        "status": "OK",
+        "count": 14,
+        "kind": "HLS",
+        "variants": 0,
+        "ms": 1
+      },
+      "play": {
+        "status": "OK",
+        "frames": 300,
+        "distinctFrames": 98,
+        "ptsAdvanced": true,
+        "firstPtsUs": 0,
+        "lastPtsUs": 4983333,
+        "ptsFps": 60.0,
+        "width": 3840,
+        "height": 2160,
+        "fps": 60.0,
+        "elapsedMs": 9225,
+        "decodeFps": 32.52,
+        "bytes": 1605332,
+        "segments": 1,
+        "ms": 14806
+      }
+    },
+    "android": {
+      "app": "1.1.5",
+      "api": 23,
+      "at": "2026-12-26T12:47:34.898+00:00",
+      "until": "2026-12-26T12:49:03.276+00:00",
+      "status": "INCOMPLETE",
+      "firstFrames": 0,
+      "maxRendered": 0,
+      "maxPositionMs": 0,
+      "ijkPositionMs": 24408,
+      "ijkMaxOutputFps": 0.0,
+      "errors": [],
+      "rgbaSnapshotAllBlack": true,
+      "requests": [
+        {
+          "at": "2026-12-26T12:47:41+00:00",
+          "path": "/config1.json",
+          "bytes": 189,
+          "sha256": "9c26f6421518fa4bcc1bf26a5b191187ead32cd2ddf08e394774c24b564c7b2d"
+        },
+        {
+          "at": "2026-12-26T12:48:03+00:00",
+          "path": "/list1.m3u",
+          "bytes": 97,
+          "sha256": "95c780c95e09a7ca408b22daf089ed97b07ddcf6a5d534a9eea5be93e87e3875"
+        },
+        {
+          "at": "2026-12-26T12:48:04+00:00",
+          "path": "/1.m3u8",
+          "bytes": 108,
+          "sha256": "f990ce33c735b929e1dd12feb77de8af45cafa22bedd327675c27eb703a18795"
+        },
+        {
+          "at": "2026-12-26T12:48:05+00:00",
+          "path": "/1.ts",
+          "bytes": 1605332,
+          "sha256": "3447e4d2874a7dcf7824c9a15c5a74db9dc04657cab4460c1dec8c98c2e179dd"
+        },
+        {
+          "at": "2026-12-26T12:48:15+00:00",
+          "path": "/1.m3u8",
+          "bytes": 108,
+          "sha256": "f990ce33c735b929e1dd12feb77de8af45cafa22bedd327675c27eb703a18795"
+        },
+        {
+          "at": "2026-12-26T12:48:15+00:00",
+          "path": "/1.ts",
+          "bytes": 1605332,
+          "sha256": "3447e4d2874a7dcf7824c9a15c5a74db9dc04657cab4460c1dec8c98c2e179dd"
+        }
+      ]
+    }
+  }
+]
