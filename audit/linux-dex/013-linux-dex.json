@@ -1,0 +1,326 @@
+{
+  "batch": "013-linux-dex",
+  "entries": [
+    {
+      "at": "2026-12-26T13:24:25Z",
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "1ac7aa527e5db97ffe288f5460cf16b3386de887947189e5c042a64c8e700505",
+      "id": "L08-S022",
+      "jvm": {
+        "category": {
+          "count": 0,
+          "groups": 0,
+          "ms": 4,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 4,
+          "ms": 66,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 10,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 616,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:24Z"
+    },
+    {
+      "at": "2026-12-26T13:24:25Z",
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "efaac5167923289e282cd442aed76d1c959999101d99ddebed4480fe26cc5188",
+      "id": "L08-S023",
+      "jvm": {
+        "component": "SDK_DECLARATION_ONLY",
+        "entry": "OK",
+        "error": "RuntimeException",
+        "package": "OK"
+      },
+      "ms": 249,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:25Z"
+    },
+    {
+      "at": "2026-12-26T13:24:26Z",
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "b98b8e4448231fbd9b44f470d134be579bc2afc96d7925da1c3fde9fb8a6f15d",
+      "id": "L08-S024",
+      "jvm": {
+        "category": {
+          "count": 0,
+          "groups": 0,
+          "ms": 2,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 11,
+          "ms": 381,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 4,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 608,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:25Z"
+    },
+    {
+      "at": "2026-12-26T13:24:26Z",
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "6650aa9542ae0782195932939be91be6fed95a2d906fc8f2692214202b443a18",
+      "id": "L08-S025",
+      "jvm": {
+        "category": {
+          "component": "OFFLINE",
+          "ms": 0,
+          "status": "UnknownHostException"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 4,
+          "ms": 94,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "OFFLINE",
+          "ms": 208,
+          "status": "UnknownHostException"
+        },
+        "search": {
+          "component": "OFFLINE",
+          "ms": 1,
+          "status": "UnknownHostException"
+        }
+      },
+      "ms": 553,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:25Z"
+    },
+    {
+      "at": "2026-12-26T13:24:26Z",
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "e95ec567a84d7ab88557c2c43218e0d3c0d24556bef541f8ba9e9190b45a69bf",
+      "id": "L08-S026",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "component": "UNRESOLVED",
+          "ms": 0,
+          "status": "NullPointerException"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "component": "UNRESOLVED",
+          "ms": 260,
+          "status": "NullPointerException"
+        },
+        "search": {
+          "component": "UNRESOLVED",
+          "ms": 2,
+          "status": "NullPointerException"
+        }
+      },
+      "ms": 578,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:26Z"
+    },
+    {
+      "at": "2026-12-26T13:24:26Z",
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "3e1f3e2b8fbbfe1a221785f5cb4c724fa9b23a817c5e65e6bf5085944588f915",
+      "id": "L08-S027",
+      "jvm": {
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 402,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 10,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 672,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:26Z"
+    },
+    {
+      "at": "2026-12-26T13:24:27Z",
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "29c1e4479ff8a86882192fcc5573d3f13a3c80f1437e847d5e0070bd24b7571f",
+      "id": "L08-S028",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 381,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 5,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 674,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:26Z"
+    },
+    {
+      "at": "2026-12-26T13:24:27Z",
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "7897641830f15df2a64fcd6af93778b547e8a9332f2b423c859716ebe706cf56",
+      "id": "L08-S029",
+      "jvm": {
+        "entry": "OK",
+        "extOmitted": true,
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 424,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 0,
+          "groups": 0,
+          "matched": 0,
+          "ms": 12,
+          "status": "EMPTY"
+        }
+      },
+      "ms": 796,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:26Z"
+    },
+    {
+      "at": "2026-12-26T13:24:27Z",
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "939055e1a5b6660a2638c863851dda52947b7bd371e0d12a97e0b0e1e381513a",
+      "id": "L08-S030",
+      "jvm": {
+        "category": {
+          "count": 0,
+          "groups": 0,
+          "ms": 260,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 8,
+          "ms": 113,
+          "status": "CATEGORIES_ONLY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      },
+      "ms": 761,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:26Z"
+    },
+    {
+      "at": "2026-12-26T13:24:28Z",
+      "dep": "909b4c927f24f4d56161846ece856e3039444e312783d8395e1d148b06e2a2b3",
+      "hash": "186ebab7700f757259adf2b4ada36933e5e732ba1389c43a87f6f832ba917619",
+      "id": "L08-S031",
+      "jvm": {
+        "detail": {
+          "count": 0,
+          "episodes": 0,
+          "groups": 0,
+          "ms": 10,
+          "status": "EMPTY"
+        },
+        "entry": "OK",
+        "home": {
+          "count": 0,
+          "groups": 0,
+          "ms": 157,
+          "status": "EMPTY"
+        },
+        "init": "OK",
+        "package": "OK",
+        "recent": {
+          "ms": 0,
+          "status": "EMPTY"
+        },
+        "search": {
+          "count": 1,
+          "groups": 0,
+          "matched": 1,
+          "ms": 4,
+          "status": "ROWS"
+        }
+      },
+      "ms": 736,
+      "profile": "b8fd5807a1c2d0922dfff323e2c1f22f05a1afcc8ca6e50c37cbc3f96082af26",
+      "start": "2026-12-26T13:24:27Z"
+    }
+  ],
+  "version": 1
+}
