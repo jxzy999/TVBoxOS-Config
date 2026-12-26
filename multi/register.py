@@ -18,7 +18,7 @@ from .discover import _AGENT, _NAME, NoRedirect
 from .documents import parse
 from .fetch import Archive
 from .inventory import LABS
-from .ledger import good_paths, write
+from .ledger import csvfile, good_paths, iso, previous_checks, project, source_id, write
 from .urls import canon
 
 QUERIES = ("TVBox 多仓", "TVBox 接口", "影视仓 多仓", "TVBox 配置", "猫影视 接口")
@@ -120,14 +120,57 @@ def write_seeds(path, manual, extra):
     urls = fixed + additions
     if not urls or not all(u and canon(u, readme=True) == u for u in urls):
         raise ValueError("invalid or missing seed")
-    head = ["# TVBox 公开订阅起点。每行一个 URL。仅解析文本。", "# ouomj/my_tvbox 与维护者指定的公开多仓"]
+    head = ["# TVBox 公开订阅起点。每行一个 URL。仅解析文本。"]
     if fixed:
+        head.append("# 已登记的入口")
         head.extend(fixed)
     if additions:
-        head.extend(["", "# 从公开项目目录和配置中识别的订阅文档", *additions])
+        head.extend(["", "# 本批新增的公开入口", *additions])
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(head) + "\n", encoding="utf-8")
     return len(urls)
+
+
+def changes(path, archive, prior, selected):
+    """Record additions relative to a specific reviewed list, without republishing."""
+    new = sorted({url for _, url in selected} - set(prior))
+    rows = []
+    for url in new:
+        row = archive.record(url)
+        if not url or url != canon(url, readme=True) or row["status"] != "OK":
+            raise ValueError("unconfirmed new entry")
+        cfg = parse(row, archive.read(row))
+        rows.append(
+            (
+                source_id(url),
+                iso(row["at"]),
+                cfg.state,
+                project(url),
+                len(cfg.children),
+                len(cfg.providers),
+                len(cfg.live),
+                row["sha"],
+                url,
+                previous_checks(row),
+            )
+        )
+    csvfile(
+        path,
+        [
+            "文档编号",
+            "文本取得 UTC",
+            "文档类型",
+            "项目或域名",
+            "直接引用数",
+            "点播声明数",
+            "直播声明数",
+            "原文 SHA-256",
+            "公开文档地址",
+            "本轮更早检查 UTC 与状态",
+        ],
+        rows,
+    )
+    return len(rows)
 
 
 def main():
@@ -140,6 +183,7 @@ def main():
     reg.add_argument("work", type=Path)
     reg.add_argument("dest", type=Path)
     reg.add_argument("--seeds", type=Path, default=DEFAULT)
+    reg.add_argument("--additions", type=Path, help="optional CSV listing only new subscription documents")
     reg.add_argument(
         "--expanded",
         action="store_true",
@@ -151,6 +195,11 @@ def main():
         return search(args.query or QUERIES, args.dest)
     if args.work.resolve().is_relative_to(DEFAULT.parent.parent):
         p.error("store private downloads outside Git")
+    if args.additions and (
+        args.additions.suffix != ".csv"
+        or args.additions.resolve() in {args.dest.resolve(), args.seeds.resolve()}
+    ):
+        p.error("choose a separate CSV file for --additions")
     archive = Archive(args.work / "work")
     urls = set(import_blobs(archive, args.work / "blobs"))
     for prefix in LABS.values():
@@ -162,7 +211,10 @@ def main():
     print(Counter(t for t, u in active))
     if not active:
         raise ValueError("no usable candidate file")
-    print(write_seeds(args.dest, read_seeds(args.seeds), (u for t, u in active)), "seed documents")
+    existing = read_seeds(args.seeds)
+    if args.additions:
+        print(changes(args.additions, archive, existing, active), "new documents")
+    print(write_seeds(args.dest, existing, (u for t, u in active)), "seed documents")
 
 
 if __name__ == "__main__":

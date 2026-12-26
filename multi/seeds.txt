@@ -1,9 +1,7 @@
 # TVBox 公开订阅起点。每行一个 URL。仅解析文本。
-# ouomj/my_tvbox 与维护者指定的公开多仓
+# 已登记的入口
 https://raw.githubusercontent.com/ouomj/my_tvbox/main/README.md
 http://120.46.39.251/tvbox/duo.json
-
-# 从公开项目目录和配置中识别的订阅文档
 http://box.iqinu.com/conf/dc.json
 http://raw.liucn.cc/box/dc.txt
 http://tv.to51.cn/TvBox/StoreHouse/StoreHouse_1_1_0.json
@@ -6192,3 +6190,12 @@ https://ysc.apei583.dpdns.org/duocang.json
 https://zhouyu86-bh1.pages.dev/feimao/multi.json
 https://zhouyu86-bh1.pages.dev/zhenxin/tvboxdx.json
 https://ztha.top/TVBox/GYCK.json
+
+# 本批新增的公开入口
+https://gitlab.com/cen15/tvbox/-/raw/main/TVBOX-0628.json
+https://gitlab.com/cen15/tvbox/-/raw/main/aowu-config.json
+https://gitlab.com/lsf425/tvbox/-/raw/main/tvbox1.json
+https://gitlab.com/lsf425/tvbox/-/raw/main/tvboxmuti.json
+https://gitlab.com/minshuoemail/tvbox/-/raw/main/tvboxmuti.json
+https://gitlab.com/nyy6/xd/-/raw/master/source.json
+https://gitlab.com/xiec1999/tvbox/-/raw/main/tvboxmuti.json

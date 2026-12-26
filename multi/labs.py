@@ -10,8 +10,6 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
-from email.utils import parsedate_to_datetime
-from math import ceil
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
@@ -20,6 +18,7 @@ from .discover import _AGENT, NoRedirect
 from .fetch import Archive, Pull
 from .inventory import HERE, LABS, pages, public_root
 from .ledger import write
+from .pace import cooldown
 from .roots import rank
 from .urls import canon
 
@@ -48,15 +47,7 @@ class Client:
                 raise Paused(f"cooldown until {until} (Unix time)")
 
     def stop(self, seconds="", *, minimum=3600):
-        seconds = str(seconds)
-        delay = minimum
-        if seconds.isdigit() and len(seconds) < 12:
-            delay = max(delay, int(seconds))
-        elif seconds:
-            try:
-                delay = max(delay, ceil(parsedate_to_datetime(seconds).timestamp() - time.time()))
-            except (ValueError, OverflowError, TypeError):
-                pass
+        delay = cooldown(seconds, minimum)
         write(self.pause, dict(until=int(time.time()) + delay))
         raise Paused(f"stopped for at least {delay} seconds")
 
@@ -120,8 +111,15 @@ class Client:
             if done >= limit:
                 break
             path = self.folder / (str(i) + ".json")
+            prior = {}
             if path.exists():
-                continue
+                # Older discovery exports saved 429 as a terminal result. A
+                # completed cooldown lets us resume it without re-reading OKs.
+                previous = json.loads(path.read_bytes())
+                if str(previous.get("state")) not in ("429", "HTTP_429") or not self.pause.is_file():
+                    continue
+                self.ready()
+                prior = dict(previous_status="HTTP_429", previous_recorded=int(path.stat().st_mtime))
             files = []
             entries = self.page("/" + str(i) + "/repository/tree?per_page=100")
             for entry in entries or []:
@@ -137,7 +135,16 @@ class Client:
                     and re.fullmatch("[a-f0-9]{40}", sha)
                 ):
                     files.append([name, sha])
-            write(path, dict(row, state="OK" if entries is not None else "HTTP_404", files=files))
+            write(
+                path,
+                dict(
+                    row,
+                    **prior,
+                    state="OK" if entries is not None else "HTTP_404",
+                    files=files,
+                    at=int(time.time()),
+                ),
+            )
             done += 1
         return done
 

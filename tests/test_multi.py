@@ -13,7 +13,7 @@ from unittest import TestCase, mock
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
-from multi import catalog, documents
+from multi import bootstrap, catalog, discover, documents
 from multi.assemble import ROOT, order
 from multi.crawl import collect, read_seeds
 from multi.fetch import Archive, CyclePauses, GatewayOutage, Pull, digest
@@ -22,8 +22,15 @@ from multi.inventory import inventory
 from multi.labs import Client, Paused
 from multi.ledger import Inventory, project
 from multi.live import ListReader, inspect_list, playlist, sample_lists
+from multi.pace import Budget
 from multi.refresh import due, guard, main, update
-from multi.register import candidates, expanded_candidates, repositories, write_seeds
+from multi.register import (
+    candidates,
+    changes,
+    expanded_candidates,
+    repositories,
+    write_seeds,
+)
 from multi.roots import rank
 from multi.search import matches, published_site, sample, search_url
 from multi.sites import cms_url, dependency, native
@@ -329,6 +336,55 @@ class PublicLabs(TestCase):
             self.assertEqual(self.api.scan(1, 15), 1)
             p.assert_called_once_with("/13/repository/tree?per_page=100")
 
+    def test_github_directory_pauses_and_restarts_at_first_unread(self):
+        folder = self.work / "trees"
+        repos = [dict(repo=f"example/demo{i}", branch="main") for i in range(3)]
+        failure = HTTPError("https://api.github.com/", 429, "wait", {"Retry-After": "7200"}, None)
+        with (
+            mock.patch("multi.pace.time.time", return_value=100000) as t,
+            mock.patch("multi.pace.time.sleep"),
+            mock.patch("multi.discover.public_tree") as get,
+        ):
+            get.side_effect = [dict(state="OK", files=[]), failure]
+            self.assertEqual(
+                discover.trees(repos, folder, workers=1), {"OK": 1, "HTTP_429": 1, "DEFERRED": 1}
+            )
+            t.return_value = 107199
+            self.assertEqual(discover.trees(repos, folder, workers=1), {"CACHED": 1, "DEFERRED": 2})
+            self.assertEqual(get.call_count, 2)
+            t.return_value = 107201
+            get.side_effect = None
+            get.return_value = dict(state="OK", files=[])
+            self.assertEqual(discover.trees(repos, folder, workers=1), {"CACHED": 1, "OK": 2})
+            self.assertEqual(get.call_count, 4)
+
+    def test_candidate_gateway_errors_leave_no_permanent_file_failure(self):
+        folder = self.work / "blobs"
+        items = [
+            dict(
+                url=f"https://raw.githubusercontent.com/example/demo/main/{i}.txt", size=100, blob=f"{i:040x}"
+            )
+            for i in range(6)
+        ]
+        service = mock.Mock()
+        service.open.side_effect = HTTPError(items[0]["url"], 503, "gateway", {}, None)
+        with (
+            mock.patch("multi.pace.time.time", return_value=200000) as t,
+            mock.patch("multi.pace.time.sleep"),
+            mock.patch("multi.bootstrap.urllib.request.build_opener", return_value=service),
+        ):
+            self.assertEqual(bootstrap.fetch(items, folder, workers=1), {"DEFERRED": 6})
+            self.assertEqual(service.open.call_count, 4)
+            self.assertFalse(list(folder.glob("*.json")))
+            t.return_value = 200179
+            self.assertFalse(Budget(4, folder).allowed())
+            t.return_value = 200181
+            self.assertTrue(Budget(4, folder).allowed())
+            service.open.side_effect = HTTPError(items[0]["url"], 404, "gone", {}, None)
+            self.assertEqual(bootstrap.fetch(items, folder, workers=1), {"HTTP_404": 6})
+            self.assertEqual(bootstrap.fetch(items, folder, workers=1), {"CACHED": 6})
+            self.assertEqual(service.open.call_count, 10)
+
     def test_lab_cooldown_survives_invocations(self):
         with self.assertRaises(ValueError):
             Client("unlisted.example.org", self.work)
@@ -345,6 +401,24 @@ class PublicLabs(TestCase):
             get.assert_not_called()
         with mock.patch("multi.labs.time.time", return_value=130201):
             again.ready()
+
+    def test_old_throttle_records_resume_after_cooldown(self):
+        project = dict(id=12, repo="org/tvbox", branch="main")
+        (self.work / "gitlab.json").write_bytes(b([project]))
+        path = self.api.folder / "12.json"
+        path.write_bytes(b(dict(project, state="429")))
+        with mock.patch.object(self.api, "page", return_value=[]) as page:
+            self.assertEqual(self.api.scan(1, 1), 0)
+            self.api.pause.write_bytes(b(dict(until=130000)))
+            with mock.patch("multi.labs.time.time", return_value=129999), self.assertRaises(Paused):
+                self.api.scan(1, 1)
+            page.assert_not_called()
+            with mock.patch("multi.labs.time.time", return_value=130001):
+                self.assertEqual(self.api.scan(1, 1), 1)
+                self.assertEqual(self.api.scan(1, 1), 0)
+            page.assert_called_once()
+            data = json.loads(path.read_bytes())
+            self.assertEqual((data["state"], data["previous_status"], data["at"]), ("OK", "HTTP_429", 130001))
 
     def test_candidate_alias_redaction(self):
         manifest = [dict(repo="org/tvbox", branch="master"), dict(repo="org/private", branch="main")]
@@ -560,6 +634,16 @@ class MultiFiles(TestCase):
         self.assertEqual(found, [("INDEX", self.root), ("SITES", BASE + "second.json")])
         self.assertEqual(write_seeds(p, [self.root], (url for kind, url in found)), 2)
         self.assertEqual(read_seeds(p), urls[:2])
+        delta = self.dir / "new.csv"
+        self.assertEqual(changes(delta, self.a, [self.root], found + found), 1)
+        csv = delta.read_text(encoding="utf-8-sig")
+        self.assertNotIn(self.root, csv)
+        self.assertIn("SITES", csv)
+        self.assertEqual(csv.count(urls[1]), 1)
+        self.assertIn(self.a.record(urls[1])["sha"], csv)
+        self.assertNotIn("SECRET_VALUE_NOT_FOR_GIT", csv)
+        self.assertEqual(changes(delta, self.a, read_seeds(p), found), 0)
+        self.assertEqual(len(delta.read_text().splitlines()), 1)
 
     def test_registry_from_expanded_archive(self):
         for name, target in (

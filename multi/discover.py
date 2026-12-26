@@ -6,12 +6,13 @@ import hashlib
 import json
 import os
 import re
-import threading
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
 from urllib.parse import quote
+
+from .pace import Budget
 
 MAX_TREE = 6 * 1024 * 1024
 _AGENT = "TVBoxOS-Config/1.0 (+https://github.com/jxzy999/TVBoxOS-Config)"
@@ -79,42 +80,35 @@ def public_tree(repo, branch, opener, *, recursive=True):
 
 def trees(repos, folder, workers=4, rate=3):
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-    lock = threading.Lock()
-    paused = threading.Event()
-    last = 0.0
+    budget = Budget(rate, folder)
 
     def one(row):
-        nonlocal last
         repo = row["repo"]
         br = row["branch"]
         key = hashlib.sha256((repo + "\0" + br).encode()).hexdigest()
         fn = folder / (key + ".json")
         if fn.exists():
             return "CACHED"
-        if paused.is_set():
+        if not budget.allowed():
             return "DEFERRED"
-        with lock:
-            wait = last + 1 / rate - time.monotonic()
-            if wait > 0:
-                time.sleep(wait)
-            last = time.monotonic()
         opener = urllib.request.build_opener(NoRedirect)
         try:
             res = public_tree(repo, br, opener)
-            if res.get("quota") is not None and res["quota"] < 10:
-                paused.set()
+            budget.result(200, {"X-RateLimit-Remaining": res.get("quota")})
         except urllib.error.HTTPError as exc:
+            if budget.result(exc.code, exc.headers):
+                return "HTTP_" + str(exc.code)
             res = dict(state="HTTP_" + str(exc.code))
-            if (
-                exc.code == 429
-                or exc.headers.get("Retry-After")
-                or exc.headers.get("X-RateLimit-Remaining") == "0"
-            ):
-                paused.set()
-        except (ValueError, TypeError, AttributeError, OSError, RecursionError) as exc:
+        except OSError:
+            budget.result(0)
+            return "REQUEST_FAILED"
+        except (ValueError, TypeError, AttributeError, RecursionError) as exc:
             res = dict(state=type(exc).__name__)
         temp = fn.with_suffix(".tmp")
-        temp.write_text(json.dumps(dict(repo=repo, branch=br, **res), ensure_ascii=False), encoding="utf8")
+        temp.write_text(
+            json.dumps(dict(repo=repo, branch=br, at=int(time.time()), **res), ensure_ascii=False),
+            encoding="utf8",
+        )
         temp.replace(fn)
         return res["state"]
 

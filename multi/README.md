@@ -67,14 +67,16 @@ python3 -m multi.register merge "$WORK" "$WORK/new-seeds.txt"
 diff -u multi/seeds.txt "$WORK/new-seeds.txt"
 ```
 
-GitHub 扫描只读取公开目录和候选文本。按 Git 文件对象去重，核对内容是否与目录条目相符。审核新增地址后再更新种子表。对其他托管平台，可以直接在种子表中加入公开的原始文件地址。
+GitHub 扫描只读取公开目录和候选文本。按 Git 文件对象去重，核对内容是否与目录条目相符。审核新增地址后再更新种子表。对其他托管平台，可以直接在种子表中加入公开的原始文件地址。目录与下载阶段各自在工作目录中记录服务端暂停时间。连续多次网关故障也会暂停，恢复后只读尚未取得的部分。`multi.bootstrap --limit` 只计算未处理文件。
 
 如果已在同一私有工作目录中递归拉取过候选文件，可以用下面的命令复现首轮筛选。它离线读取本轮内容，保留已登记的地址、项目目录中直接找到的点播和直播配置、各级多仓索引，以及能沿引用找到站点、直播或解析配置的说明页和链接表。只有循环引用或只指向未取得文档的说明页不会自动加入。原仓的普通子线路仍会随父仓更新。
 
 ```bash
-python3 -m multi.register merge "$WORK" "$WORK/expanded.txt" --expanded
+python3 -m multi.register merge "$WORK" "$WORK/expanded.txt" --expanded --additions "$WORK/added.csv"
 diff -u multi/seeds.txt "$WORK/expanded.txt"
 ```
+
+首发后的[增量记录](additions.csv)以 [首发时的采集范围](https://github.com/jxzy999/TVBoxOS-Config/blob/81e6ec4b970d677c6c7a1c0725adf6d9239ffad1/multi/seeds.txt) 为基准。可通过 `--seeds` 指定对比基准。登记时间按初次读取该文本的 UTC 时间记录，文件摘要可用于识别镜像。数量按声明统计，尚未对新增文档做播放验证。查找本轮实际处理情况时，用文档编号关联 [attempts.csv](../feed/ledger/attempts.csv)，层数为 0 表示该地址是本轮起点。扩充采集范围不更新 `feed/` 或三天计时，下一轮刷新直接读取最新种子表。
 
 ### 可选的 GitLab 与极狐 GitLab 搜索
 

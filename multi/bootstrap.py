@@ -16,24 +16,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .discover import _AGENT, NoRedirect
+from .pace import Budget
 from .roots import select
 
 local = threading.local()
-
-
-class Budget:
-    def __init__(self, rate):
-        self.interval = 1 / rate
-        self.next = 0.0
-        self.lock = threading.Lock()
-        self.stop = threading.Event()
-
-    def delay(self):
-        with self.lock:
-            wait = self.next - time.monotonic()
-            if wait > 0:
-                time.sleep(wait)
-            self.next = time.monotonic() + self.interval
 
 
 def github(url, limit, budget):
@@ -41,14 +27,14 @@ def github(url, limit, budget):
     if p.scheme != "https" or p.netloc != "raw.githubusercontent.com" or p.query or p.fragment:
         raise ValueError("unexpected origin")
     for attempt in range(2):
-        if budget.stop.is_set():
+        if not budget.allowed():
             return "DEFERRED", None
-        budget.delay()
         if not hasattr(local, "reader"):
             local.reader = urllib.request.build_opener(NoRedirect)
         req = urllib.request.Request(url, headers={"User-Agent": _AGENT, "Accept-Encoding": "identity"})
         try:
             with local.reader.open(req, timeout=13) as r:
+                budget.result(r.status)
                 if r.status != 200 or r.getheader("Content-Encoding", "identity") != "identity":
                     return "HTTP_" + str(r.status), None
                 data = r.read(limit + 1)
@@ -56,17 +42,18 @@ def github(url, limit, budget):
                     return "TOO_LARGE", None
                 return "OK", data
         except urllib.error.HTTPError as exc:
-            if exc.code == 429 or exc.headers.get("Retry-After"):
-                budget.stop.set()
+            if budget.result(exc.code, exc.headers):
+                return "DEFERRED", None
             return f"HTTP_{exc.code}", None
         except (OSError, http.client.HTTPException, ValueError):
             if attempt == 1:
+                budget.result(0)
                 return "REQUEST_FAILED", None
 
 
 def fetch(inputs, folder, workers=6, rate=4):
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-    budget = Budget(rate)
+    budget = Budget(rate, folder)
 
     def one(row):
         target = folder / row["blob"]
@@ -74,7 +61,7 @@ def fetch(inputs, folder, workers=6, rate=4):
         if status.is_file():
             return "CACHED"
         state, data = github(row["url"], 3 * 1024**2, budget)
-        if state == "DEFERRED":
+        if state in ("DEFERRED", "REQUEST_FAILED"):
             return state
         if state == "OK":
             # Git object identity is used for change detection and duplicate suppression.
@@ -117,6 +104,7 @@ def main():
     inputs = select(args.workspace / "trees", json.loads(args.repos.read_bytes()), args.per_repo)
     if args.ranks:
         inputs = [i for i in inputs if i["rank"] in args.ranks]
+    inputs = [i for i in inputs if not (args.workspace / "blobs" / (i["blob"] + ".json")).exists()]
     inputs = inputs[: args.limit]
     print("files", len(inputs), "volume", sum(i["size"] for i in inputs), flush=True)
     fetch(inputs, args.workspace / "blobs")

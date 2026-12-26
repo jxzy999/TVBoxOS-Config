@@ -1,0 +1,8 @@
+﻿文档编号,文本取得 UTC,文档类型,项目或域名,直接引用数,点播声明数,直播声明数,原文 SHA-256,公开文档地址,本轮更早检查 UTC 与状态
+963c2c513d1baf123b,2026-12-26T18:09:40Z,SITES,gitlab.com/cen15/tvbox,0,50,1,250bc235f3d912341cebda8a63d0c473a7bae0a90f88bc0e14515aed6d09b1c1,https://gitlab.com/cen15/tvbox/-/raw/main/TVBOX-0628.json,
+af2e2138f881b2656a,2026-12-26T18:09:41Z,SITES,gitlab.com/cen15/tvbox,0,42,0,8b44fabccc93acf3a32561a60e90cf3edcdd7cd0d0a196b1b644c2f1aac5ea99,https://gitlab.com/cen15/tvbox/-/raw/main/aowu-config.json,
+a81fd5859abd731720,2026-12-26T18:09:42Z,SITES,gitlab.com/lsf425/tvbox,0,64,1,62e33e00cb329ced64fbccca419bc8ef2851432a30c806f7ca8abbd3927e5476,https://gitlab.com/lsf425/tvbox/-/raw/main/tvbox1.json,
+5a71c680822f4b3d8c,2026-12-26T18:09:34Z,INDEX,gitlab.com/lsf425/tvbox,17,0,0,1a61ec7ae5725ef46772a23bc05ea094b8ca0a148b93d2d0ccb6cb081e114222,https://gitlab.com/lsf425/tvbox/-/raw/main/tvboxmuti.json,
+28321bd479c320bb56,2026-12-26T18:09:35Z,INDEX,gitlab.com/minshuoemail/tvbox,12,0,0,49ec84affb488f35fb57e20b250553af61ff5c7c9ceb0596df13825189aa2601,https://gitlab.com/minshuoemail/tvbox/-/raw/main/tvboxmuti.json,
+5adfd9206fb207df2f,2026-12-26T18:09:43Z,INDEX,gitlab.com/nyy6/xd,10,0,0,b67739dc60898236320c3bc718ec350c3b45c42da59fbe028a076d5577fe5347,https://gitlab.com/nyy6/xd/-/raw/master/source.json,
+dc483a303bb7246e2d,2026-12-26T18:09:36Z,INDEX,gitlab.com/xiec1999/tvbox,12,0,0,3f217c794119e97dfa8826b375b7455af6e2a580ab7ed0ba053705959d9b6485,https://gitlab.com/xiec1999/tvbox/-/raw/main/tvboxmuti.json,
