@@ -8986,3 +8986,13 @@ L12-S087,419ee217588e66b270272edad159cb44b1812a616252ee341809d850c50c186a,2026-1
 L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T13:25:27Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / DISABLED / 未执行 / 未执行,插件逐项检查,040-linux-dex
 L12-S089,4a38043532c2b8b0b496863198fad35b24192c922a5c241b37bbe838af69ad17,2026-12-26T13:25:28Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / DISABLED / 未执行 / 未执行,插件逐项检查,040-linux-dex
 L12-S090,1d1f4ad74aba1c2acdc346cea26f1f9e4209454438348ca310649209a4ca95c3,2026-12-26T13:25:28Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,040-linux-dex
+L12-S091,6fe02fb77149c7b30b8b05eae17093559f192a32d0dd499de1e91c1ae9f755a5,2026-12-26T13:25:28Z,Linux 隔离,到达首页 / VerifyError / DISABLED / 未执行 / 未执行,插件逐项检查,041-linux-dex
+L12-S092,584a16525f9685f76edd5b971984fa1602a6fa0e3b52a89dc10ccc32f3484639,2026-12-26T13:25:28Z,Linux 隔离,到达分类 / CATEGORIES_ONLY / EMPTY / 未执行 / 未执行,插件逐项检查,041-linux-dex
+L12-S094,cf1ddccd1592357e096ea05a1c89a12a0d7859f1ab3fca878cbcc97bde43df3a,2026-12-26T13:25:29Z,Linux 隔离,到达首页 / VerifyError / VerifyError / 未执行 / 未执行,插件逐项检查,041-linux-dex
+L12-S095,7998ca502dfecf45ecd574b213d2d490ce9e808064878bfbafb4df101bd3c873,2026-12-26T13:25:29Z,Linux 隔离,到达首页 / VerifyError / UnsupportedOperationException / 未执行 / 未执行,插件逐项检查,041-linux-dex
+L12-S096,408514a05fd02c23045851344ad9393a851d74156d04e7e80f4abd69369b958f,2026-12-26T13:25:29Z,Linux 隔离,到达首页 / VerifyError / DISABLED / 未执行 / 未执行,插件逐项检查,041-linux-dex
+L12-S097,d1ff1827737afb2079e1b0070924d108a4c9b5d07da0f21ae51dda629d959e2b,2026-12-26T13:25:29Z,Linux 隔离,到达首页 / VerifyError / VerifyError / 未执行 / 未执行,插件逐项检查,041-linux-dex
+L12-S098,7e7fc976f3dfe52d1788729087c1128de1bee7b256dc414eceed6dc175f21923,2026-12-26T13:25:29Z,Linux 隔离,到达首页 / UnsupportedOperationException / VerifyError / 未执行 / 未执行,插件逐项检查,041-linux-dex
+L12-S099,608064759f7165b20f8e8fd1559ec08735d556c6533cf907171c12c3c8bc08b4,2026-12-26T13:25:30Z,Linux 隔离,到达首页 / EMPTY / DISABLED / 未执行 / 未执行,插件逐项检查,041-linux-dex
+L12-S100,c2d46651a952bdfdbb4f7124956cd01c70a3fd06b69939edc5b8d4295a3550f5,2026-12-26T13:25:30Z,Linux 隔离,到达首页 / EMPTY / DISABLED / 未执行 / 未执行,插件逐项检查,041-linux-dex
+L12-S101,550faf44279974529d141ee812c68bb5781acb3f46312d70ed1b8d4f052837c7,2026-12-26T13:25:30Z,Linux 隔离,到达首页 / EMPTY / DISABLED / 未执行 / 未执行,插件逐项检查,041-linux-dex
