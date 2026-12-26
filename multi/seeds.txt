@@ -1,0 +1,4 @@
+# TVBox 公开订阅起点，每行一个文档 URL。仅解析文本。
+# ouomj/my_tvbox 的项目介绍及其公开多仓
+https://raw.githubusercontent.com/ouomj/my_tvbox/main/README.md
+http://120.46.39.251/tvbox/duo.json
