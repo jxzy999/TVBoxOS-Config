@@ -27,6 +27,7 @@ from . import (
     pending,
     player,
     portable,
+    public_catalog,
     sandbox,
     schedule,
     sources,
@@ -77,6 +78,10 @@ def _resolve(
         s = portable.spider(rule, client)
         origins.update(rule["operations"]["media"])
         origins.add(rule["origin"])
+    elif raw.get("api") == "./public_catalog.py":
+        s = public_catalog.spider(raw, client)
+        if not category and not keyword:
+            category = s.rule["groups"][0]["type_id"]
     elif raw.get("api") == "./py_schedule.py":
         s = schedule.spider(raw, client)
         if not category:

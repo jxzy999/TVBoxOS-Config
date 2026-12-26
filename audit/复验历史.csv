@@ -10316,3 +10316,12 @@ L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-1
 L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:06:15Z,Linux 联网,OK,适配/public.schedule/请求12,163-live-schedule
 L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:06:21Z,Linux 联网,HTTP_404,适配/public.schedule/请求13,163-live-schedule
 L12-S088,bd17f2ba4f2da2a2d9db6682a3ff6074f1270dacec1b59317be7d5d2ef164bbe,2026-12-26T14:11:31Z,Linux 联网,赛程三个分组共86条含重复比赛，去重得到24个无临时参数直播候选，经房间复核并在Linux播放器实际打开的4条清单均为404，未出画,适配/public.schedule,163-live-schedule
+L12-S060,ba75fd707ce75a4c8939aeb5b98c41f08cfa4c1c1d11d5f175c1830dd35dc0de,2026-12-26T13:59:58Z,Linux 联网,DNS_ERROR,适配/public.catalog/请求1,164-public-catalog
+L12-S063,82729edcd35e5dfac84d0e2eb9e6c21fdbbee5a8c7716fd8d6f6e43edf59b0cc,2026-12-26T13:59:58Z,Linux 联网,OK,适配/public.catalog/请求1,164-public-catalog
+L12-S108,b5bda9567df1d96143fd69692a59fa502061ae011061be8cad3bd933dd083297,2026-12-26T13:59:59Z,Linux 联网,DNS_ERROR,适配/public.catalog/请求1,164-public-catalog
+L12-S060,ba75fd707ce75a4c8939aeb5b98c41f08cfa4c1c1d11d5f175c1830dd35dc0de,2026-12-26T14:12:06Z,Linux 联网,DNS_ERROR,适配/public.catalog/请求2,164-public-catalog
+L12-S108,b5bda9567df1d96143fd69692a59fa502061ae011061be8cad3bd933dd083297,2026-12-26T14:12:06Z,Linux 联网,DNS_ERROR,适配/public.catalog/请求2,164-public-catalog
+L08-S030,939055e1a5b6660a2638c863851dda52947b7bd371e0d12a97e0b0e1e381513a,2026-12-26T14:18:49Z,离线重放,原插件也返回八个急救分类且分类请求同一主机，复用前一条两次域名解析失败记录，同站规则仍待真实列表确认,适配/public.catalog,164-public-catalog
+L12-S060,ba75fd707ce75a4c8939aeb5b98c41f08cfa4c1c1d11d5f175c1830dd35dc0de,2026-12-26T14:18:49Z,Linux 联网,原插件与草稿均有十一个分类，按公开目录构造推荐分类和搜索，两次域名解析失败,适配/public.catalog,164-public-catalog
+L12-S063,82729edcd35e5dfac84d0e2eb9e6c21fdbbee5a8c7716fd8d6f6e43edf59b0cc,2026-12-26T14:18:49Z,Linux 联网,六个本地分类，原插件的推荐分类和搜索均指向同一主机，访问规则禁止，未访问内容,适配/public.catalog,164-public-catalog
+L12-S108,b5bda9567df1d96143fd69692a59fa502061ae011061be8cad3bd933dd083297,2026-12-26T14:18:49Z,Linux 联网,八个急救分类与原插件一致，公开目录的访问规则两次域名解析失败，尚未取得列表,适配/public.catalog,164-public-catalog

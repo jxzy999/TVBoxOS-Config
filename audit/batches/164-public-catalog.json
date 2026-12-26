@@ -1,0 +1,156 @@
+{
+  "batch": "164-public-catalog",
+  "entries": [
+    {
+      "adapter": "public.catalog",
+      "at": "2026-12-26T14:18:49Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:59:59Z",
+          "status": "DNS_ERROR",
+          "target": "bc0c8cf52659cf65ace1c8a43a7b42798bc311beb471658e6c92dd7d50c31681"
+        },
+        {
+          "at": "2026-12-26T14:12:06Z",
+          "status": "DNS_ERROR",
+          "target": "bc0c8cf52659cf65ace1c8a43a7b42798bc311beb471658e6c92dd7d50c31681"
+        }
+      ],
+      "hash": "b5bda9567df1d96143fd69692a59fa502061ae011061be8cad3bd933dd083297",
+      "id": "L12-S108",
+      "mode": "Linux 联网",
+      "planHash": "8f78925beaa84d2bacd3f64e48c2834d5c6291812b5387ec8ae4d4eadb705a47",
+      "reason": "八个急救分类与原插件一致，公开目录的访问规则两次域名解析失败，尚未取得列表",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "status": "ROBOTS_DNS_ERROR"
+        },
+        "home": {
+          "classes": 8,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "public.catalog",
+      "at": "2026-12-26T14:18:49Z",
+      "attempts": [],
+      "hash": "939055e1a5b6660a2638c863851dda52947b7bd371e0d12a97e0b0e1e381513a",
+      "id": "L08-S030",
+      "mode": "离线重放",
+      "planHash": "8f78925beaa84d2bacd3f64e48c2834d5c6291812b5387ec8ae4d4eadb705a47",
+      "reason": "原插件也返回八个急救分类且分类请求同一主机，复用前一条两次域名解析失败记录，同站规则仍待真实列表确认",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "status": "ROBOTS_DNS_ERROR"
+        },
+        "home": {
+          "classes": 8,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "search": {
+          "status": "DISABLED"
+        }
+      }
+    },
+    {
+      "adapter": "public.catalog",
+      "at": "2026-12-26T14:18:49Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:59:58Z",
+          "status": "DNS_ERROR",
+          "target": "092ae3da80f60ca5a0645b128c691a8e54b865ddf47013bb4e63c3fb116dd183"
+        },
+        {
+          "at": "2026-12-26T14:12:06Z",
+          "status": "DNS_ERROR",
+          "target": "092ae3da80f60ca5a0645b128c691a8e54b865ddf47013bb4e63c3fb116dd183"
+        }
+      ],
+      "hash": "ba75fd707ce75a4c8939aeb5b98c41f08cfa4c1c1d11d5f175c1830dd35dc0de",
+      "id": "L12-S060",
+      "mode": "Linux 联网",
+      "planHash": "2a5777bb2b756fbfa6dfb8bd1315b2e796c690536afe4ad596547cf67b141ef6",
+      "reason": "原插件与草稿均有十一个分类，按公开目录构造推荐分类和搜索，两次域名解析失败",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "status": "ROBOTS_DNS_ERROR"
+        },
+        "home": {
+          "classes": 11,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "recent": {
+          "status": "ROBOTS_DNS_ERROR"
+        },
+        "search": {
+          "status": "ROBOTS_DNS_ERROR"
+        }
+      }
+    },
+    {
+      "adapter": "public.catalog",
+      "at": "2026-12-26T14:18:49Z",
+      "attempts": [
+        {
+          "at": "2026-12-26T13:59:58Z",
+          "status": "OK",
+          "target": "ca8e42dec7766291f0db59f3d4d852451f22a5a924768d47ecaf96effbcc9307"
+        }
+      ],
+      "hash": "82729edcd35e5dfac84d0e2eb9e6c21fdbbee5a8c7716fd8d6f6e43edf59b0cc",
+      "id": "L12-S063",
+      "mode": "Linux 联网",
+      "planHash": "c8f59f1bb7280bbd3710426d795d72c168fe6e32e88c506471c949f9ac82d418",
+      "reason": "六个本地分类，原插件的推荐分类和搜索均指向同一主机，访问规则禁止，未访问内容",
+      "route": "待确认",
+      "stages": {
+        "android": {
+          "status": "PAUSED"
+        },
+        "category": {
+          "status": "ROBOTS_DENIED"
+        },
+        "home": {
+          "classes": 6,
+          "status": "CATEGORIES_ONLY"
+        },
+        "play": {
+          "status": "SKIPPED"
+        },
+        "recent": {
+          "status": "ROBOTS_DENIED"
+        },
+        "search": {
+          "status": "ROBOTS_DENIED"
+        }
+      }
+    }
+  ],
+  "version": 1
+}
