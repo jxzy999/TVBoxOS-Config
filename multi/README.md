@@ -113,6 +113,18 @@ python3 -m multi.inventory "$WORK" "$WORK/review" --seeds "$WORK/new-seeds.txt"
 
 `multi.inventory` 只统计本次搜索工作目录包含的候选项目，支持单独运行。它生成 `upstreams.csv` 和 `discovery.json`。目录记录时间来自扫描记录，早期批次使用本地保存记录的文件修改时间并换算为 UTC，待查项目留空。首次发布的项目表包含多个批次的搜索结果。请保留完整的候选目录数据，避免用单次小范围搜索替换完整候选表。日常订阅更新不会重写候选表。
 
+### 核对文件去重和未处理量
+
+[文件核对统计](acceptance/selection.json)按平台记录项目、已选文件和未读数量。可用下面的命令从私有工作目录离线生成。对 GitHub，每个项目先取至多 24 份候选文本，再按 Git 文件编号合并相同副本。若首次选择使用了其他数量，在下列命令后附上相同的 `--per-repo` 参数。
+
+```bash
+python3 -m multi.selection "$WORK" --out "$WORK/selection.json"
+```
+
+- GitHub 的 `git_download` 是通过项目目录下载的文件，`already_checked_at_url` 是在同一轮递归采集时已取得地址记录的文件。程序读取缓存并核对 Git 文件编号，每个对象只计一次。`CHANGED` 表示正文与目录版本不同，`NOT_TEXT` 表示没有作为文本接收。
+- GitLab 与极狐 GitLab 的 `directories_pending` 包含待查目录和上次被限流的目录。`unread_or_deferred` 只包括已选文件中尚未读取和等待恢复的文件，读取新目录后可能增加。
+- 结果按平台分别去重。不同平台之间还有相同文件，不能把各平台数量相加当作不同的订阅数。入口数量以 `seeds.txt` 为准，发布数量以当次 `feed/` 为准。
+
 ### 直播清单的文件对照
 
 [首轮对照表](initial-live.csv) 把订阅地址的直接读取结果和公开项目文件中的文本证据并排列出。只对照能精确关联到 GitHub 公开目录、分支、文件路径及文件对象的 TXT 地址。多个副本可以对应同一个文件对象。表中记录样本大小、读取时间和结果，不保存频道内容。

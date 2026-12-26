@@ -34,6 +34,7 @@ from multi.register import (
 from multi.review import review
 from multi.roots import git_blob_id, rank
 from multi.search import matches, published_site, sample, search_url
+from multi.selection import coverage
 from multi.sites import cms_url, dependency, native
 from multi.urls import canon
 from multi.verify import check
@@ -333,6 +334,10 @@ class PublicLabs(TestCase):
         stats = inventory(self.work, urls, self.work / "review")
         self.assertEqual(stats["projects"], 2)
         self.assertEqual(stats["platforms"]["gitlab.com"]["directory_status"], {"OK": 1, "PENDING": 1})
+        summary = coverage(self.work)["platforms"]["gitlab.com"]
+        self.assertEqual(summary["directories_pending"], 1)
+        self.assertEqual(summary["unique_objects"], 1)
+        self.assertEqual(summary["results"], {"OK": 1})
         with mock.patch.object(self.api, "page", return_value=[]) as p:
             self.assertEqual(self.api.scan(1, 15), 1)
             p.assert_called_once_with("/13/repository/tree?per_page=100")
@@ -752,6 +757,39 @@ class MultiFiles(TestCase):
         for name in ("a.txt", "b.txt", "dead.txt", "gone.json", "login.json", "second.json"):
             self.assertNotIn(BASE + name, found)
         self.assertIn(("SITES", BASE + "second.json"), expanded_candidates(self.a, {BASE + "second.json"}))
+
+    def test_offline_selection_counts_copies_and_compares_url_evidence(self):
+        for folder in ("trees", "blobs"):
+            (self.work / folder).mkdir()
+        url = "https://raw.githubusercontent.com/example/tvbox/main/duo.json"
+        payload = b({"sites": [SITE]})
+        oid = git_blob_id(payload)
+        tree = {
+            "repo": "example/tvbox",
+            "branch": "main",
+            "state": "OK",
+            "files": [[n, oid, len(payload)] for n in ("duo.json", "second.json")],
+        }
+        (self.work / "trees/source.json").write_bytes(b(tree))
+
+        def counts():
+            return coverage(self.work)["platforms"]["github.com"]
+
+        self.assertEqual(counts()["selected_before_deduplication"], 2)
+        self.assertEqual(counts()["unique_objects"], 1)
+        self.assertEqual(counts()["unread"], 1)
+        self.a.save(url, "OK", payload)
+        self.assertEqual(counts()["already_checked_at_url"], {"OK": 1})
+        self.a.save(url, "OK", payload[::-1])
+        self.assertEqual(counts()["already_checked_at_url"], {"CHANGED": 1})
+        blob = self.work / "blobs" / oid
+        blob.with_suffix(".json").write_bytes(b({"state": "OK"}))
+        blob.with_suffix(".gz").write_bytes(gzip.compress(payload))
+        self.assertEqual(counts()["git_download"], {"OK": 1})
+        self.assertEqual(counts()["already_checked_at_url"], {})
+        blob.with_suffix(".gz").write_bytes(gzip.compress(payload[::-1]))
+        with self.assertRaisesRegex(ValueError, "Git object"):
+            counts()
 
     def test_git_text_is_separate_from_an_address_check(self):
         for folder in ("trees", "blobs", "git-prefixes"):

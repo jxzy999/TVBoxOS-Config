@@ -1,0 +1,52 @@
+{
+  "date_utc": "2026-12-26T19:11:03Z",
+  "scope": "按平台和 Git 文件编号去重。文件取得记录不代表可用线路。跨平台同内容副本未据此判为可达。",
+  "platforms": {
+    "github.com": {
+      "projects": 8700,
+      "per_project_limit": 24,
+      "selected_before_deduplication": 67374,
+      "unique_objects": 17003,
+      "git_download": {
+        "CHANGED": 11,
+        "NOT_TEXT": 62,
+        "OK": 15834
+      },
+      "already_checked_at_url": {
+        "CHANGED": 2,
+        "NOT_TEXT": 4,
+        "OK": 1090
+      },
+      "unread": 0
+    },
+    "gitlab.com": {
+      "projects": 213,
+      "directories_pending": 106,
+      "per_project_limit": 24,
+      "unique_objects": 380,
+      "results": {
+        "DUPLICATE_CONTENT": 150,
+        "NEW": 178,
+        "OK": 51,
+        "RETRY": 1
+      },
+      "unread_or_deferred": 179
+    },
+    "jihulab.com": {
+      "projects": 584,
+      "directories_pending": 81,
+      "per_project_limit": 24,
+      "unique_objects": 1484,
+      "results": {
+        "DUPLICATE_CONTENT": 282,
+        "HTTP_403": 1,
+        "NEW": 818,
+        "NOT_TEXT": 1,
+        "OK": 374,
+        "RETRY": 1,
+        "TOO_LARGE": 7
+      },
+      "unread_or_deferred": 819
+    }
+  }
+}
