@@ -6212,6 +6212,9 @@ https://gitlab.com/ananqiu/tvbox-interface/-/raw/main/%E7%94%9C%E8%9C%9C.json
 https://gitlab.com/animii/tvbxo/-/raw/main/%E6%97%A0%E6%95%8C%E5%87%AF%E5%B0%91%E7%88%B7%E5%8D%95%E4%BB%93%E6%8E%A5%E5%8F%A31_%E6%AD%A2%E8%B4%A9%E5%8D%96.json
 https://gitlab.com/animii/tvbxo/-/raw/main/duocang.txt
 https://gitlab.com/animii/tvbxo/-/raw/main/fty.json
+https://gitlab.com/bluefox0908/tvbox/-/raw/main/tangs.json
+https://gitlab.com/box24295712/TVBox/-/raw/master/20221115.json
+https://gitlab.com/box24295712/TVBox/-/raw/master/20241115.json
 https://gitlab.com/cen15/tvbox/-/raw/main/TVBOX-0628.json
 https://gitlab.com/cen15/tvbox/-/raw/main/aowu-config.json
 https://gitlab.com/cqliu/tvbox/-/raw/main/tvbox.json

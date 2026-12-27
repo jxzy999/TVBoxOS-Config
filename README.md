@@ -1,5 +1,7 @@
 # TVBox 公开多仓
 
+[2026 年 12 月 27 日收尾记录](multi/acceptance/close-20261227.md)列出了已发布的订阅、后续增补的采集清单和未读范围。本轮采集已结束，线上定时任务未开启。
+
 `tvbox-multi` 将公开订阅展开、去重，整理成可直接填写的固定地址。后续刷新仍使用相同地址。此分支独立于坚果 X3 的[正式订阅](https://github.com/jxzy999/TVBoxOS-Config/tree/publish)，[原工程说明](https://github.com/jxzy999/TVBoxOS-Config/blob/tvbox-multi/README-X3.md)单独保留。
 
 ## 坚果 X3 怎么用
